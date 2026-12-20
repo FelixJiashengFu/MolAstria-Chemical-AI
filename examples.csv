@@ -1,0 +1,7 @@
+id,SMILES
+coumarin,O=c1ccc2ccccc2o1
+vanillin,COc1cc(C=O)ccc1O
+caffeine,Cn1c(=O)c2c(ncn2C)n(C)c1=O
+cyclooctane,C1CCCCCCC1
+ethylene_carbonate,O=C1OCCO1
+acetaminophen,CC(=O)Nc1ccc(O)cc1
