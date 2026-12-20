@@ -1,0 +1,41 @@
+file,name,shape,dtype,elements,bytes,coefficients
+artifacts/kernel.npz,mu,[121],float32,121,484,
+artifacts/kernel.npz,sd,[121],float32,121,484,
+artifacts/kernel.npz,hm,[2048],float32,2048,8192,
+artifacts/kernel.npz,hs,[2048],float32,2048,8192,
+artifacts/kernel.npz,beta,[5],float64,5,40,"[-3.952933064408115, -0.14273095394042057, -0.0005867952972175501, 0.08211666470386812, 0.05532252048509729]"
+artifacts/kernel.npz,alpha,[4923],float64,4923,39384,
+artifacts/kernel.npz,reg,[],float64,1,8,0.15
+artifacts/references.npz,x,"[4923, 121]",float32,595683,2382732,
+artifacts/references.npz,b,"[4923, 256]",uint8,1260288,1260288,
+artifacts/references.npz,h,"[4923, 2048]",float32,10082304,40329216,
+artifacts/spatial.npz,mu,[121],float32,121,484,
+artifacts/spatial.npz,sd,[121],float32,121,484,
+artifacts/spatial.npz,hm,[720],float32,720,2880,
+artifacts/spatial.npz,hs,[720],float32,720,2880,
+artifacts/spatial.npz,beta,[5],float64,5,40,"[-3.709880987373053, -0.0658951914555101, -0.000575966560593216, 0.06474976558662617, 0.186062851404508]"
+artifacts/spatial.npz,alpha,[4923],float64,4923,39384,
+artifacts/spatial.npz,reg,[],float64,1,8,0.15
+artifacts/spatial.npz,mu_3d,[720],float32,720,2880,
+artifacts/spatial.npz,h3,"[4923, 720]",float32,3544560,14178240,
+artifacts/tab3d.npz,tx,"[4923, 85]",float32,418455,1673820,
+artifacts/tab3d.npz,ty,[4923],float64,4923,39384,
+artifacts/tab3d.npz,cols,[37],int64,37,296,"[92, 4, 93, 66, 67, 84, 80, 81, 91, 77, 109, 112, 110, 114, 115, 119, 118, 117, 78, 94, 96, 97, 99, 100, 98, 106, 104, 107, 11, 12, 29, 27, 25, 83, 17, 58, 30]"
+artifacts/tab3d.npz,mean0,[2048],float32,2048,8192,
+artifacts/tab3d.npz,pca0,"[24, 2048]",float32,49152,196608,
+artifacts/tab3d.npz,mu0,[2048],float32,2048,8192,
+artifacts/tab3d.npz,mean1,[720],float32,720,2880,
+artifacts/tab3d.npz,pca1,"[24, 720]",float32,17280,69120,
+artifacts/tab3d.npz,mu1,[720],float32,720,2880,
+tuned/context_extension.npz,x,"[1173, 85]",float32,99705,398820,
+tuned/context_extension.npz,y,[1173],float64,1173,9384,
+tuned/spatial_append.npz,beta,[5],float64,5,40,"[-3.709880987373053, -0.0658951914555101, -0.000575966560593216, 0.06474976558662617, 0.186062851404508]"
+tuned/spatial_append.npz,mu,[121],float32,121,484,
+tuned/spatial_append.npz,sd,[121],float32,121,484,
+tuned/spatial_append.npz,hm,[720],float32,720,2880,
+tuned/spatial_append.npz,hs,[720],float32,720,2880,
+tuned/spatial_append.npz,reg,[],float64,1,8,0.15
+tuned/spatial_append.npz,alpha,[6096],float64,6096,48768,
+tuned/spatial_append.npz,extra_x,"[1173, 121]",float32,141933,567732,
+tuned/spatial_append.npz,extra_b,"[1173, 256]",uint8,300288,300288,
+tuned/spatial_append.npz,extra_h,"[1173, 720]",float32,844560,3378240,

@@ -15,6 +15,7 @@ __pycache__/
 *.xlsx
 *.csv
 !examples.csv
+!docs/parameters/*.csv
 !vendor/encoder/monroe/assets/periodic_table.csv
 artifacts/
 pretrained/

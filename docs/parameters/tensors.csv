@@ -1,0 +1,988 @@
+file,name,role,shape,dtype,elements
+artifacts/fusion_347.pt,output,parameter,"[8, 128]",float32,1024
+artifacts/fusion_347.pt,shift,parameter,[8],float32,8
+artifacts/fusion_347.pt,mean,buffer,[2889],float32,2889
+artifacts/fusion_347.pt,scale,buffer,[2889],float32,2889
+artifacts/fusion_347.pt,trend,buffer,[5],float32,5
+artifacts/fusion_347.pt,net.0.left,parameter,"[8, 2889]",float32,23112
+artifacts/fusion_347.pt,net.0.right,parameter,"[8, 256]",float32,2048
+artifacts/fusion_347.pt,net.0.bias,parameter,"[8, 256]",float32,2048
+artifacts/fusion_347.pt,net.0.fc.weight,parameter,"[256, 2889]",float32,739584
+artifacts/fusion_347.pt,net.3.left,parameter,"[8, 256]",float32,2048
+artifacts/fusion_347.pt,net.3.right,parameter,"[8, 192]",float32,1536
+artifacts/fusion_347.pt,net.3.bias,parameter,"[8, 192]",float32,1536
+artifacts/fusion_347.pt,net.3.fc.weight,parameter,"[192, 256]",float32,49152
+artifacts/fusion_347.pt,net.6.left,parameter,"[8, 192]",float32,1536
+artifacts/fusion_347.pt,net.6.right,parameter,"[8, 128]",float32,1024
+artifacts/fusion_347.pt,net.6.bias,parameter,"[8, 128]",float32,1024
+artifacts/fusion_347.pt,net.6.fc.weight,parameter,"[128, 192]",float32,24576
+artifacts/fusion_97.pt,output,parameter,"[8, 128]",float32,1024
+artifacts/fusion_97.pt,shift,parameter,[8],float32,8
+artifacts/fusion_97.pt,mean,buffer,[2889],float32,2889
+artifacts/fusion_97.pt,scale,buffer,[2889],float32,2889
+artifacts/fusion_97.pt,trend,buffer,[5],float32,5
+artifacts/fusion_97.pt,net.0.left,parameter,"[8, 2889]",float32,23112
+artifacts/fusion_97.pt,net.0.right,parameter,"[8, 256]",float32,2048
+artifacts/fusion_97.pt,net.0.bias,parameter,"[8, 256]",float32,2048
+artifacts/fusion_97.pt,net.0.fc.weight,parameter,"[256, 2889]",float32,739584
+artifacts/fusion_97.pt,net.3.left,parameter,"[8, 256]",float32,2048
+artifacts/fusion_97.pt,net.3.right,parameter,"[8, 192]",float32,1536
+artifacts/fusion_97.pt,net.3.bias,parameter,"[8, 192]",float32,1536
+artifacts/fusion_97.pt,net.3.fc.weight,parameter,"[192, 256]",float32,49152
+artifacts/fusion_97.pt,net.6.left,parameter,"[8, 192]",float32,1536
+artifacts/fusion_97.pt,net.6.right,parameter,"[8, 128]",float32,1024
+artifacts/fusion_97.pt,net.6.bias,parameter,"[8, 128]",float32,1024
+artifacts/fusion_97.pt,net.6.fc.weight,parameter,"[128, 192]",float32,24576
+artifacts/head_173.pt,d_mean,buffer,[121],float32,121
+artifacts/head_173.pt,d_std,buffer,[121],float32,121
+artifacts/head_173.pt,h_mean,buffer,[2048],float32,2048
+artifacts/head_173.pt,h_std,buffer,[2048],float32,2048
+artifacts/head_173.pt,y_mean,buffer,[],float32,1
+artifacts/head_173.pt,y_std,buffer,[],float32,1
+artifacts/head_173.pt,graph.1.weight,parameter,"[192, 2048]",float32,393216
+artifacts/head_173.pt,graph.1.bias,parameter,[192],float32,192
+artifacts/head_173.pt,graph.2.weight,parameter,[192],float32,192
+artifacts/head_173.pt,graph.2.bias,parameter,[192],float32,192
+artifacts/head_173.pt,graph.2.running_mean,buffer,[192],float32,192
+artifacts/head_173.pt,graph.2.running_var,buffer,[192],float32,192
+artifacts/head_173.pt,graph.2.num_batches_tracked,buffer,[],int64,1
+artifacts/head_173.pt,chem.0.weight,parameter,"[96, 121]",float32,11616
+artifacts/head_173.pt,chem.0.bias,parameter,[96],float32,96
+artifacts/head_173.pt,chem.1.weight,parameter,[96],float32,96
+artifacts/head_173.pt,chem.1.bias,parameter,[96],float32,96
+artifacts/head_173.pt,chem.1.running_mean,buffer,[96],float32,96
+artifacts/head_173.pt,chem.1.running_var,buffer,[96],float32,96
+artifacts/head_173.pt,chem.1.num_batches_tracked,buffer,[],int64,1
+artifacts/head_173.pt,head.1.weight,parameter,"[128, 288]",float32,36864
+artifacts/head_173.pt,head.1.bias,parameter,[128],float32,128
+artifacts/head_173.pt,head.2.weight,parameter,[128],float32,128
+artifacts/head_173.pt,head.2.bias,parameter,[128],float32,128
+artifacts/head_173.pt,head.2.running_mean,buffer,[128],float32,128
+artifacts/head_173.pt,head.2.running_var,buffer,[128],float32,128
+artifacts/head_173.pt,head.2.num_batches_tracked,buffer,[],int64,1
+artifacts/head_173.pt,head.5.weight,parameter,"[1, 128]",float32,128
+artifacts/head_173.pt,head.5.bias,parameter,[1],float32,1
+artifacts/head_173.pt,skip.weight,parameter,"[1, 121]",float32,121
+artifacts/head_173.pt,skip.bias,parameter,[1],float32,1
+artifacts/head_19.pt,d_mean,buffer,[121],float32,121
+artifacts/head_19.pt,d_std,buffer,[121],float32,121
+artifacts/head_19.pt,h_mean,buffer,[2048],float32,2048
+artifacts/head_19.pt,h_std,buffer,[2048],float32,2048
+artifacts/head_19.pt,y_mean,buffer,[],float32,1
+artifacts/head_19.pt,y_std,buffer,[],float32,1
+artifacts/head_19.pt,graph.1.weight,parameter,"[192, 2048]",float32,393216
+artifacts/head_19.pt,graph.1.bias,parameter,[192],float32,192
+artifacts/head_19.pt,graph.2.weight,parameter,[192],float32,192
+artifacts/head_19.pt,graph.2.bias,parameter,[192],float32,192
+artifacts/head_19.pt,graph.2.running_mean,buffer,[192],float32,192
+artifacts/head_19.pt,graph.2.running_var,buffer,[192],float32,192
+artifacts/head_19.pt,graph.2.num_batches_tracked,buffer,[],int64,1
+artifacts/head_19.pt,chem.0.weight,parameter,"[96, 121]",float32,11616
+artifacts/head_19.pt,chem.0.bias,parameter,[96],float32,96
+artifacts/head_19.pt,chem.1.weight,parameter,[96],float32,96
+artifacts/head_19.pt,chem.1.bias,parameter,[96],float32,96
+artifacts/head_19.pt,chem.1.running_mean,buffer,[96],float32,96
+artifacts/head_19.pt,chem.1.running_var,buffer,[96],float32,96
+artifacts/head_19.pt,chem.1.num_batches_tracked,buffer,[],int64,1
+artifacts/head_19.pt,head.1.weight,parameter,"[128, 288]",float32,36864
+artifacts/head_19.pt,head.1.bias,parameter,[128],float32,128
+artifacts/head_19.pt,head.2.weight,parameter,[128],float32,128
+artifacts/head_19.pt,head.2.bias,parameter,[128],float32,128
+artifacts/head_19.pt,head.2.running_mean,buffer,[128],float32,128
+artifacts/head_19.pt,head.2.running_var,buffer,[128],float32,128
+artifacts/head_19.pt,head.2.num_batches_tracked,buffer,[],int64,1
+artifacts/head_19.pt,head.5.weight,parameter,"[1, 128]",float32,128
+artifacts/head_19.pt,head.5.bias,parameter,[1],float32,1
+artifacts/head_19.pt,skip.weight,parameter,"[1, 121]",float32,121
+artifacts/head_19.pt,skip.bias,parameter,[1],float32,1
+artifacts/head_37.pt,d_mean,buffer,[121],float32,121
+artifacts/head_37.pt,d_std,buffer,[121],float32,121
+artifacts/head_37.pt,h_mean,buffer,[2048],float32,2048
+artifacts/head_37.pt,h_std,buffer,[2048],float32,2048
+artifacts/head_37.pt,y_mean,buffer,[],float32,1
+artifacts/head_37.pt,y_std,buffer,[],float32,1
+artifacts/head_37.pt,graph.1.weight,parameter,"[192, 2048]",float32,393216
+artifacts/head_37.pt,graph.1.bias,parameter,[192],float32,192
+artifacts/head_37.pt,graph.2.weight,parameter,[192],float32,192
+artifacts/head_37.pt,graph.2.bias,parameter,[192],float32,192
+artifacts/head_37.pt,graph.2.running_mean,buffer,[192],float32,192
+artifacts/head_37.pt,graph.2.running_var,buffer,[192],float32,192
+artifacts/head_37.pt,graph.2.num_batches_tracked,buffer,[],int64,1
+artifacts/head_37.pt,chem.0.weight,parameter,"[96, 121]",float32,11616
+artifacts/head_37.pt,chem.0.bias,parameter,[96],float32,96
+artifacts/head_37.pt,chem.1.weight,parameter,[96],float32,96
+artifacts/head_37.pt,chem.1.bias,parameter,[96],float32,96
+artifacts/head_37.pt,chem.1.running_mean,buffer,[96],float32,96
+artifacts/head_37.pt,chem.1.running_var,buffer,[96],float32,96
+artifacts/head_37.pt,chem.1.num_batches_tracked,buffer,[],int64,1
+artifacts/head_37.pt,head.1.weight,parameter,"[128, 288]",float32,36864
+artifacts/head_37.pt,head.1.bias,parameter,[128],float32,128
+artifacts/head_37.pt,head.2.weight,parameter,[128],float32,128
+artifacts/head_37.pt,head.2.bias,parameter,[128],float32,128
+artifacts/head_37.pt,head.2.running_mean,buffer,[128],float32,128
+artifacts/head_37.pt,head.2.running_var,buffer,[128],float32,128
+artifacts/head_37.pt,head.2.num_batches_tracked,buffer,[],int64,1
+artifacts/head_37.pt,head.5.weight,parameter,"[1, 128]",float32,128
+artifacts/head_37.pt,head.5.bias,parameter,[1],float32,1
+artifacts/head_37.pt,skip.weight,parameter,"[1, 121]",float32,121
+artifacts/head_37.pt,skip.bias,parameter,[1],float32,1
+artifacts/head_89.pt,d_mean,buffer,[121],float32,121
+artifacts/head_89.pt,d_std,buffer,[121],float32,121
+artifacts/head_89.pt,h_mean,buffer,[2048],float32,2048
+artifacts/head_89.pt,h_std,buffer,[2048],float32,2048
+artifacts/head_89.pt,y_mean,buffer,[],float32,1
+artifacts/head_89.pt,y_std,buffer,[],float32,1
+artifacts/head_89.pt,graph.1.weight,parameter,"[192, 2048]",float32,393216
+artifacts/head_89.pt,graph.1.bias,parameter,[192],float32,192
+artifacts/head_89.pt,graph.2.weight,parameter,[192],float32,192
+artifacts/head_89.pt,graph.2.bias,parameter,[192],float32,192
+artifacts/head_89.pt,graph.2.running_mean,buffer,[192],float32,192
+artifacts/head_89.pt,graph.2.running_var,buffer,[192],float32,192
+artifacts/head_89.pt,graph.2.num_batches_tracked,buffer,[],int64,1
+artifacts/head_89.pt,chem.0.weight,parameter,"[96, 121]",float32,11616
+artifacts/head_89.pt,chem.0.bias,parameter,[96],float32,96
+artifacts/head_89.pt,chem.1.weight,parameter,[96],float32,96
+artifacts/head_89.pt,chem.1.bias,parameter,[96],float32,96
+artifacts/head_89.pt,chem.1.running_mean,buffer,[96],float32,96
+artifacts/head_89.pt,chem.1.running_var,buffer,[96],float32,96
+artifacts/head_89.pt,chem.1.num_batches_tracked,buffer,[],int64,1
+artifacts/head_89.pt,head.1.weight,parameter,"[128, 288]",float32,36864
+artifacts/head_89.pt,head.1.bias,parameter,[128],float32,128
+artifacts/head_89.pt,head.2.weight,parameter,[128],float32,128
+artifacts/head_89.pt,head.2.bias,parameter,[128],float32,128
+artifacts/head_89.pt,head.2.running_mean,buffer,[128],float32,128
+artifacts/head_89.pt,head.2.running_var,buffer,[128],float32,128
+artifacts/head_89.pt,head.2.num_batches_tracked,buffer,[],int64,1
+artifacts/head_89.pt,head.5.weight,parameter,"[1, 128]",float32,128
+artifacts/head_89.pt,head.5.bias,parameter,[1],float32,1
+artifacts/head_89.pt,skip.weight,parameter,"[1, 121]",float32,121
+artifacts/head_89.pt,skip.bias,parameter,[1],float32,1
+artifacts/residual_29.pt,beta,buffer,[5],float32,5
+artifacts/residual_29.pt,encoder.W_i.weight,parameter,"[2048, 86]",float32,176128
+artifacts/residual_29.pt,encoder.W_h.weight,parameter,"[2048, 2048]",float32,4194304
+artifacts/residual_29.pt,encoder.W_o.weight,parameter,"[2048, 2120]",float32,4341760
+artifacts/residual_29.pt,encoder.W_o.bias,parameter,[2048],float32,2048
+artifacts/residual_29.pt,head.d_mean,buffer,[121],float32,121
+artifacts/residual_29.pt,head.d_std,buffer,[121],float32,121
+artifacts/residual_29.pt,head.h_mean,buffer,[2048],float32,2048
+artifacts/residual_29.pt,head.h_std,buffer,[2048],float32,2048
+artifacts/residual_29.pt,head.y_mean,buffer,[],float32,1
+artifacts/residual_29.pt,head.y_std,buffer,[],float32,1
+artifacts/residual_29.pt,head.graph.1.weight,parameter,"[192, 2048]",float32,393216
+artifacts/residual_29.pt,head.graph.1.bias,parameter,[192],float32,192
+artifacts/residual_29.pt,head.graph.2.weight,parameter,[192],float32,192
+artifacts/residual_29.pt,head.graph.2.bias,parameter,[192],float32,192
+artifacts/residual_29.pt,head.graph.2.running_mean,buffer,[192],float32,192
+artifacts/residual_29.pt,head.graph.2.running_var,buffer,[192],float32,192
+artifacts/residual_29.pt,head.graph.2.num_batches_tracked,buffer,[],int64,1
+artifacts/residual_29.pt,head.chem.0.weight,parameter,"[96, 121]",float32,11616
+artifacts/residual_29.pt,head.chem.0.bias,parameter,[96],float32,96
+artifacts/residual_29.pt,head.chem.1.weight,parameter,[96],float32,96
+artifacts/residual_29.pt,head.chem.1.bias,parameter,[96],float32,96
+artifacts/residual_29.pt,head.chem.1.running_mean,buffer,[96],float32,96
+artifacts/residual_29.pt,head.chem.1.running_var,buffer,[96],float32,96
+artifacts/residual_29.pt,head.chem.1.num_batches_tracked,buffer,[],int64,1
+artifacts/residual_29.pt,head.head.1.weight,parameter,"[128, 288]",float32,36864
+artifacts/residual_29.pt,head.head.1.bias,parameter,[128],float32,128
+artifacts/residual_29.pt,head.head.2.weight,parameter,[128],float32,128
+artifacts/residual_29.pt,head.head.2.bias,parameter,[128],float32,128
+artifacts/residual_29.pt,head.head.2.running_mean,buffer,[128],float32,128
+artifacts/residual_29.pt,head.head.2.running_var,buffer,[128],float32,128
+artifacts/residual_29.pt,head.head.2.num_batches_tracked,buffer,[],int64,1
+artifacts/residual_29.pt,head.head.5.weight,parameter,"[1, 128]",float32,128
+artifacts/residual_29.pt,head.head.5.bias,parameter,[1],float32,1
+artifacts/residual_29.pt,head.skip.weight,parameter,"[1, 121]",float32,121
+artifacts/residual_29.pt,head.skip.bias,parameter,[1],float32,1
+pretrained/chemeleon_mp.pt,W_i.weight,parameter,"[2048, 86]",float32,176128
+pretrained/chemeleon_mp.pt,W_h.weight,parameter,"[2048, 2048]",float32,4194304
+pretrained/chemeleon_mp.pt,W_o.weight,parameter,"[2048, 2120]",float32,4341760
+pretrained/chemeleon_mp.pt,W_o.bias,parameter,[2048],float32,2048
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.in_linear.weight,parameter,"[128, 3]",float32,384
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.in_linear.bias,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.0.ind_vectors,parameter,"[128, 128]",float32,16384
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.0.multihead_attn1.linear1.weight,parameter,"[256, 128]",float32,32768
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.0.multihead_attn1.linear1.bias,parameter,[256],float32,256
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.0.multihead_attn1.linear2.weight,parameter,"[128, 256]",float32,32768
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.0.multihead_attn1.linear2.bias,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.0.multihead_attn1.norm1.weight,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.0.multihead_attn1.norm2.weight,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.0.multihead_attn1.attn.in_proj_weight,parameter,"[384, 128]",float32,49152
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.0.multihead_attn1.attn.in_proj_bias,parameter,[384],float32,384
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.0.multihead_attn1.attn.out_proj.weight,parameter,"[128, 128]",float32,16384
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.0.multihead_attn1.attn.out_proj.bias,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.0.multihead_attn1.attn.ssmax_layer.base_mlp.0.weight,parameter,"[64, 1]",float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.0.multihead_attn1.attn.ssmax_layer.base_mlp.0.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.0.multihead_attn1.attn.ssmax_layer.base_mlp.2.weight,parameter,"[128, 64]",float32,8192
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.0.multihead_attn1.attn.ssmax_layer.base_mlp.2.bias,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.0.multihead_attn1.attn.ssmax_layer.query_mlp.0.weight,parameter,"[64, 16]",float32,1024
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.0.multihead_attn1.attn.ssmax_layer.query_mlp.0.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.0.multihead_attn1.attn.ssmax_layer.query_mlp.2.weight,parameter,"[16, 64]",float32,1024
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.0.multihead_attn1.attn.ssmax_layer.query_mlp.2.bias,parameter,[16],float32,16
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.0.multihead_attn2.linear1.weight,parameter,"[256, 128]",float32,32768
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.0.multihead_attn2.linear1.bias,parameter,[256],float32,256
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.0.multihead_attn2.linear2.weight,parameter,"[128, 256]",float32,32768
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.0.multihead_attn2.linear2.bias,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.0.multihead_attn2.norm1.weight,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.0.multihead_attn2.norm2.weight,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.0.multihead_attn2.attn.in_proj_weight,parameter,"[384, 128]",float32,49152
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.0.multihead_attn2.attn.in_proj_bias,parameter,[384],float32,384
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.0.multihead_attn2.attn.out_proj.weight,parameter,"[128, 128]",float32,16384
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.0.multihead_attn2.attn.out_proj.bias,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.1.ind_vectors,parameter,"[128, 128]",float32,16384
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.1.multihead_attn1.linear1.weight,parameter,"[256, 128]",float32,32768
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.1.multihead_attn1.linear1.bias,parameter,[256],float32,256
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.1.multihead_attn1.linear2.weight,parameter,"[128, 256]",float32,32768
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.1.multihead_attn1.linear2.bias,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.1.multihead_attn1.norm1.weight,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.1.multihead_attn1.norm2.weight,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.1.multihead_attn1.attn.in_proj_weight,parameter,"[384, 128]",float32,49152
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.1.multihead_attn1.attn.in_proj_bias,parameter,[384],float32,384
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.1.multihead_attn1.attn.out_proj.weight,parameter,"[128, 128]",float32,16384
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.1.multihead_attn1.attn.out_proj.bias,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.1.multihead_attn1.attn.ssmax_layer.base_mlp.0.weight,parameter,"[64, 1]",float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.1.multihead_attn1.attn.ssmax_layer.base_mlp.0.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.1.multihead_attn1.attn.ssmax_layer.base_mlp.2.weight,parameter,"[128, 64]",float32,8192
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.1.multihead_attn1.attn.ssmax_layer.base_mlp.2.bias,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.1.multihead_attn1.attn.ssmax_layer.query_mlp.0.weight,parameter,"[64, 16]",float32,1024
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.1.multihead_attn1.attn.ssmax_layer.query_mlp.0.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.1.multihead_attn1.attn.ssmax_layer.query_mlp.2.weight,parameter,"[16, 64]",float32,1024
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.1.multihead_attn1.attn.ssmax_layer.query_mlp.2.bias,parameter,[16],float32,16
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.1.multihead_attn2.linear1.weight,parameter,"[256, 128]",float32,32768
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.1.multihead_attn2.linear1.bias,parameter,[256],float32,256
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.1.multihead_attn2.linear2.weight,parameter,"[128, 256]",float32,32768
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.1.multihead_attn2.linear2.bias,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.1.multihead_attn2.norm1.weight,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.1.multihead_attn2.norm2.weight,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.1.multihead_attn2.attn.in_proj_weight,parameter,"[384, 128]",float32,49152
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.1.multihead_attn2.attn.in_proj_bias,parameter,[384],float32,384
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.1.multihead_attn2.attn.out_proj.weight,parameter,"[128, 128]",float32,16384
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.1.multihead_attn2.attn.out_proj.bias,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.2.ind_vectors,parameter,"[128, 128]",float32,16384
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.2.multihead_attn1.linear1.weight,parameter,"[256, 128]",float32,32768
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.2.multihead_attn1.linear1.bias,parameter,[256],float32,256
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.2.multihead_attn1.linear2.weight,parameter,"[128, 256]",float32,32768
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.2.multihead_attn1.linear2.bias,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.2.multihead_attn1.norm1.weight,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.2.multihead_attn1.norm2.weight,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.2.multihead_attn1.attn.in_proj_weight,parameter,"[384, 128]",float32,49152
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.2.multihead_attn1.attn.in_proj_bias,parameter,[384],float32,384
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.2.multihead_attn1.attn.out_proj.weight,parameter,"[128, 128]",float32,16384
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.2.multihead_attn1.attn.out_proj.bias,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.2.multihead_attn1.attn.ssmax_layer.base_mlp.0.weight,parameter,"[64, 1]",float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.2.multihead_attn1.attn.ssmax_layer.base_mlp.0.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.2.multihead_attn1.attn.ssmax_layer.base_mlp.2.weight,parameter,"[128, 64]",float32,8192
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.2.multihead_attn1.attn.ssmax_layer.base_mlp.2.bias,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.2.multihead_attn1.attn.ssmax_layer.query_mlp.0.weight,parameter,"[64, 16]",float32,1024
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.2.multihead_attn1.attn.ssmax_layer.query_mlp.0.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.2.multihead_attn1.attn.ssmax_layer.query_mlp.2.weight,parameter,"[16, 64]",float32,1024
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.2.multihead_attn1.attn.ssmax_layer.query_mlp.2.bias,parameter,[16],float32,16
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.2.multihead_attn2.linear1.weight,parameter,"[256, 128]",float32,32768
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.2.multihead_attn2.linear1.bias,parameter,[256],float32,256
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.2.multihead_attn2.linear2.weight,parameter,"[128, 256]",float32,32768
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.2.multihead_attn2.linear2.bias,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.2.multihead_attn2.norm1.weight,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.2.multihead_attn2.norm2.weight,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.2.multihead_attn2.attn.in_proj_weight,parameter,"[384, 128]",float32,49152
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.2.multihead_attn2.attn.in_proj_bias,parameter,[384],float32,384
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.2.multihead_attn2.attn.out_proj.weight,parameter,"[128, 128]",float32,16384
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.tf_col.blocks.2.multihead_attn2.attn.out_proj.bias,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.y_encoder.weight,parameter,"[128, 1]",float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,col_embedder.y_encoder.bias,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,row_interactor.cls_tokens,parameter,"[4, 128]",float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,row_interactor.tf_row.blocks.0.linear1.weight,parameter,"[256, 128]",float32,32768
+pretrained/tabicl-regressor-v2-20260212.ckpt,row_interactor.tf_row.blocks.0.linear1.bias,parameter,[256],float32,256
+pretrained/tabicl-regressor-v2-20260212.ckpt,row_interactor.tf_row.blocks.0.linear2.weight,parameter,"[128, 256]",float32,32768
+pretrained/tabicl-regressor-v2-20260212.ckpt,row_interactor.tf_row.blocks.0.linear2.bias,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,row_interactor.tf_row.blocks.0.norm1.weight,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,row_interactor.tf_row.blocks.0.norm2.weight,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,row_interactor.tf_row.blocks.0.attn.in_proj_weight,parameter,"[384, 128]",float32,49152
+pretrained/tabicl-regressor-v2-20260212.ckpt,row_interactor.tf_row.blocks.0.attn.in_proj_bias,parameter,[384],float32,384
+pretrained/tabicl-regressor-v2-20260212.ckpt,row_interactor.tf_row.blocks.0.attn.out_proj.weight,parameter,"[128, 128]",float32,16384
+pretrained/tabicl-regressor-v2-20260212.ckpt,row_interactor.tf_row.blocks.0.attn.out_proj.bias,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,row_interactor.tf_row.blocks.1.linear1.weight,parameter,"[256, 128]",float32,32768
+pretrained/tabicl-regressor-v2-20260212.ckpt,row_interactor.tf_row.blocks.1.linear1.bias,parameter,[256],float32,256
+pretrained/tabicl-regressor-v2-20260212.ckpt,row_interactor.tf_row.blocks.1.linear2.weight,parameter,"[128, 256]",float32,32768
+pretrained/tabicl-regressor-v2-20260212.ckpt,row_interactor.tf_row.blocks.1.linear2.bias,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,row_interactor.tf_row.blocks.1.norm1.weight,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,row_interactor.tf_row.blocks.1.norm2.weight,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,row_interactor.tf_row.blocks.1.attn.in_proj_weight,parameter,"[384, 128]",float32,49152
+pretrained/tabicl-regressor-v2-20260212.ckpt,row_interactor.tf_row.blocks.1.attn.in_proj_bias,parameter,[384],float32,384
+pretrained/tabicl-regressor-v2-20260212.ckpt,row_interactor.tf_row.blocks.1.attn.out_proj.weight,parameter,"[128, 128]",float32,16384
+pretrained/tabicl-regressor-v2-20260212.ckpt,row_interactor.tf_row.blocks.1.attn.out_proj.bias,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,row_interactor.tf_row.blocks.2.linear1.weight,parameter,"[256, 128]",float32,32768
+pretrained/tabicl-regressor-v2-20260212.ckpt,row_interactor.tf_row.blocks.2.linear1.bias,parameter,[256],float32,256
+pretrained/tabicl-regressor-v2-20260212.ckpt,row_interactor.tf_row.blocks.2.linear2.weight,parameter,"[128, 256]",float32,32768
+pretrained/tabicl-regressor-v2-20260212.ckpt,row_interactor.tf_row.blocks.2.linear2.bias,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,row_interactor.tf_row.blocks.2.norm1.weight,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,row_interactor.tf_row.blocks.2.norm2.weight,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,row_interactor.tf_row.blocks.2.attn.in_proj_weight,parameter,"[384, 128]",float32,49152
+pretrained/tabicl-regressor-v2-20260212.ckpt,row_interactor.tf_row.blocks.2.attn.in_proj_bias,parameter,[384],float32,384
+pretrained/tabicl-regressor-v2-20260212.ckpt,row_interactor.tf_row.blocks.2.attn.out_proj.weight,parameter,"[128, 128]",float32,16384
+pretrained/tabicl-regressor-v2-20260212.ckpt,row_interactor.tf_row.blocks.2.attn.out_proj.bias,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,row_interactor.tf_row.rope.freqs,parameter,[8],float32,8
+pretrained/tabicl-regressor-v2-20260212.ckpt,row_interactor.out_ln.weight,parameter,[128],float32,128
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.0.linear1.weight,parameter,"[1024, 512]",float32,524288
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.0.linear1.bias,parameter,[1024],float32,1024
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.0.linear2.weight,parameter,"[512, 1024]",float32,524288
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.0.linear2.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.0.norm1.weight,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.0.norm2.weight,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.0.attn.in_proj_weight,parameter,"[1536, 512]",float32,786432
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.0.attn.in_proj_bias,parameter,[1536],float32,1536
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.0.attn.out_proj.weight,parameter,"[512, 512]",float32,262144
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.0.attn.out_proj.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.0.attn.ssmax_layer.base_mlp.0.weight,parameter,"[64, 1]",float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.0.attn.ssmax_layer.base_mlp.0.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.0.attn.ssmax_layer.base_mlp.2.weight,parameter,"[512, 64]",float32,32768
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.0.attn.ssmax_layer.base_mlp.2.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.0.attn.ssmax_layer.query_mlp.0.weight,parameter,"[64, 64]",float32,4096
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.0.attn.ssmax_layer.query_mlp.0.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.0.attn.ssmax_layer.query_mlp.2.weight,parameter,"[64, 64]",float32,4096
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.0.attn.ssmax_layer.query_mlp.2.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.1.linear1.weight,parameter,"[1024, 512]",float32,524288
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.1.linear1.bias,parameter,[1024],float32,1024
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.1.linear2.weight,parameter,"[512, 1024]",float32,524288
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.1.linear2.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.1.norm1.weight,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.1.norm2.weight,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.1.attn.in_proj_weight,parameter,"[1536, 512]",float32,786432
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.1.attn.in_proj_bias,parameter,[1536],float32,1536
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.1.attn.out_proj.weight,parameter,"[512, 512]",float32,262144
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.1.attn.out_proj.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.1.attn.ssmax_layer.base_mlp.0.weight,parameter,"[64, 1]",float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.1.attn.ssmax_layer.base_mlp.0.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.1.attn.ssmax_layer.base_mlp.2.weight,parameter,"[512, 64]",float32,32768
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.1.attn.ssmax_layer.base_mlp.2.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.1.attn.ssmax_layer.query_mlp.0.weight,parameter,"[64, 64]",float32,4096
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.1.attn.ssmax_layer.query_mlp.0.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.1.attn.ssmax_layer.query_mlp.2.weight,parameter,"[64, 64]",float32,4096
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.1.attn.ssmax_layer.query_mlp.2.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.2.linear1.weight,parameter,"[1024, 512]",float32,524288
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.2.linear1.bias,parameter,[1024],float32,1024
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.2.linear2.weight,parameter,"[512, 1024]",float32,524288
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.2.linear2.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.2.norm1.weight,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.2.norm2.weight,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.2.attn.in_proj_weight,parameter,"[1536, 512]",float32,786432
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.2.attn.in_proj_bias,parameter,[1536],float32,1536
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.2.attn.out_proj.weight,parameter,"[512, 512]",float32,262144
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.2.attn.out_proj.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.2.attn.ssmax_layer.base_mlp.0.weight,parameter,"[64, 1]",float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.2.attn.ssmax_layer.base_mlp.0.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.2.attn.ssmax_layer.base_mlp.2.weight,parameter,"[512, 64]",float32,32768
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.2.attn.ssmax_layer.base_mlp.2.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.2.attn.ssmax_layer.query_mlp.0.weight,parameter,"[64, 64]",float32,4096
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.2.attn.ssmax_layer.query_mlp.0.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.2.attn.ssmax_layer.query_mlp.2.weight,parameter,"[64, 64]",float32,4096
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.2.attn.ssmax_layer.query_mlp.2.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.3.linear1.weight,parameter,"[1024, 512]",float32,524288
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.3.linear1.bias,parameter,[1024],float32,1024
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.3.linear2.weight,parameter,"[512, 1024]",float32,524288
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.3.linear2.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.3.norm1.weight,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.3.norm2.weight,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.3.attn.in_proj_weight,parameter,"[1536, 512]",float32,786432
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.3.attn.in_proj_bias,parameter,[1536],float32,1536
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.3.attn.out_proj.weight,parameter,"[512, 512]",float32,262144
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.3.attn.out_proj.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.3.attn.ssmax_layer.base_mlp.0.weight,parameter,"[64, 1]",float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.3.attn.ssmax_layer.base_mlp.0.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.3.attn.ssmax_layer.base_mlp.2.weight,parameter,"[512, 64]",float32,32768
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.3.attn.ssmax_layer.base_mlp.2.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.3.attn.ssmax_layer.query_mlp.0.weight,parameter,"[64, 64]",float32,4096
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.3.attn.ssmax_layer.query_mlp.0.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.3.attn.ssmax_layer.query_mlp.2.weight,parameter,"[64, 64]",float32,4096
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.3.attn.ssmax_layer.query_mlp.2.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.4.linear1.weight,parameter,"[1024, 512]",float32,524288
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.4.linear1.bias,parameter,[1024],float32,1024
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.4.linear2.weight,parameter,"[512, 1024]",float32,524288
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.4.linear2.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.4.norm1.weight,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.4.norm2.weight,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.4.attn.in_proj_weight,parameter,"[1536, 512]",float32,786432
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.4.attn.in_proj_bias,parameter,[1536],float32,1536
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.4.attn.out_proj.weight,parameter,"[512, 512]",float32,262144
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.4.attn.out_proj.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.4.attn.ssmax_layer.base_mlp.0.weight,parameter,"[64, 1]",float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.4.attn.ssmax_layer.base_mlp.0.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.4.attn.ssmax_layer.base_mlp.2.weight,parameter,"[512, 64]",float32,32768
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.4.attn.ssmax_layer.base_mlp.2.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.4.attn.ssmax_layer.query_mlp.0.weight,parameter,"[64, 64]",float32,4096
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.4.attn.ssmax_layer.query_mlp.0.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.4.attn.ssmax_layer.query_mlp.2.weight,parameter,"[64, 64]",float32,4096
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.4.attn.ssmax_layer.query_mlp.2.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.5.linear1.weight,parameter,"[1024, 512]",float32,524288
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.5.linear1.bias,parameter,[1024],float32,1024
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.5.linear2.weight,parameter,"[512, 1024]",float32,524288
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.5.linear2.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.5.norm1.weight,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.5.norm2.weight,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.5.attn.in_proj_weight,parameter,"[1536, 512]",float32,786432
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.5.attn.in_proj_bias,parameter,[1536],float32,1536
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.5.attn.out_proj.weight,parameter,"[512, 512]",float32,262144
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.5.attn.out_proj.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.5.attn.ssmax_layer.base_mlp.0.weight,parameter,"[64, 1]",float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.5.attn.ssmax_layer.base_mlp.0.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.5.attn.ssmax_layer.base_mlp.2.weight,parameter,"[512, 64]",float32,32768
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.5.attn.ssmax_layer.base_mlp.2.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.5.attn.ssmax_layer.query_mlp.0.weight,parameter,"[64, 64]",float32,4096
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.5.attn.ssmax_layer.query_mlp.0.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.5.attn.ssmax_layer.query_mlp.2.weight,parameter,"[64, 64]",float32,4096
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.5.attn.ssmax_layer.query_mlp.2.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.6.linear1.weight,parameter,"[1024, 512]",float32,524288
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.6.linear1.bias,parameter,[1024],float32,1024
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.6.linear2.weight,parameter,"[512, 1024]",float32,524288
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.6.linear2.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.6.norm1.weight,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.6.norm2.weight,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.6.attn.in_proj_weight,parameter,"[1536, 512]",float32,786432
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.6.attn.in_proj_bias,parameter,[1536],float32,1536
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.6.attn.out_proj.weight,parameter,"[512, 512]",float32,262144
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.6.attn.out_proj.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.6.attn.ssmax_layer.base_mlp.0.weight,parameter,"[64, 1]",float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.6.attn.ssmax_layer.base_mlp.0.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.6.attn.ssmax_layer.base_mlp.2.weight,parameter,"[512, 64]",float32,32768
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.6.attn.ssmax_layer.base_mlp.2.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.6.attn.ssmax_layer.query_mlp.0.weight,parameter,"[64, 64]",float32,4096
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.6.attn.ssmax_layer.query_mlp.0.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.6.attn.ssmax_layer.query_mlp.2.weight,parameter,"[64, 64]",float32,4096
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.6.attn.ssmax_layer.query_mlp.2.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.7.linear1.weight,parameter,"[1024, 512]",float32,524288
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.7.linear1.bias,parameter,[1024],float32,1024
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.7.linear2.weight,parameter,"[512, 1024]",float32,524288
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.7.linear2.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.7.norm1.weight,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.7.norm2.weight,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.7.attn.in_proj_weight,parameter,"[1536, 512]",float32,786432
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.7.attn.in_proj_bias,parameter,[1536],float32,1536
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.7.attn.out_proj.weight,parameter,"[512, 512]",float32,262144
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.7.attn.out_proj.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.7.attn.ssmax_layer.base_mlp.0.weight,parameter,"[64, 1]",float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.7.attn.ssmax_layer.base_mlp.0.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.7.attn.ssmax_layer.base_mlp.2.weight,parameter,"[512, 64]",float32,32768
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.7.attn.ssmax_layer.base_mlp.2.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.7.attn.ssmax_layer.query_mlp.0.weight,parameter,"[64, 64]",float32,4096
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.7.attn.ssmax_layer.query_mlp.0.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.7.attn.ssmax_layer.query_mlp.2.weight,parameter,"[64, 64]",float32,4096
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.7.attn.ssmax_layer.query_mlp.2.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.8.linear1.weight,parameter,"[1024, 512]",float32,524288
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.8.linear1.bias,parameter,[1024],float32,1024
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.8.linear2.weight,parameter,"[512, 1024]",float32,524288
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.8.linear2.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.8.norm1.weight,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.8.norm2.weight,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.8.attn.in_proj_weight,parameter,"[1536, 512]",float32,786432
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.8.attn.in_proj_bias,parameter,[1536],float32,1536
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.8.attn.out_proj.weight,parameter,"[512, 512]",float32,262144
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.8.attn.out_proj.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.8.attn.ssmax_layer.base_mlp.0.weight,parameter,"[64, 1]",float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.8.attn.ssmax_layer.base_mlp.0.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.8.attn.ssmax_layer.base_mlp.2.weight,parameter,"[512, 64]",float32,32768
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.8.attn.ssmax_layer.base_mlp.2.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.8.attn.ssmax_layer.query_mlp.0.weight,parameter,"[64, 64]",float32,4096
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.8.attn.ssmax_layer.query_mlp.0.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.8.attn.ssmax_layer.query_mlp.2.weight,parameter,"[64, 64]",float32,4096
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.8.attn.ssmax_layer.query_mlp.2.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.9.linear1.weight,parameter,"[1024, 512]",float32,524288
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.9.linear1.bias,parameter,[1024],float32,1024
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.9.linear2.weight,parameter,"[512, 1024]",float32,524288
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.9.linear2.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.9.norm1.weight,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.9.norm2.weight,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.9.attn.in_proj_weight,parameter,"[1536, 512]",float32,786432
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.9.attn.in_proj_bias,parameter,[1536],float32,1536
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.9.attn.out_proj.weight,parameter,"[512, 512]",float32,262144
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.9.attn.out_proj.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.9.attn.ssmax_layer.base_mlp.0.weight,parameter,"[64, 1]",float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.9.attn.ssmax_layer.base_mlp.0.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.9.attn.ssmax_layer.base_mlp.2.weight,parameter,"[512, 64]",float32,32768
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.9.attn.ssmax_layer.base_mlp.2.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.9.attn.ssmax_layer.query_mlp.0.weight,parameter,"[64, 64]",float32,4096
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.9.attn.ssmax_layer.query_mlp.0.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.9.attn.ssmax_layer.query_mlp.2.weight,parameter,"[64, 64]",float32,4096
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.9.attn.ssmax_layer.query_mlp.2.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.10.linear1.weight,parameter,"[1024, 512]",float32,524288
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.10.linear1.bias,parameter,[1024],float32,1024
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.10.linear2.weight,parameter,"[512, 1024]",float32,524288
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.10.linear2.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.10.norm1.weight,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.10.norm2.weight,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.10.attn.in_proj_weight,parameter,"[1536, 512]",float32,786432
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.10.attn.in_proj_bias,parameter,[1536],float32,1536
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.10.attn.out_proj.weight,parameter,"[512, 512]",float32,262144
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.10.attn.out_proj.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.10.attn.ssmax_layer.base_mlp.0.weight,parameter,"[64, 1]",float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.10.attn.ssmax_layer.base_mlp.0.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.10.attn.ssmax_layer.base_mlp.2.weight,parameter,"[512, 64]",float32,32768
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.10.attn.ssmax_layer.base_mlp.2.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.10.attn.ssmax_layer.query_mlp.0.weight,parameter,"[64, 64]",float32,4096
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.10.attn.ssmax_layer.query_mlp.0.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.10.attn.ssmax_layer.query_mlp.2.weight,parameter,"[64, 64]",float32,4096
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.10.attn.ssmax_layer.query_mlp.2.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.11.linear1.weight,parameter,"[1024, 512]",float32,524288
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.11.linear1.bias,parameter,[1024],float32,1024
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.11.linear2.weight,parameter,"[512, 1024]",float32,524288
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.11.linear2.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.11.norm1.weight,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.11.norm2.weight,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.11.attn.in_proj_weight,parameter,"[1536, 512]",float32,786432
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.11.attn.in_proj_bias,parameter,[1536],float32,1536
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.11.attn.out_proj.weight,parameter,"[512, 512]",float32,262144
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.11.attn.out_proj.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.11.attn.ssmax_layer.base_mlp.0.weight,parameter,"[64, 1]",float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.11.attn.ssmax_layer.base_mlp.0.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.11.attn.ssmax_layer.base_mlp.2.weight,parameter,"[512, 64]",float32,32768
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.11.attn.ssmax_layer.base_mlp.2.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.11.attn.ssmax_layer.query_mlp.0.weight,parameter,"[64, 64]",float32,4096
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.11.attn.ssmax_layer.query_mlp.0.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.11.attn.ssmax_layer.query_mlp.2.weight,parameter,"[64, 64]",float32,4096
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.tf_icl.blocks.11.attn.ssmax_layer.query_mlp.2.bias,parameter,[64],float32,64
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.ln.weight,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.y_encoder.weight,parameter,"[512, 1]",float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.y_encoder.bias,parameter,[512],float32,512
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.decoder.0.weight,parameter,"[1024, 512]",float32,524288
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.decoder.0.bias,parameter,[1024],float32,1024
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.decoder.2.weight,parameter,"[999, 1024]",float32,1022976
+pretrained/tabicl-regressor-v2-20260212.ckpt,icl_predictor.decoder.2.bias,parameter,[999],float32,999
+tuned/gated_347.pt,parent.output,parameter,"[8, 128]",float32,1024
+tuned/gated_347.pt,parent.shift,parameter,[8],float32,8
+tuned/gated_347.pt,parent.mean,buffer,[2889],float32,2889
+tuned/gated_347.pt,parent.scale,buffer,[2889],float32,2889
+tuned/gated_347.pt,parent.trend,buffer,[5],float32,5
+tuned/gated_347.pt,parent.net.0.left,parameter,"[8, 2889]",float32,23112
+tuned/gated_347.pt,parent.net.0.right,parameter,"[8, 256]",float32,2048
+tuned/gated_347.pt,parent.net.0.bias,parameter,"[8, 256]",float32,2048
+tuned/gated_347.pt,parent.net.0.fc.weight,parameter,"[256, 2889]",float32,739584
+tuned/gated_347.pt,parent.net.3.left,parameter,"[8, 256]",float32,2048
+tuned/gated_347.pt,parent.net.3.right,parameter,"[8, 192]",float32,1536
+tuned/gated_347.pt,parent.net.3.bias,parameter,"[8, 192]",float32,1536
+tuned/gated_347.pt,parent.net.3.fc.weight,parameter,"[192, 256]",float32,49152
+tuned/gated_347.pt,parent.net.6.left,parameter,"[8, 192]",float32,1536
+tuned/gated_347.pt,parent.net.6.right,parameter,"[8, 128]",float32,1024
+tuned/gated_347.pt,parent.net.6.bias,parameter,"[8, 128]",float32,1024
+tuned/gated_347.pt,parent.net.6.fc.weight,parameter,"[128, 192]",float32,24576
+tuned/gated_347.pt,phys.weight,parameter,"[80, 121]",float32,9680
+tuned/gated_347.pt,phys.bias,parameter,[80],float32,80
+tuned/gated_347.pt,geo.weight,parameter,"[80, 720]",float32,57600
+tuned/gated_347.pt,geo.bias,parameter,[80],float32,80
+tuned/gated_347.pt,ctrl.weight,parameter,"[80, 160]",float32,12800
+tuned/gated_347.pt,ctrl.bias,parameter,[80],float32,80
+tuned/gated_347.pt,res.2.weight,parameter,"[32, 80]",float32,2560
+tuned/gated_347.pt,res.2.bias,parameter,[32],float32,32
+tuned/gated_347.pt,res.4.weight,parameter,"[1, 32]",float32,32
+tuned/gated_347.pt,res.4.bias,parameter,[1],float32,1
+tuned/gated_97.pt,parent.output,parameter,"[8, 128]",float32,1024
+tuned/gated_97.pt,parent.shift,parameter,[8],float32,8
+tuned/gated_97.pt,parent.mean,buffer,[2889],float32,2889
+tuned/gated_97.pt,parent.scale,buffer,[2889],float32,2889
+tuned/gated_97.pt,parent.trend,buffer,[5],float32,5
+tuned/gated_97.pt,parent.net.0.left,parameter,"[8, 2889]",float32,23112
+tuned/gated_97.pt,parent.net.0.right,parameter,"[8, 256]",float32,2048
+tuned/gated_97.pt,parent.net.0.bias,parameter,"[8, 256]",float32,2048
+tuned/gated_97.pt,parent.net.0.fc.weight,parameter,"[256, 2889]",float32,739584
+tuned/gated_97.pt,parent.net.3.left,parameter,"[8, 256]",float32,2048
+tuned/gated_97.pt,parent.net.3.right,parameter,"[8, 192]",float32,1536
+tuned/gated_97.pt,parent.net.3.bias,parameter,"[8, 192]",float32,1536
+tuned/gated_97.pt,parent.net.3.fc.weight,parameter,"[192, 256]",float32,49152
+tuned/gated_97.pt,parent.net.6.left,parameter,"[8, 192]",float32,1536
+tuned/gated_97.pt,parent.net.6.right,parameter,"[8, 128]",float32,1024
+tuned/gated_97.pt,parent.net.6.bias,parameter,"[8, 128]",float32,1024
+tuned/gated_97.pt,parent.net.6.fc.weight,parameter,"[128, 192]",float32,24576
+tuned/gated_97.pt,phys.weight,parameter,"[80, 121]",float32,9680
+tuned/gated_97.pt,phys.bias,parameter,[80],float32,80
+tuned/gated_97.pt,geo.weight,parameter,"[80, 720]",float32,57600
+tuned/gated_97.pt,geo.bias,parameter,[80],float32,80
+tuned/gated_97.pt,ctrl.weight,parameter,"[80, 160]",float32,12800
+tuned/gated_97.pt,ctrl.bias,parameter,[80],float32,80
+tuned/gated_97.pt,res.2.weight,parameter,"[32, 80]",float32,2560
+tuned/gated_97.pt,res.2.bias,parameter,[32],float32,32
+tuned/gated_97.pt,res.4.weight,parameter,"[1, 32]",float32,32
+tuned/gated_97.pt,res.4.bias,parameter,[1],float32,1
+vendor/monroe_src/checkpoints/default/weights.pt,decoders.groups.graph_level_1.out_W,unused_upstream,"[60, 340, 1]",float32,20400
+vendor/monroe_src/checkpoints/default/weights.pt,decoders.groups.graph_level_1.out_b,unused_upstream,"[60, 1]",float32,60
+vendor/monroe_src/checkpoints/default/weights.pt,decoders.groups.graph_level_1.W.0,unused_upstream,"[60, 340, 720]",float32,14688000
+vendor/monroe_src/checkpoints/default/weights.pt,decoders.groups.graph_level_1.b.0,unused_upstream,"[60, 340]",float32,20400
+vendor/monroe_src/checkpoints/default/weights.pt,decoders.groups.graph_level_1.ln_w.0,unused_upstream,"[60, 340]",float32,20400
+vendor/monroe_src/checkpoints/default/weights.pt,decoders.groups.graph_level_1.ln_b.0,unused_upstream,"[60, 340]",float32,20400
+vendor/monroe_src/checkpoints/default/weights.pt,decoders.groups.graph_level_2.out_W,unused_upstream,"[2, 340, 2]",float32,1360
+vendor/monroe_src/checkpoints/default/weights.pt,decoders.groups.graph_level_2.out_b,unused_upstream,"[2, 2]",float32,4
+vendor/monroe_src/checkpoints/default/weights.pt,decoders.groups.graph_level_2.W.0,unused_upstream,"[2, 340, 720]",float32,489600
+vendor/monroe_src/checkpoints/default/weights.pt,decoders.groups.graph_level_2.b.0,unused_upstream,"[2, 340]",float32,680
+vendor/monroe_src/checkpoints/default/weights.pt,decoders.groups.graph_level_2.ln_w.0,unused_upstream,"[2, 340]",float32,680
+vendor/monroe_src/checkpoints/default/weights.pt,decoders.groups.graph_level_2.ln_b.0,unused_upstream,"[2, 340]",float32,680
+vendor/monroe_src/checkpoints/default/weights.pt,decoders.groups.node_level_3.out_W,unused_upstream,"[1, 340, 3]",float32,1020
+vendor/monroe_src/checkpoints/default/weights.pt,decoders.groups.node_level_3.out_b,unused_upstream,"[1, 3]",float32,3
+vendor/monroe_src/checkpoints/default/weights.pt,decoders.groups.node_level_3.W.0,unused_upstream,"[1, 340, 720]",float32,244800
+vendor/monroe_src/checkpoints/default/weights.pt,decoders.groups.node_level_3.b.0,unused_upstream,"[1, 340]",float32,340
+vendor/monroe_src/checkpoints/default/weights.pt,decoders.groups.node_level_3.ln_w.0,unused_upstream,"[1, 340]",float32,340
+vendor/monroe_src/checkpoints/default/weights.pt,decoders.groups.node_level_3.ln_b.0,unused_upstream,"[1, 340]",float32,340
+vendor/monroe_src/checkpoints/default/weights.pt,dataset_heads.pcba.net.0.weight,unused_upstream,"[1089, 720]",float32,784080
+vendor/monroe_src/checkpoints/default/weights.pt,dataset_heads.pcba.net.0.bias,unused_upstream,[1089],float32,1089
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.missing_fill,parameter,[3],float32,3
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.edge_rbf.centers,buffer,[32],float32,32
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.edge_rbf.gamma,buffer,[],float32,1
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.node_float_rbf.centers,buffer,"[8, 32]",float32,256
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.node_float_rbf.gammas,buffer,[8],float32,8
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.node_oh.valence_implicit.weight,parameter,"[14, 128]",float32,1792
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.node_oh.valence_total.weight,parameter,"[14, 128]",float32,1792
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.node_oh.hybridization.weight,parameter,"[9, 128]",float32,1152
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.node_oh.atomic_number.weight,parameter,"[44, 128]",float32,5632
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.node_oh.total_num_hs.weight,parameter,"[10, 128]",float32,1280
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.node_oh.is_aromatic.weight,parameter,"[2, 128]",float32,256
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.node_oh.is_in_ring.weight,parameter,"[2, 128]",float32,256
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.node_oh.chirality.weight,parameter,"[3, 128]",float32,384
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.node_oh.period.weight,parameter,"[8, 128]",float32,1024
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.node_oh.degree.weight,parameter,"[14, 128]",float32,1792
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.node_oh.group.weight,parameter,"[20, 128]",float32,2560
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.edge_oh.conjugation.weight,parameter,"[2, 128]",float32,256
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.edge_oh.is_in_ring.weight,parameter,"[2, 128]",float32,256
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.edge_oh.bond_type.weight,parameter,"[5, 128]",float32,640
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.edge_oh.stereo.weight,parameter,"[9, 128]",float32,1152
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.node_proj.weight,parameter,"[720, 400]",float32,288000
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.node_proj.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.edge_proj.weight,parameter,"[720, 176]",float32,126720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.edge_proj.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.rwpe_attn_bias.weight,parameter,"[10, 16]",float32,160
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.0.deg_coef,parameter,"[1, 720, 2]",float32,1440
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.0.attention.Aw,parameter,"[72, 10, 1]",float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.0.attention.VeRow,parameter,"[72, 10, 72]",float32,51840
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.0.attention.Q.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.0.attention.Q.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.0.attention.K.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.0.attention.K.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.0.attention.E.weight,parameter,"[1440, 720]",float32,1036800
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.0.attention.E.bias,parameter,[1440],float32,1440
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.0.attention.V.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.0.attention.V.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.0.O_h.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.0.O_h.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.0.O_e.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.0.O_e.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.0.batch_norm1_h.weight,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.0.batch_norm1_h.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.0.batch_norm1_h.running_mean,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.0.batch_norm1_h.running_var,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.0.batch_norm1_h.num_batches_tracked,buffer,[],int64,1
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.0.batch_norm1_e.weight,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.0.batch_norm1_e.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.0.batch_norm1_e.running_mean,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.0.batch_norm1_e.running_var,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.0.batch_norm1_e.num_batches_tracked,buffer,[],int64,1
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.0.batch_norm2_h.weight,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.0.batch_norm2_h.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.0.batch_norm2_h.running_mean,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.0.batch_norm2_h.running_var,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.0.batch_norm2_h.num_batches_tracked,buffer,[],int64,1
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.0.FFN_h_layer1.weight,parameter,"[1440, 720]",float32,1036800
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.0.FFN_h_layer1.bias,parameter,[1440],float32,1440
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.0.FFN_h_layer2.weight,parameter,"[720, 1440]",float32,1036800
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.0.FFN_h_layer2.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.1.deg_coef,parameter,"[1, 720, 2]",float32,1440
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.1.attention.Aw,parameter,"[72, 10, 1]",float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.1.attention.VeRow,parameter,"[72, 10, 72]",float32,51840
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.1.attention.Q.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.1.attention.Q.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.1.attention.K.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.1.attention.K.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.1.attention.E.weight,parameter,"[1440, 720]",float32,1036800
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.1.attention.E.bias,parameter,[1440],float32,1440
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.1.attention.V.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.1.attention.V.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.1.O_h.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.1.O_h.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.1.O_e.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.1.O_e.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.1.batch_norm1_h.weight,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.1.batch_norm1_h.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.1.batch_norm1_h.running_mean,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.1.batch_norm1_h.running_var,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.1.batch_norm1_h.num_batches_tracked,buffer,[],int64,1
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.1.batch_norm1_e.weight,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.1.batch_norm1_e.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.1.batch_norm1_e.running_mean,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.1.batch_norm1_e.running_var,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.1.batch_norm1_e.num_batches_tracked,buffer,[],int64,1
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.1.batch_norm2_h.weight,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.1.batch_norm2_h.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.1.batch_norm2_h.running_mean,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.1.batch_norm2_h.running_var,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.1.batch_norm2_h.num_batches_tracked,buffer,[],int64,1
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.1.FFN_h_layer1.weight,parameter,"[1440, 720]",float32,1036800
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.1.FFN_h_layer1.bias,parameter,[1440],float32,1440
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.1.FFN_h_layer2.weight,parameter,"[720, 1440]",float32,1036800
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.1.FFN_h_layer2.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.2.deg_coef,parameter,"[1, 720, 2]",float32,1440
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.2.attention.Aw,parameter,"[72, 10, 1]",float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.2.attention.VeRow,parameter,"[72, 10, 72]",float32,51840
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.2.attention.Q.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.2.attention.Q.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.2.attention.K.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.2.attention.K.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.2.attention.E.weight,parameter,"[1440, 720]",float32,1036800
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.2.attention.E.bias,parameter,[1440],float32,1440
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.2.attention.V.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.2.attention.V.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.2.O_h.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.2.O_h.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.2.O_e.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.2.O_e.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.2.batch_norm1_h.weight,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.2.batch_norm1_h.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.2.batch_norm1_h.running_mean,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.2.batch_norm1_h.running_var,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.2.batch_norm1_h.num_batches_tracked,buffer,[],int64,1
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.2.batch_norm1_e.weight,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.2.batch_norm1_e.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.2.batch_norm1_e.running_mean,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.2.batch_norm1_e.running_var,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.2.batch_norm1_e.num_batches_tracked,buffer,[],int64,1
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.2.batch_norm2_h.weight,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.2.batch_norm2_h.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.2.batch_norm2_h.running_mean,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.2.batch_norm2_h.running_var,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.2.batch_norm2_h.num_batches_tracked,buffer,[],int64,1
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.2.FFN_h_layer1.weight,parameter,"[1440, 720]",float32,1036800
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.2.FFN_h_layer1.bias,parameter,[1440],float32,1440
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.2.FFN_h_layer2.weight,parameter,"[720, 1440]",float32,1036800
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.2.FFN_h_layer2.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.3.deg_coef,parameter,"[1, 720, 2]",float32,1440
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.3.attention.Aw,parameter,"[72, 10, 1]",float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.3.attention.VeRow,parameter,"[72, 10, 72]",float32,51840
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.3.attention.Q.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.3.attention.Q.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.3.attention.K.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.3.attention.K.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.3.attention.E.weight,parameter,"[1440, 720]",float32,1036800
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.3.attention.E.bias,parameter,[1440],float32,1440
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.3.attention.V.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.3.attention.V.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.3.O_h.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.3.O_h.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.3.O_e.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.3.O_e.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.3.batch_norm1_h.weight,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.3.batch_norm1_h.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.3.batch_norm1_h.running_mean,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.3.batch_norm1_h.running_var,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.3.batch_norm1_h.num_batches_tracked,buffer,[],int64,1
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.3.batch_norm1_e.weight,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.3.batch_norm1_e.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.3.batch_norm1_e.running_mean,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.3.batch_norm1_e.running_var,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.3.batch_norm1_e.num_batches_tracked,buffer,[],int64,1
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.3.batch_norm2_h.weight,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.3.batch_norm2_h.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.3.batch_norm2_h.running_mean,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.3.batch_norm2_h.running_var,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.3.batch_norm2_h.num_batches_tracked,buffer,[],int64,1
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.3.FFN_h_layer1.weight,parameter,"[1440, 720]",float32,1036800
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.3.FFN_h_layer1.bias,parameter,[1440],float32,1440
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.3.FFN_h_layer2.weight,parameter,"[720, 1440]",float32,1036800
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.3.FFN_h_layer2.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.4.deg_coef,parameter,"[1, 720, 2]",float32,1440
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.4.attention.Aw,parameter,"[72, 10, 1]",float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.4.attention.VeRow,parameter,"[72, 10, 72]",float32,51840
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.4.attention.Q.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.4.attention.Q.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.4.attention.K.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.4.attention.K.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.4.attention.E.weight,parameter,"[1440, 720]",float32,1036800
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.4.attention.E.bias,parameter,[1440],float32,1440
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.4.attention.V.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.4.attention.V.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.4.O_h.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.4.O_h.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.4.O_e.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.4.O_e.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.4.batch_norm1_h.weight,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.4.batch_norm1_h.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.4.batch_norm1_h.running_mean,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.4.batch_norm1_h.running_var,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.4.batch_norm1_h.num_batches_tracked,buffer,[],int64,1
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.4.batch_norm1_e.weight,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.4.batch_norm1_e.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.4.batch_norm1_e.running_mean,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.4.batch_norm1_e.running_var,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.4.batch_norm1_e.num_batches_tracked,buffer,[],int64,1
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.4.batch_norm2_h.weight,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.4.batch_norm2_h.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.4.batch_norm2_h.running_mean,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.4.batch_norm2_h.running_var,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.4.batch_norm2_h.num_batches_tracked,buffer,[],int64,1
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.4.FFN_h_layer1.weight,parameter,"[1440, 720]",float32,1036800
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.4.FFN_h_layer1.bias,parameter,[1440],float32,1440
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.4.FFN_h_layer2.weight,parameter,"[720, 1440]",float32,1036800
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.4.FFN_h_layer2.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.5.deg_coef,parameter,"[1, 720, 2]",float32,1440
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.5.attention.Aw,parameter,"[72, 10, 1]",float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.5.attention.VeRow,parameter,"[72, 10, 72]",float32,51840
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.5.attention.Q.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.5.attention.Q.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.5.attention.K.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.5.attention.K.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.5.attention.E.weight,parameter,"[1440, 720]",float32,1036800
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.5.attention.E.bias,parameter,[1440],float32,1440
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.5.attention.V.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.5.attention.V.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.5.O_h.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.5.O_h.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.5.O_e.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.5.O_e.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.5.batch_norm1_h.weight,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.5.batch_norm1_h.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.5.batch_norm1_h.running_mean,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.5.batch_norm1_h.running_var,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.5.batch_norm1_h.num_batches_tracked,buffer,[],int64,1
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.5.batch_norm1_e.weight,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.5.batch_norm1_e.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.5.batch_norm1_e.running_mean,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.5.batch_norm1_e.running_var,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.5.batch_norm1_e.num_batches_tracked,buffer,[],int64,1
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.5.batch_norm2_h.weight,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.5.batch_norm2_h.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.5.batch_norm2_h.running_mean,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.5.batch_norm2_h.running_var,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.5.batch_norm2_h.num_batches_tracked,buffer,[],int64,1
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.5.FFN_h_layer1.weight,parameter,"[1440, 720]",float32,1036800
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.5.FFN_h_layer1.bias,parameter,[1440],float32,1440
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.5.FFN_h_layer2.weight,parameter,"[720, 1440]",float32,1036800
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.5.FFN_h_layer2.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.6.deg_coef,parameter,"[1, 720, 2]",float32,1440
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.6.attention.Aw,parameter,"[72, 10, 1]",float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.6.attention.VeRow,parameter,"[72, 10, 72]",float32,51840
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.6.attention.Q.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.6.attention.Q.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.6.attention.K.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.6.attention.K.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.6.attention.E.weight,parameter,"[1440, 720]",float32,1036800
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.6.attention.E.bias,parameter,[1440],float32,1440
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.6.attention.V.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.6.attention.V.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.6.O_h.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.6.O_h.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.6.O_e.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.6.O_e.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.6.batch_norm1_h.weight,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.6.batch_norm1_h.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.6.batch_norm1_h.running_mean,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.6.batch_norm1_h.running_var,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.6.batch_norm1_h.num_batches_tracked,buffer,[],int64,1
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.6.batch_norm1_e.weight,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.6.batch_norm1_e.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.6.batch_norm1_e.running_mean,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.6.batch_norm1_e.running_var,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.6.batch_norm1_e.num_batches_tracked,buffer,[],int64,1
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.6.batch_norm2_h.weight,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.6.batch_norm2_h.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.6.batch_norm2_h.running_mean,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.6.batch_norm2_h.running_var,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.6.batch_norm2_h.num_batches_tracked,buffer,[],int64,1
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.6.FFN_h_layer1.weight,parameter,"[1440, 720]",float32,1036800
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.6.FFN_h_layer1.bias,parameter,[1440],float32,1440
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.6.FFN_h_layer2.weight,parameter,"[720, 1440]",float32,1036800
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.6.FFN_h_layer2.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.7.deg_coef,parameter,"[1, 720, 2]",float32,1440
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.7.attention.Aw,parameter,"[72, 10, 1]",float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.7.attention.VeRow,parameter,"[72, 10, 72]",float32,51840
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.7.attention.Q.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.7.attention.Q.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.7.attention.K.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.7.attention.K.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.7.attention.E.weight,parameter,"[1440, 720]",float32,1036800
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.7.attention.E.bias,parameter,[1440],float32,1440
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.7.attention.V.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.7.attention.V.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.7.O_h.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.7.O_h.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.7.O_e.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.7.O_e.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.7.batch_norm1_h.weight,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.7.batch_norm1_h.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.7.batch_norm1_h.running_mean,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.7.batch_norm1_h.running_var,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.7.batch_norm1_h.num_batches_tracked,buffer,[],int64,1
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.7.batch_norm1_e.weight,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.7.batch_norm1_e.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.7.batch_norm1_e.running_mean,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.7.batch_norm1_e.running_var,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.7.batch_norm1_e.num_batches_tracked,buffer,[],int64,1
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.7.batch_norm2_h.weight,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.7.batch_norm2_h.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.7.batch_norm2_h.running_mean,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.7.batch_norm2_h.running_var,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.7.batch_norm2_h.num_batches_tracked,buffer,[],int64,1
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.7.FFN_h_layer1.weight,parameter,"[1440, 720]",float32,1036800
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.7.FFN_h_layer1.bias,parameter,[1440],float32,1440
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.7.FFN_h_layer2.weight,parameter,"[720, 1440]",float32,1036800
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.7.FFN_h_layer2.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.8.deg_coef,parameter,"[1, 720, 2]",float32,1440
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.8.attention.Aw,parameter,"[72, 10, 1]",float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.8.attention.VeRow,parameter,"[72, 10, 72]",float32,51840
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.8.attention.Q.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.8.attention.Q.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.8.attention.K.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.8.attention.K.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.8.attention.E.weight,parameter,"[1440, 720]",float32,1036800
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.8.attention.E.bias,parameter,[1440],float32,1440
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.8.attention.V.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.8.attention.V.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.8.O_h.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.8.O_h.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.8.O_e.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.8.O_e.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.8.batch_norm1_h.weight,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.8.batch_norm1_h.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.8.batch_norm1_h.running_mean,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.8.batch_norm1_h.running_var,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.8.batch_norm1_h.num_batches_tracked,buffer,[],int64,1
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.8.batch_norm1_e.weight,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.8.batch_norm1_e.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.8.batch_norm1_e.running_mean,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.8.batch_norm1_e.running_var,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.8.batch_norm1_e.num_batches_tracked,buffer,[],int64,1
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.8.batch_norm2_h.weight,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.8.batch_norm2_h.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.8.batch_norm2_h.running_mean,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.8.batch_norm2_h.running_var,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.8.batch_norm2_h.num_batches_tracked,buffer,[],int64,1
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.8.FFN_h_layer1.weight,parameter,"[1440, 720]",float32,1036800
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.8.FFN_h_layer1.bias,parameter,[1440],float32,1440
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.8.FFN_h_layer2.weight,parameter,"[720, 1440]",float32,1036800
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.8.FFN_h_layer2.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.9.deg_coef,parameter,"[1, 720, 2]",float32,1440
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.9.attention.Aw,parameter,"[72, 10, 1]",float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.9.attention.VeRow,parameter,"[72, 10, 72]",float32,51840
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.9.attention.Q.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.9.attention.Q.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.9.attention.K.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.9.attention.K.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.9.attention.E.weight,parameter,"[1440, 720]",float32,1036800
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.9.attention.E.bias,parameter,[1440],float32,1440
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.9.attention.V.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.9.attention.V.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.9.O_h.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.9.O_h.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.9.O_e.weight,parameter,"[720, 720]",float32,518400
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.9.O_e.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.9.batch_norm1_h.weight,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.9.batch_norm1_h.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.9.batch_norm1_h.running_mean,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.9.batch_norm1_h.running_var,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.9.batch_norm1_h.num_batches_tracked,buffer,[],int64,1
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.9.batch_norm1_e.weight,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.9.batch_norm1_e.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.9.batch_norm1_e.running_mean,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.9.batch_norm1_e.running_var,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.9.batch_norm1_e.num_batches_tracked,buffer,[],int64,1
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.9.batch_norm2_h.weight,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.9.batch_norm2_h.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.9.batch_norm2_h.running_mean,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.9.batch_norm2_h.running_var,buffer,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.9.batch_norm2_h.num_batches_tracked,buffer,[],int64,1
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.9.FFN_h_layer1.weight,parameter,"[1440, 720]",float32,1036800
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.9.FFN_h_layer1.bias,parameter,[1440],float32,1440
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.9.FFN_h_layer2.weight,parameter,"[720, 1440]",float32,1036800
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.grit_layers.9.FFN_h_layer2.bias,parameter,[720],float32,720
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.pooling.gate.weight,parameter,"[10, 720]",float32,7200
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.pooling.gate.bias,parameter,[10],float32,10
+vendor/monroe_src/checkpoints/default/weights.pt,encoder.pooling.value_proj.weight,parameter,"[720, 720]",float32,518400

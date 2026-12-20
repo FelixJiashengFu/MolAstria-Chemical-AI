@@ -1,0 +1,750 @@
+{
+  "revision": "c2c478ba80786e6db2f58e948cabc28afb2074fc",
+  "asset_bytes": 556194671,
+  "counts": {
+    "tensor_rows": 987,
+    "array_rows": 40,
+    "tree_rows": 5810,
+    "descriptor_rows": 121,
+    "selected_bits": 414
+  },
+  "neural_modules": {
+    "precision_1.1": {
+      "files": [
+        "pretrained/chemeleon_mp.pt",
+        "vendor/monroe_src/checkpoints/default/weights.pt",
+        "pretrained/tabicl-regressor-v2-20260212.ckpt",
+        "tuned/gated_97.pt",
+        "tuned/gated_347.pt"
+      ],
+      "parameters": 97766990
+    },
+    "precision_1.0": {
+      "files": [
+        "pretrained/chemeleon_mp.pt",
+        "vendor/monroe_src/checkpoints/default/weights.pt",
+        "pretrained/tabicl-regressor-v2-20260212.ckpt",
+        "artifacts/fusion_97.pt",
+        "artifacts/fusion_347.pt"
+      ],
+      "parameters": 97601100
+    },
+    "fast_1.0": {
+      "files": [
+        "pretrained/chemeleon_mp.pt",
+        "artifacts/residual_29.pt",
+        "artifacts/head_19.pt",
+        "artifacts/head_37.pt",
+        "artifacts/head_89.pt",
+        "artifacts/head_173.pt"
+      ],
+      "parameters": 19644455
+    }
+  },
+  "checkpoints": {
+    "artifacts/fusion_347.pt": {
+      "buffer": 5783,
+      "parameter": 850256
+    },
+    "artifacts/fusion_97.pt": {
+      "buffer": 5783,
+      "parameter": 850256
+    },
+    "artifacts/head_173.pt": {
+      "buffer": 5175,
+      "parameter": 443195
+    },
+    "artifacts/head_19.pt": {
+      "buffer": 5175,
+      "parameter": 443195
+    },
+    "artifacts/head_37.pt": {
+      "buffer": 5175,
+      "parameter": 443195
+    },
+    "artifacts/head_89.pt": {
+      "buffer": 5175,
+      "parameter": 443195
+    },
+    "artifacts/residual_29.pt": {
+      "buffer": 5180,
+      "parameter": 9157435
+    },
+    "pretrained/chemeleon_mp.pt": {
+      "parameter": 8714240
+    },
+    "pretrained/tabicl-regressor-v2-20260212.ckpt": {
+      "parameter": 28544991
+    },
+    "tuned/gated_347.pt": {
+      "buffer": 5783,
+      "parameter": 933201
+    },
+    "tuned/gated_97.pt": {
+      "buffer": 5783,
+      "parameter": 933201
+    },
+    "vendor/monroe_src/checkpoints/default/weights.pt": {
+      "buffer": 43527,
+      "parameter": 58641357,
+      "unused_upstream": 16294676
+    }
+  },
+  "configs": {
+    "pretrained/chemeleon_mp.pt": {
+      "d_v": 72,
+      "d_e": 14,
+      "d_h": 2048,
+      "bias": false,
+      "depth": 6,
+      "dropout": 0.0,
+      "activation": "relu",
+      "undirected": false,
+      "d_vd": null,
+      "V_d_transform": null,
+      "graph_transform": null
+    },
+    "pretrained/tabicl-regressor-v2-20260212.ckpt": {
+      "max_classes": 0,
+      "num_quantiles": 999,
+      "embed_dim": 128,
+      "col_num_blocks": 3,
+      "col_nhead": 8,
+      "col_num_inds": 128,
+      "col_affine": false,
+      "col_feature_group": "same",
+      "col_feature_group_size": 3,
+      "col_target_aware": true,
+      "col_ssmax": "qassmax-mlp-elementwise",
+      "row_num_blocks": 3,
+      "row_nhead": 8,
+      "row_num_cls": 4,
+      "row_rope_base": 100000,
+      "row_rope_interleaved": false,
+      "icl_num_blocks": 12,
+      "icl_nhead": 8,
+      "icl_ssmax": "qassmax-mlp-elementwise",
+      "ff_factor": 2,
+      "dropout": 0.0,
+      "activation": "gelu",
+      "norm_first": true,
+      "bias_free_ln": true,
+      "recompute": false
+    },
+    "Monroe": {
+      "hidden_dim": 720,
+      "num_layers": 10,
+      "num_heads": 10,
+      "emb_dim": 128,
+      "walk_len": 16,
+      "rbf_dim": 32,
+      "dropout": 0.05,
+      "use_stereo_edges": true,
+      "zero_vn_edge_rbf": false
+    }
+  },
+  "tree_files": {
+    "artifacts/hybrid_7.cbm": {
+      "features": 535,
+      "trees": 950,
+      "leaves": 60688,
+      "depth_histogram": {
+        "4": 1,
+        "5": 2,
+        "6": 947
+      },
+      "split_levels": 5696,
+      "scale": 1.0,
+      "bias": -3.1230111122131348,
+      "model_metadata": {
+        "nan_mode": "Min",
+        "eval_metric": "RMSE",
+        "iterations": 950,
+        "sampling_frequency": "PerTree",
+        "leaf_estimation_method": "Newton",
+        "random_score_type": "NormalWithModelSizeDecrease",
+        "grow_policy": "SymmetricTree",
+        "penalties_coefficient": 1,
+        "boosting_type": "Plain",
+        "model_shrink_mode": "Constant",
+        "feature_border_type": "GreedyLogSum",
+        "bayesian_matrix_reg": 0.1000000015,
+        "eval_fraction": 0,
+        "force_unit_auto_pair_weights": false,
+        "l2_leaf_reg": 3.5,
+        "random_strength": 1,
+        "rsm": 0.6499999762,
+        "boost_from_average": true,
+        "model_size_reg": 0.5,
+        "pool_metainfo_options": {
+          "tags": {}
+        },
+        "subsample": 0.8000000119,
+        "use_best_model": false,
+        "random_seed": 7,
+        "depth": 6,
+        "posterior_sampling": false,
+        "border_count": 254,
+        "classes_count": 0,
+        "auto_class_weights": "None",
+        "sparse_features_conflict_fraction": 0,
+        "leaf_estimation_backtracking": "AnyImprovement",
+        "best_model_min_trees": 1,
+        "model_shrink_rate": 0,
+        "min_data_in_leaf": 1,
+        "loss_function": "RMSE",
+        "learning_rate": 0.05600000173,
+        "score_function": "Cosine",
+        "task_type": "CPU",
+        "leaf_estimation_iterations": 1,
+        "bootstrap_type": "MVS",
+        "max_leaves": 64
+      }
+    },
+    "artifacts/hybrid_71.cbm": {
+      "features": 535,
+      "trees": 720,
+      "leaves": 184192,
+      "depth_histogram": {
+        "7": 1,
+        "8": 719
+      },
+      "split_levels": 5759,
+      "scale": 1.0,
+      "bias": -3.1230111122131348,
+      "model_metadata": {
+        "nan_mode": "Min",
+        "eval_metric": "RMSE",
+        "iterations": 720,
+        "sampling_frequency": "PerTree",
+        "leaf_estimation_method": "Newton",
+        "random_score_type": "NormalWithModelSizeDecrease",
+        "grow_policy": "SymmetricTree",
+        "penalties_coefficient": 1,
+        "boosting_type": "Plain",
+        "model_shrink_mode": "Constant",
+        "feature_border_type": "GreedyLogSum",
+        "bayesian_matrix_reg": 0.1000000015,
+        "eval_fraction": 0,
+        "force_unit_auto_pair_weights": false,
+        "l2_leaf_reg": 3.5,
+        "random_strength": 1,
+        "rsm": 0.6499999762,
+        "boost_from_average": true,
+        "model_size_reg": 0.5,
+        "pool_metainfo_options": {
+          "tags": {}
+        },
+        "subsample": 0.8000000119,
+        "use_best_model": false,
+        "random_seed": 71,
+        "depth": 8,
+        "posterior_sampling": false,
+        "border_count": 254,
+        "classes_count": 0,
+        "auto_class_weights": "None",
+        "sparse_features_conflict_fraction": 0,
+        "leaf_estimation_backtracking": "AnyImprovement",
+        "best_model_min_trees": 1,
+        "model_shrink_rate": 0,
+        "min_data_in_leaf": 1,
+        "loss_function": "RMSE",
+        "learning_rate": 0.05600000173,
+        "score_function": "Cosine",
+        "task_type": "CPU",
+        "leaf_estimation_iterations": 1,
+        "bootstrap_type": "MVS",
+        "max_leaves": 256
+      }
+    },
+    "artifacts/scale_fast.cbm": {
+      "features": 19,
+      "trees": 160,
+      "leaves": 2560,
+      "depth_histogram": {
+        "4": 160
+      },
+      "split_levels": 640,
+      "scale": 1.0,
+      "bias": 0.6400798559188843,
+      "model_metadata": {
+        "nan_mode": "Min",
+        "eval_metric": "RMSE",
+        "iterations": 160,
+        "sampling_frequency": "PerTree",
+        "leaf_estimation_method": "Newton",
+        "random_score_type": "NormalWithModelSizeDecrease",
+        "grow_policy": "SymmetricTree",
+        "penalties_coefficient": 1,
+        "boosting_type": "Plain",
+        "model_shrink_mode": "Constant",
+        "feature_border_type": "GreedyLogSum",
+        "bayesian_matrix_reg": 0.1000000015,
+        "eval_fraction": 0,
+        "force_unit_auto_pair_weights": false,
+        "l2_leaf_reg": 6,
+        "random_strength": 1,
+        "rsm": 1,
+        "boost_from_average": true,
+        "model_size_reg": 0.5,
+        "pool_metainfo_options": {
+          "tags": {}
+        },
+        "subsample": 0.8000000119,
+        "use_best_model": false,
+        "random_seed": 20261220,
+        "depth": 4,
+        "posterior_sampling": false,
+        "border_count": 254,
+        "classes_count": 0,
+        "auto_class_weights": "None",
+        "sparse_features_conflict_fraction": 0,
+        "leaf_estimation_backtracking": "AnyImprovement",
+        "best_model_min_trees": 1,
+        "model_shrink_rate": 0,
+        "min_data_in_leaf": 1,
+        "loss_function": "RMSE",
+        "learning_rate": 0.03500000015,
+        "score_function": "Cosine",
+        "task_type": "CPU",
+        "leaf_estimation_iterations": 1,
+        "bootstrap_type": "MVS",
+        "max_leaves": 16
+      }
+    },
+    "artifacts/scale_precision.cbm": {
+      "features": 19,
+      "trees": 160,
+      "leaves": 2560,
+      "depth_histogram": {
+        "4": 160
+      },
+      "split_levels": 640,
+      "scale": 1.0,
+      "bias": 0.6166356205940247,
+      "model_metadata": {
+        "nan_mode": "Min",
+        "eval_metric": "RMSE",
+        "iterations": 160,
+        "sampling_frequency": "PerTree",
+        "leaf_estimation_method": "Newton",
+        "random_score_type": "NormalWithModelSizeDecrease",
+        "grow_policy": "SymmetricTree",
+        "penalties_coefficient": 1,
+        "boosting_type": "Plain",
+        "model_shrink_mode": "Constant",
+        "feature_border_type": "GreedyLogSum",
+        "bayesian_matrix_reg": 0.1000000015,
+        "eval_fraction": 0,
+        "force_unit_auto_pair_weights": false,
+        "l2_leaf_reg": 6,
+        "random_strength": 1,
+        "rsm": 1,
+        "boost_from_average": true,
+        "model_size_reg": 0.5,
+        "pool_metainfo_options": {
+          "tags": {}
+        },
+        "subsample": 0.8000000119,
+        "use_best_model": false,
+        "random_seed": 20261220,
+        "depth": 4,
+        "posterior_sampling": false,
+        "border_count": 254,
+        "classes_count": 0,
+        "auto_class_weights": "None",
+        "sparse_features_conflict_fraction": 0,
+        "leaf_estimation_backtracking": "AnyImprovement",
+        "best_model_min_trees": 1,
+        "model_shrink_rate": 0,
+        "min_data_in_leaf": 1,
+        "loss_function": "RMSE",
+        "learning_rate": 0.03500000015,
+        "score_function": "Cosine",
+        "task_type": "CPU",
+        "leaf_estimation_iterations": 1,
+        "bootstrap_type": "MVS",
+        "max_leaves": 16
+      }
+    },
+    "artifacts/trend_7.cbm": {
+      "features": 535,
+      "trees": 950,
+      "leaves": 60800,
+      "depth_histogram": {
+        "6": 950
+      },
+      "split_levels": 5700,
+      "scale": 1.0,
+      "bias": 4.3782848874185376e-11,
+      "model_metadata": {
+        "nan_mode": "Min",
+        "eval_metric": "RMSE",
+        "iterations": 950,
+        "sampling_frequency": "PerTree",
+        "leaf_estimation_method": "Newton",
+        "random_score_type": "NormalWithModelSizeDecrease",
+        "grow_policy": "SymmetricTree",
+        "penalties_coefficient": 1,
+        "boosting_type": "Plain",
+        "model_shrink_mode": "Constant",
+        "feature_border_type": "GreedyLogSum",
+        "bayesian_matrix_reg": 0.1000000015,
+        "eval_fraction": 0,
+        "force_unit_auto_pair_weights": false,
+        "l2_leaf_reg": 3.5,
+        "random_strength": 1,
+        "rsm": 0.8999999762,
+        "boost_from_average": true,
+        "model_size_reg": 0.5,
+        "pool_metainfo_options": {
+          "tags": {}
+        },
+        "subsample": 0.8000000119,
+        "use_best_model": false,
+        "random_seed": 7,
+        "depth": 6,
+        "posterior_sampling": false,
+        "border_count": 254,
+        "classes_count": 0,
+        "auto_class_weights": "None",
+        "sparse_features_conflict_fraction": 0,
+        "leaf_estimation_backtracking": "AnyImprovement",
+        "best_model_min_trees": 1,
+        "model_shrink_rate": 0,
+        "min_data_in_leaf": 1,
+        "loss_function": "RMSE",
+        "learning_rate": 0.05600000173,
+        "score_function": "Cosine",
+        "task_type": "CPU",
+        "leaf_estimation_iterations": 1,
+        "bootstrap_type": "MVS",
+        "max_leaves": 64
+      }
+    },
+    "artifacts/trend_71.cbm": {
+      "features": 535,
+      "trees": 720,
+      "leaves": 184096,
+      "depth_histogram": {
+        "5": 1,
+        "8": 719
+      },
+      "split_levels": 5757,
+      "scale": 1.0,
+      "bias": 4.3782848874185376e-11,
+      "model_metadata": {
+        "nan_mode": "Min",
+        "eval_metric": "RMSE",
+        "iterations": 720,
+        "sampling_frequency": "PerTree",
+        "leaf_estimation_method": "Newton",
+        "random_score_type": "NormalWithModelSizeDecrease",
+        "grow_policy": "SymmetricTree",
+        "penalties_coefficient": 1,
+        "boosting_type": "Plain",
+        "model_shrink_mode": "Constant",
+        "feature_border_type": "GreedyLogSum",
+        "bayesian_matrix_reg": 0.1000000015,
+        "eval_fraction": 0,
+        "force_unit_auto_pair_weights": false,
+        "l2_leaf_reg": 3.5,
+        "random_strength": 1,
+        "rsm": 0.8999999762,
+        "boost_from_average": true,
+        "model_size_reg": 0.5,
+        "pool_metainfo_options": {
+          "tags": {}
+        },
+        "subsample": 0.8000000119,
+        "use_best_model": false,
+        "random_seed": 71,
+        "depth": 8,
+        "posterior_sampling": false,
+        "border_count": 254,
+        "classes_count": 0,
+        "auto_class_weights": "None",
+        "sparse_features_conflict_fraction": 0,
+        "leaf_estimation_backtracking": "AnyImprovement",
+        "best_model_min_trees": 1,
+        "model_shrink_rate": 0,
+        "min_data_in_leaf": 1,
+        "loss_function": "RMSE",
+        "learning_rate": 0.05600000173,
+        "score_function": "Cosine",
+        "task_type": "CPU",
+        "leaf_estimation_iterations": 1,
+        "bootstrap_type": "MVS",
+        "max_leaves": 256
+      }
+    },
+    "tuned/hybrid_7.cbm": {
+      "features": 535,
+      "trees": 1190,
+      "leaves": 75992,
+      "depth_histogram": {
+        "3": 1,
+        "4": 1,
+        "5": 2,
+        "6": 1186
+      },
+      "split_levels": 7133,
+      "scale": 1.0,
+      "bias": -3.1230111122131348,
+      "model_metadata": {
+        "nan_mode": "Min",
+        "eval_metric": "RMSE",
+        "iterations": 240,
+        "sampling_frequency": "PerTree",
+        "leaf_estimation_method": "Newton",
+        "random_score_type": "NormalWithModelSizeDecrease",
+        "grow_policy": "SymmetricTree",
+        "penalties_coefficient": 1,
+        "boosting_type": "Plain",
+        "model_shrink_mode": "Constant",
+        "feature_border_type": "GreedyLogSum",
+        "bayesian_matrix_reg": 0.1000000015,
+        "eval_fraction": 0,
+        "force_unit_auto_pair_weights": false,
+        "l2_leaf_reg": 6,
+        "random_strength": 1,
+        "rsm": 0.6999999881,
+        "boost_from_average": false,
+        "model_size_reg": 0.5,
+        "pool_metainfo_options": {
+          "tags": {}
+        },
+        "subsample": 0.8000000119,
+        "use_best_model": false,
+        "random_seed": 7,
+        "depth": 6,
+        "posterior_sampling": false,
+        "border_count": 254,
+        "classes_count": 0,
+        "auto_class_weights": "None",
+        "sparse_features_conflict_fraction": 0,
+        "leaf_estimation_backtracking": "AnyImprovement",
+        "best_model_min_trees": 1,
+        "model_shrink_rate": 0,
+        "min_data_in_leaf": 1,
+        "loss_function": "RMSE",
+        "learning_rate": 0.02899999917,
+        "score_function": "Cosine",
+        "task_type": "CPU",
+        "leaf_estimation_iterations": 1,
+        "bootstrap_type": "MVS",
+        "max_leaves": 64
+      }
+    },
+    "tuned/hybrid_71.cbm": {
+      "features": 535,
+      "trees": 960,
+      "leaves": 244816,
+      "depth_histogram": {
+        "4": 1,
+        "5": 2,
+        "7": 2,
+        "8": 955
+      },
+      "split_levels": 7668,
+      "scale": 1.0,
+      "bias": -3.1230111122131348,
+      "model_metadata": {
+        "nan_mode": "Min",
+        "eval_metric": "RMSE",
+        "iterations": 240,
+        "sampling_frequency": "PerTree",
+        "leaf_estimation_method": "Newton",
+        "random_score_type": "NormalWithModelSizeDecrease",
+        "grow_policy": "SymmetricTree",
+        "penalties_coefficient": 1,
+        "boosting_type": "Plain",
+        "model_shrink_mode": "Constant",
+        "feature_border_type": "GreedyLogSum",
+        "bayesian_matrix_reg": 0.1000000015,
+        "eval_fraction": 0,
+        "force_unit_auto_pair_weights": false,
+        "l2_leaf_reg": 6,
+        "random_strength": 1,
+        "rsm": 0.6999999881,
+        "boost_from_average": false,
+        "model_size_reg": 0.5,
+        "pool_metainfo_options": {
+          "tags": {}
+        },
+        "subsample": 0.8000000119,
+        "use_best_model": false,
+        "random_seed": 71,
+        "depth": 8,
+        "posterior_sampling": false,
+        "border_count": 254,
+        "classes_count": 0,
+        "auto_class_weights": "None",
+        "sparse_features_conflict_fraction": 0,
+        "leaf_estimation_backtracking": "AnyImprovement",
+        "best_model_min_trees": 1,
+        "model_shrink_rate": 0,
+        "min_data_in_leaf": 1,
+        "loss_function": "RMSE",
+        "learning_rate": 0.02899999917,
+        "score_function": "Cosine",
+        "task_type": "CPU",
+        "leaf_estimation_iterations": 1,
+        "bootstrap_type": "MVS",
+        "max_leaves": 256
+      }
+    }
+  },
+  "base_modes": {
+    "fast": {
+      "weights": {
+        "hybrid": 0.2936097070893475,
+        "trend": 0.11139000475884735,
+        "kernel": 0.4019173972609485,
+        "frozen": 0.06049053082320238,
+        "residual": 0.1325923600676543
+      },
+      "global_mae": 0.6443408528420222,
+      "development": {
+        "n": 1652,
+        "mae": 0.6443408528420222,
+        "rmse": 0.8836530846615855,
+        "medae": 0.4891060865934078,
+        "bias": 0.017693134227137974,
+        "r2": 0.8477360533976068,
+        "within_0.5": 0.511501210653753,
+        "within_1": 0.7990314769975787,
+        "over_2": 0.03934624697336562
+      },
+      "scale_quantile": {
+        "molecular": 2.686938698986678,
+        "scaffold": 2.482631644378197,
+        "selected": 2.686938698986678
+      },
+      "constant_interval": {
+        "molecular": 1.8717105304095067,
+        "scaffold": 1.5969069207012097,
+        "selected": 1.8717105304095067
+      },
+      "calibration_n": 536,
+      "calibration_groups": 220
+    },
+    "precision": {
+      "weights": {
+        "hybrid": 0.17639405126122673,
+        "spatial": 0.2535309256349393,
+        "fusion": 0.24140751269708474,
+        "tab3d": 0.32866751040674924
+      },
+      "global_mae": 0.6204340842579127,
+      "development": {
+        "n": 1652,
+        "mae": 0.6204340842579127,
+        "rmse": 0.8524622871199382,
+        "medae": 0.46021374287812367,
+        "bias": 0.023466154880709657,
+        "r2": 0.8582954365495552,
+        "within_0.5": 0.5363196125907991,
+        "within_1": 0.8171912832929782,
+        "over_2": 0.03389830508474576
+      },
+      "scale_quantile": {
+        "molecular": 2.5702700883601324,
+        "scaffold": 2.4188622976198113,
+        "selected": 2.5702700883601324
+      },
+      "constant_interval": {
+        "molecular": 1.6335025584141958,
+        "scaffold": 1.4919979422833798,
+        "selected": 1.6335025584141958
+      },
+      "calibration_n": 536,
+      "calibration_groups": 220
+    }
+  },
+  "trend_beta": [
+    0.1394655084952972,
+    -0.635655131743508,
+    -0.00757204494514982,
+    0.08561640780417686,
+    -0.6718026419854608
+  ],
+  "continuation": {
+    "version": "1.1",
+    "parent": "f27e71b95d17ce844ca621411907897a1e0cad72ba7360764673d6efe5302201",
+    "weights": {
+      "hybrid": 0.17639405126122673,
+      "spatial": 0.2535309256349393,
+      "fusion": 0.24140751269708474,
+      "tab3d": 0.32866751040674924
+    },
+    "method": "gated",
+    "estimators": 16,
+    "quantile": {
+      "molecular": 2.2189636279913603,
+      "scaffold": 2.436738380313953,
+      "selected": 2.436738380313953
+    },
+    "risk_cut": 0.6383081440779468,
+    "low_cut": 0.5277999047303215,
+    "development": {
+      "baseline": {
+        "n": 260,
+        "mae": 0.7101898502530095,
+        "rmse": 1.072172352298033,
+        "medae": 0.44852511225208547,
+        "bias": -0.08404232306513963,
+        "r2": 0.6794744865102826,
+        "within_0.5": 0.55,
+        "within_1": 0.7692307692307693,
+        "over_2": 0.08076923076923077
+      },
+      "continued": {
+        "n": 260,
+        "mae": 0.6511791514613243,
+        "rmse": 1.0241969849214825,
+        "medae": 0.3904339915633274,
+        "bias": -0.09782744380200681,
+        "r2": 0.7075171657492995,
+        "within_0.5": 0.6,
+        "within_1": 0.8153846153846154,
+        "over_2": 0.07307692307692308
+      },
+      "plain": {
+        "n": 260,
+        "mae": 0.6953806106873255,
+        "rmse": 1.0544053468188563,
+        "medae": 0.4295119276495345,
+        "bias": -0.09175516517504108,
+        "r2": 0.6900093494083401,
+        "within_0.5": 0.5615384615384615,
+        "within_1": 0.7961538461538461,
+        "over_2": 0.08461538461538462
+      },
+      "gated": {
+        "n": 260,
+        "mae": 0.6807659072328789,
+        "rmse": 1.0373554515833683,
+        "medae": 0.4357561565959396,
+        "bias": -0.08782149099907004,
+        "r2": 0.6999534871411519,
+        "within_0.5": 0.5538461538461539,
+        "within_1": 0.8076923076923077,
+        "over_2": 0.08461538461538462
+      },
+      "plain_extended": {
+        "n": 260,
+        "mae": 0.666139094806589,
+        "rmse": 1.0351489686725475,
+        "medae": 0.40787045740575034,
+        "bias": -0.10176111797797782,
+        "r2": 0.701228543643055,
+        "within_0.5": 0.573076923076923,
+        "within_1": 0.8115384615384615,
+        "over_2": 0.08076923076923077
+      }
+    },
+    "selected_epoch": 34,
+    "effective_training_count": 6096
+  }
+}
