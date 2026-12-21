@@ -7,6 +7,7 @@ import numpy as np
 from .common import *
 from .chemistry import NAMES,parse,bits,descriptors,rdBase
 from .kernel import tanimoto,prior,predict_krr
+from .platform_utils import is_apple_silicon, recommended_cpu_threads, resolve_device
 from .stack import predict_stack
 
 ERRORS={
@@ -46,13 +47,9 @@ class Predictor:
         self.meta=load(ART/'model.json')
         if self.meta['features']!=NAMES or self.meta['rdkit']!=rdBase.rdkitVersion:
             raise RuntimeError('RDKit feature version mismatch. Use the pinned environment.')
-        torch.set_num_threads(5)
-        if device=='auto':
-            device='cuda' if torch.cuda.is_available() and torch.cuda.mem_get_info()[0]>4*2**30 else 'cpu'
-        if device=='cuda':
-            if not torch.cuda.is_available():raise RuntimeError('CUDA is unavailable.')
-            torch.cuda.set_per_process_memory_fraction(.64)
-        self.device=device
+        self.threads=recommended_cpu_threads()
+        torch.set_num_threads(self.threads)
+        self.device,self.tabicl_device=resolve_device(device)
         self._resources={}
         with open(ART/'training_index.csv',encoding='utf-8') as f:
             self.index=list(csv.DictReader(f))
@@ -94,8 +91,9 @@ class Predictor:
             from .modern import ICL,ICLHASH
             if sha256(ICL)!=ICLHASH:raise ValueError('Unexpected TabICL checkpoint')
             state=archive('tab3d')
-            model=TabICLRegressor(n_estimators=4,batch_size=1,device=self.device,allow_auto_download=False,
-                        model_path=str(ICL),use_amp=False,use_fa3=False,n_jobs=4,
+            model=TabICLRegressor(n_estimators=4,batch_size=1,device=self.tabicl_device,allow_auto_download=False,
+                        model_path=str(ICL),use_amp=False,use_fa3=False,
+                        n_jobs=self.threads if is_apple_silicon() else 4,
                         random_state=SEED,offload_mode='auto')
             model.fit(state['tx'],state['ty'])
             return model,state
@@ -122,7 +120,7 @@ class Predictor:
             if kind=='trend':vals[kind]+=prior(x)@np.asarray(load(ART/'trend.json')['coef'])
         with torch.inference_mode():
             graph=collate(graphs,self.device)
-            dt=torch.as_tensor(x,device=self.device)
+            dt=torch.as_tensor(x,dtype=torch.float32,device=self.device)
             enc=self.cached('chemeleon',lambda:DMPNN.foundation().to(self.device).eval())
             ht=enc(graph)
             h=ht.cpu().numpy()
@@ -135,7 +133,7 @@ class Predictor:
                 vals[kind]=self.nn(kind+'_29',Transfer.empty)(graph,dt).cpu().numpy()
             if 'fusion' in keys:
                 from .fusion import Fusion
-                v=torch.as_tensor(np.column_stack((x,h,r)),device=self.device)
+                v=torch.as_tensor(np.column_stack((x,h,r)),dtype=torch.float32,device=self.device)
                 vals['fusion']=torch.stack([self.nn(f'fusion_{seed}',Fusion)(v).mean(1)
                                              for seed in [97,347]]).mean(0).cpu().numpy()
         if 'kernel' in keys:
@@ -180,7 +178,7 @@ class Predictor:
                 msg=str(e)
                 result[j]=dict(input=str(s),error=msg,message=ERRORS.get(msg,'输入超出模型支持范围。'))
         if not valid:return result
-        with threadpool_limits(limits=5):
+        with threadpool_limits(limits=self.threads):
             ids,smis,keys,scafs,x,b,gs,xyz,fields,seeds=zip(*valid)
             x,b=np.stack(x),np.stack(b)
             r=None

@@ -1,6 +1,7 @@
 """Continued state for the original precision mode. Original scoring remains selectable."""
 from .shared import *
 from .continue_train import load_continued
+from molsol.platform_utils import is_apple_silicon
 from molsol.stack import scale_input,scale_value
 from molsol.kernel import predict_krr
 from molsol.modern import ICL,ICLHASH
@@ -27,7 +28,7 @@ class State:
         def trees():
             return [CatBoostRegressor().load_model(str(TUNED/f'hybrid_{s}.cbm')) for s in [7,71]]
         inp=np.column_stack((x,b[:,load(ART/'hybrid_bits.json')]))
-        a=np.mean([m.predict(inp,thread_count=5) for m in cache('additional_trees',trees)],axis=0)
+        a=np.mean([m.predict(inp,thread_count=self.host.threads) for m in cache('additional_trees',trees)],axis=0)
         def reference():
             v=self.state
             return (np.vstack([self.host.ref[0],v['extra_x']]),self.all_bits,
@@ -41,9 +42,10 @@ class State:
         if sha256(ICL)!=ICLHASH:raise ValueError('Invalid TabICL checkpoint')
         state=archive('tab3d')
         v=np.load(TUNED/'context_extension.npz')
-        model=TabICLRegressor(n_estimators=self.meta['estimators'],batch_size=1,device=self.device,
+        model=TabICLRegressor(n_estimators=self.meta['estimators'],batch_size=1,device=self.host.tabicl_device,
                      allow_auto_download=False,model_path=str(ICL),use_amp=False,use_fa3=False,
-                     n_jobs=4,random_state=SEED,offload_mode='auto')
+                     n_jobs=self.host.threads if is_apple_silicon() else 4,
+                     random_state=SEED,offload_mode='auto')
         model.fit(np.vstack([state['tx'],v['x']]),np.concatenate([state['ty'],v['y']]))
         return model,state
     def evaluate(self,x,b,h,r):

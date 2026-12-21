@@ -6,11 +6,14 @@ from torch.nn import functional as F
 from .graphs import DMPNN
 from .chemistry import NAMES
 def setup():
-    torch.set_num_threads(3)
+    from .platform_utils import recommended_cpu_threads, mps_available, mps_possibly_faulty
+    torch.set_num_threads(recommended_cpu_threads() if sys.platform=='darwin' else 3)
     if torch.cuda.is_available():
         torch.cuda.set_per_process_memory_fraction(.53)
         print(torch.cuda.get_device_name(),torch.__version__,flush=True)
         return 'cuda'
+    if mps_available() and not mps_possibly_faulty():
+        print('Apple Silicon MPS available (defaulting to CPU for parity/latency)',torch.__version__,flush=True)
     return 'cpu'
 def scale(x):
     x=np.asarray(x,dtype=np.float64)

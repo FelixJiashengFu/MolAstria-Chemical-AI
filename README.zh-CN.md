@@ -1,6 +1,6 @@
 # MolAstria Chemical AI · 水溶解度预测
 
-**[English](README.md)** · [模型权重](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI) · [参数总表](docs/parameters/inventory.json) · [训练方法](docs/TRAINING.zh-CN.md) · [评估报告](docs/EVALUATION.zh-CN.md) · [来源与许可](ATTRIBUTION.md)
+**[English](README.md)** · [Apple 平台指南](docs/APPLE.zh-CN.md) · [模型权重](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI) · [参数总表](docs/parameters/inventory.json) · [训练方法](docs/TRAINING.zh-CN.md) · [评估报告](docs/EVALUATION.zh-CN.md) · [来源与许可](ATTRIBUTION.md)
 
 输入一个有机小分子的 SMILES，MolAstria 会估算它在**近室温水中的溶解度**，并给出预测区间、三个最相似训练分子的实测值，以及四个模型分支各自的判断。可通过 Python、命令行或中文桌面程序在本地运行。
 
@@ -21,7 +21,7 @@ python smoke_test.py
 python -m molsol.cli --smiles "O=c1ccc2ccccc2o1"
 ```
 
-本机验证环境为 Windows x64、RTX 2080、PyTorch 2.13.0、CUDA 12.6 和 RDKit 2026.09.1。相同平台可以将上述安装命令中的依赖文件替换为 [requirements-win.txt](requirements-win.txt)。其他平台尚未实测。模型启动时核对 RDKit 版本和特征顺序，测试脚本会复算香豆素并检查盐类输入能否正确拦截。
+最初验证环境为 Windows x64、RTX 2080、PyTorch 2.13.0、CUDA 12.6 和 RDKit 2026.09.1，可替换为 [requirements-win.txt](requirements-win.txt)。在 **Apple Silicon Mac（macOS 14+，arm64）**上，请使用 [requirements-macos-arm64.txt](requirements-macos-arm64.txt) 或直接运行 `./macos/setup_mac.sh`，自动完成环境搭建、权重校验、一致性测试及 `dist/MolAstria.app` 启动包构建；M2 实测数据、Metal/MPS 混合调度与已知边界详见 [Apple 平台指南](docs/APPLE.zh-CN.md)。Linux 尚未实测。模型启动时核对 RDKit 版本和特征顺序，测试脚本会复算香豆素并检查盐类输入能否正确拦截。
 
 | 运行模式 | 选择方式 | 适用场景 | 香豆素 logS |
 |---|---|---|---:|
@@ -52,7 +52,7 @@ python download_model.py --check
 - 使用 [examples.csv](examples.csv) 作为模板。UTF-8 文件需含 `SMILES` 列，可带 `id`。结果保留输入顺序，记录浓度、区间、适用域提示、近邻来源和错误。已有文件不会被覆盖。返回码 2 表示至少一行未能预测。[查看导出字段](molsol/cli.py)
 - 安装 `PySide6-Essentials==6.12.1`，在图形环境中运行 `python -m molsol.desktop`。Windows 锁定清单已包含桌面依赖。
 - 多条查询可复用 `model.predict_many(smiles, mode="fast")`。初始化时指定 `continuation=False` 加载续训前的精细模型。每批最多 48 个查询，Monroe 子批次最多 24 个分子。
-- 自动模式只在 CUDA 可用且空闲显存超过 4 GiB 时使用 GPU，PyTorch 分配器的上限为总显存的 64%。运行中显存不足不会自动切换设备。可缩小批次，或重新指定 `device="cpu"`。CPU 精细推理可能耗时较长。
+- 自动模式只在 CUDA 可用且空闲显存超过 4 GiB 时使用 GPU，PyTorch 分配器的上限为总显存的 64%。在 Apple Silicon 上，`auto` 按实测延迟与精度默认走 CPU（优化线程数）；显式指定 `--device mps` 可让 CheMeleon、Monroe、融合网络与快速模式神经模块运行于 Metal，并自动将 TabICLv2 保留在 CPU 以防减速与漂移（详见 [docs/APPLE.zh-CN.md](docs/APPLE.zh-CN.md)）。运行中显存不足不会自动切换设备。可缩小批次，或重新指定 `device="cpu"`。CPU 精细推理可能耗时较长。
 - `3d_failed` 表示构象生成或优化失败。可单独尝试二维快速模式。若返回 `multiple_fragments` 或 `net_charge`，请核对研究对象。直接删除对离子或改写电荷可能改变实际测量对象。
 
 </details>

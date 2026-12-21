@@ -3,12 +3,14 @@ import sys, csv, os
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from PySide6.QtCore import Qt,QTimer,QSize,QUrl,QRectF,QPointF
-from PySide6.QtGui import (QColor,QFont,QFontDatabase,QPainter,QPen,QPixmap,QDesktopServices,
+from PySide6.QtGui import (QAction,QColor,QFont,QFontDatabase,QKeySequence,QPainter,QPen,QPixmap,QDesktopServices,
                            QIcon,QPolygonF,QFontMetrics)
 from PySide6.QtWidgets import (QApplication,QMainWindow,QWidget,QLabel,QVBoxLayout,QHBoxLayout,
     QPushButton,QLineEdit,QComboBox,QFileDialog,QFrame,QMessageBox,QScrollArea,QSizePolicy)
 from .common import ROOT,ART,MODEL_DIR,load
 from .cli import read_csv,write_csv
+from .platform_utils import (available_device_options, default_save_dir, empty_accelerator_cache,
+                             is_macos, is_windows, platform_summary, ui_font_families)
 
 INK='#142f36'
 TEAL='#00685e'
@@ -18,26 +20,26 @@ EXAMPLES={'香豆素':'O=c1ccc2ccccc2o1','咖啡因':'Cn1c(=O)c2c(ncn2C)n(C)c1=O
           '环辛烷':'C1CCCCCCC1','香草醛':'COc1cc(C=O)ccc1O'}
 NOTE='续训版的区间以 90% 为目标，EPA 留出集实测覆盖率为 88.9%。单个分子的误差可能更大。'
 STYLE="""
-QWidget {color:#142f36; font-family:"Microsoft YaHei UI","Microsoft YaHei";font-size:14px;}
-QWidget#page,QScrollArea{background:#f2f5f4;border:none;}
-QFrame#card {background:white; border:1px solid #d6e1df;border-radius:16px;}
-QFrame#banner {background:#103c40;border:0;border-radius:16px;}
-QFrame#banner QLabel {background:transparent;}
-QLineEdit,QComboBox {background:white;border:1px solid #b2c4c1;border-radius:7px;
- padding:9px 11px; min-height:23px; selection-background-color:#00685e;}
-QLineEdit:focus,QComboBox:focus {border:2px solid #20857a;padding:8px 10px;}
-QComboBox QAbstractItemView {background:white;selection-background-color:#def3ed;selection-color:#11363c;}
-QPushButton {background:white;color:#215953;border:1px solid #c2d4cf;
- font-weight:600;border-radius:8px;padding:9px 13px;min-height:21px;}
-QPushButton:hover {background:#e4f4f0;border-color:#509f95;}
-QPushButton:pressed {background:#ccebe4;}
-QPushButton#primary {background:#00685e;color:white;border:1px solid #00685e;font-size:16px;padding:12px;}
-QPushButton#primary:hover {background:#095b54;}
-QPushButton#chip {border:none;background:#eef5f3;padding:5px 8px;font-size:13px;color:#215953;}
-QPushButton#chip:hover{background:#d8efea;}
-QPushButton:disabled,QPushButton#primary:disabled {color:#738c88;background:#e8efed;border:1px solid #dde8e5;}
-QToolTip {color:white;background:#123b40;padding:5px;}
-"""
+QWidget {{color:#142f36; font-family:{fonts};font-size:14px;}}
+QWidget#page,QScrollArea{{background:#f2f5f4;border:none;}}
+QFrame#card {{background:white; border:1px solid #d6e1df;border-radius:16px;}}
+QFrame#banner {{background:#103c40;border:0;border-radius:16px;}}
+QFrame#banner QLabel {{background:transparent;}}
+QLineEdit,QComboBox {{background:white;color:#142f36;border:1px solid #b2c4c1;border-radius:7px;
+ padding:7px 10px; min-height:21px; selection-background-color:#00685e; selection-color:white;}}
+QLineEdit:focus,QComboBox:focus {{border:2px solid #20857a;padding:6px 9px;}}
+QComboBox QAbstractItemView {{background:white;color:#142f36;selection-background-color:#def3ed;selection-color:#11363c;}}
+QPushButton {{background:white;color:#215953;border:1px solid #c2d4cf;
+ font-weight:600;border-radius:8px;padding:7px 12px;min-height:20px;}}
+QPushButton:hover {{background:#e4f4f0;border-color:#509f95;}}
+QPushButton:pressed {{background:#ccebe4;}}
+QPushButton#primary {{background:#00685e;color:white;border:1px solid #00685e;font-size:15px;padding:9px;}}
+QPushButton#primary:hover {{background:#095b54;}}
+QPushButton#chip {{border:none;background:#eef5f3;padding:5px 8px;font-size:13px;color:#215953;}}
+QPushButton#chip:hover{{background:#d8efea;}}
+QPushButton:disabled,QPushButton#primary:disabled {{color:#738c88;background:#e8efed;border:1px solid #dde8e5;}}
+QToolTip {{color:white;background:#123b40;padding:5px;}}
+""".format(fonts=ui_font_families())
 
 def text(s,size=14,color=INK,bold=False,wrap=False):
     w=QLabel(s)
@@ -73,11 +75,14 @@ def rule():
     line.setStyleSheet('background:#dfebe8;')
     return line
 
-def brand():
-    pm=QPixmap(96,96)
+def brand(size=96, dpr=2):
+    px=int(round(size*dpr))
+    pm=QPixmap(px,px)
     pm.fill(Qt.transparent)
     p=QPainter(pm)
     p.setRenderHint(QPainter.Antialiasing)
+    s=px/96.0
+    p.scale(s,s)
     p.setPen(Qt.NoPen)
     p.setBrush(QColor(TEAL))
     p.drawRoundedRect(0,0,96,96,24,24)
@@ -89,33 +94,35 @@ def brand():
         p.setBrush(QColor('#ffc781' if i==1 else '#fafefa'))
         p.drawEllipse(pt,8,8)
     p.end()
+    pm.setDevicePixelRatio(dpr)
     return pm
 
-def draw(s,w,h):
+def draw(s,w,h,dpr=2):
     from rdkit import Chem,rdBase
     from rdkit.Chem.Draw import rdMolDraw2D
     if not s or len(s)>1200:return QPixmap()
     with rdBase.BlockLogs():mol=Chem.MolFromSmiles(s.strip())
     if mol is None or not 1<=mol.GetNumHeavyAtoms()<=70:return QPixmap()
-    painter=rdMolDraw2D.MolDraw2DCairo(w*2,h*2)
+    scale=max(2,int(round(dpr)))
+    painter=rdMolDraw2D.MolDraw2DCairo(w*scale,h*scale)
     op=painter.drawOptions()
-    op.bondLineWidth=3 if h>100 else 2
+    op.bondLineWidth=(3 if h>100 else 2)*(scale/2)
     op.setBackgroundColour((1,1,1))
     op.padding=.08
     op.addAtomIndices=False
-    op.maxFontSize=38 if h>100 else 17
+    op.maxFontSize=int((38 if h>100 else 17)*(scale/2))
     painter.DrawMolecule(mol)
     painter.FinishDrawing()
     px=QPixmap()
     px.loadFromData(painter.GetDrawingText(),'PNG')
-    px.setDevicePixelRatio(2)
+    px.setDevicePixelRatio(scale)
     return px
 
 class Interval(QWidget):
     def __init__(self):
         super().__init__()
         self.values=None
-        self.setMinimumHeight(60)
+        self.setMinimumHeight(52)
         self.setToolTip('圆点为预测值，横线表示校准后的区间。刻度为 log₁₀(mol/L)。')
     def paintEvent(self,event):
         import math
@@ -142,7 +149,7 @@ class Neighbor(QWidget):
     def __init__(self):
         super().__init__()
         row=box(True,12);self.setLayout(row)
-        self.pic=QLabel();self.pic.setFixedSize(84,53);self.pic.setAlignment(Qt.AlignCenter)
+        self.pic=QLabel();self.pic.setFixedSize(84,48);self.pic.setAlignment(Qt.AlignCenter)
         row.addWidget(self.pic)
         info=box(gap=3)
         self.smiles=text('',13,INK,True)
@@ -163,7 +170,7 @@ class Neighbor(QWidget):
         self.smiles.setText(QFontMetrics(self.smiles.font()).elidedText(self.s,Qt.ElideMiddle,max(10,self.smiles.width()-3)))
     def fill(self,d):
         self.s=d['smiles']
-        self.pic.setPixmap(draw(self.s,84,52))
+        self.pic.setPixmap(draw(self.s,84,47,self.devicePixelRatioF()))
         self.smiles.setToolTip(self.s)
         self.elide()
         self.origin.setText(f"{d.get('source','AqSolDBc')}  ·  第 {d['line']} 行")
@@ -173,25 +180,25 @@ class Neighbor(QWidget):
 class Window(QMainWindow):
     def __init__(self):
         super().__init__()
-        if 'Microsoft YaHei UI' not in QFontDatabase.families():
+        if is_windows() and 'Microsoft YaHei UI' not in QFontDatabase.families():
             for font in ('msyh.ttc','msyhbd.ttc','arial.ttf','seguisym.ttf'):
                 p=Path(os.environ.get('WINDIR','C:/Windows'))/'Fonts'/font
                 if p.is_file():QFontDatabase.addApplicationFont(str(p))
         self.setWindowTitle('MolAstria Chemical AI   ·   水溶解度预测')
-        logo=brand()
+        logo=brand(96,2)
         self.setWindowIcon(QIcon(logo))
         self.setStyleSheet(STYLE)
-        self.resize(1080,839)
-        self.setMinimumSize(860,615)
+        self.resize(1080,790)
+        self.setMinimumSize(860,625)
         area=QScrollArea()
         area.setWidgetResizable(True)
         self.setCentralWidget(area)
         page=QWidget()
         page.setObjectName('page')
         area.setWidget(page)
-        layout=box(gap=17,margins=(26,18,26,18));page.setLayout(layout)
+        layout=box(gap=9,margins=(24,10,24,10));page.setLayout(layout)
         top=box(True,12)
-        icon=QLabel();icon.setPixmap(logo.scaled(40,40,Qt.KeepAspectRatio,Qt.SmoothTransformation))
+        icon=QLabel();icon.setPixmap(brand(40,2))
         top.addWidget(icon);top.addWidget(text('MolAstria',24,INK,True))
         top.addWidget(text('Chemical AI',16,TEAL,True))
         top.addSpacing(10);top.addWidget(text('水溶解度预测',16,MUTED))
@@ -202,7 +209,7 @@ class Window(QMainWindow):
         layout.addLayout(top)
         body=box(True,16)
         layout.addLayout(body,1)
-        left,form=card(gap=12)
+        left,form=card(gap=9,pad=18)
         left.setMinimumWidth(345)
         body.addWidget(left,4)
         form.addWidget(text('输入分子',20,INK,True))
@@ -221,7 +228,7 @@ class Window(QMainWindow):
             self.samples.append(btn);chips.addWidget(btn)
         chips.addStretch()
         form.addLayout(chips)
-        self.molecule=QLabel();self.molecule.setMinimumHeight(154)
+        self.molecule=QLabel();self.molecule.setMinimumHeight(136)
         self.molecule.setSizePolicy(QSizePolicy.Ignored,QSizePolicy.Expanding)
         self.molecule.setAlignment(Qt.AlignCenter)
         form.addWidget(self.molecule,1)
@@ -236,6 +243,14 @@ class Window(QMainWindow):
         self.mode.addItem('快速   ·   1.0 二维分子图','fast')
         self.mode.addItem('对照   ·   1.0 续训前权重','original')
         form.addWidget(self.mode)
+        dev_row=box(True,8)
+        dev_row.addWidget(text('计算设备',13,MUTED))
+        self.device_box=QComboBox()
+        self.device_box.setAccessibleName('计算设备')
+        for label,value in available_device_options():
+            self.device_box.addItem(label,value)
+        dev_row.addWidget(self.device_box,1)
+        form.addLayout(dev_row)
         self.run_button=button('预测水溶解度',self.estimate,'primary')
         form.addWidget(self.run_button)
         opts=box(True,8)
@@ -243,10 +258,10 @@ class Window(QMainWindow):
         self.save_button=button('导出本条结果',self.save)
         opts.addWidget(self.batch_button);opts.addWidget(self.save_button)
         form.addLayout(opts)
-        form.addWidget(text('批量文件需含 SMILES 列，可选 id 列。精细模式使用 6,096 个拟合结构。',12,MUTED,wrap=True))
-        rhs=box(gap=13)
+        form.addWidget(text('批量文件需含 SMILES 列，可选 id 列。\n精细模式使用 6,096 个拟合结构。',12,MUTED,wrap=True))
+        rhs=box(gap=11)
         body.addLayout(rhs,6)
-        banner,hero=card('banner',7,22)
+        banner,hero=card('banner',6,18)
         self.banner=banner
         rhs.addWidget(banner)
         header=box(True)
@@ -268,14 +283,14 @@ class Window(QMainWindow):
         hero.addWidget(self.interval)
         self.bounds=text('',14,'#f5fffd',True)
         hero.addWidget(self.bounds)
-        info,panel=card(gap=7,pad=16)
+        info,panel=card(gap=6,pad=14)
         rhs.addWidget(info)
         self.flags=text('',14,TEAL,True,True)
         panel.addWidget(self.flags)
         self.caveat=text('',13,MUTED,False,True)
-        self.caveat.setMinimumHeight(39)
+        self.caveat.setMinimumHeight(34)
         panel.addWidget(self.caveat)
-        bottom,near=card(gap=7,pad=17)
+        bottom,near=card(gap=6,pad=14)
         rhs.addWidget(bottom,1)
         line=box(True,12)
         line.addWidget(text('相似的训练分子',16,INK,True))
@@ -294,15 +309,64 @@ class Window(QMainWindow):
         layout.addWidget(self.status)
         layout.addWidget(text('仅用于近室温水溶解度初筛。模型未指定精确 pH、温度或晶型。'+NOTE,12,MUTED,False,True))
         self.pool=ThreadPoolExecutor(max_workers=1)
-        self.job=None;self.model=None;self.sample=None;self.error_msg=''
+        self.job=None;self.model=None;self._loaded_device=None;self.sample=None;self.error_msg=''
         self.timer=QTimer(self);self.timer.setInterval(150); self.timer.timeout.connect(self.finish)
         self.structure_timer=QTimer(self);self.structure_timer.setSingleShot(True)
         self.structure_timer.timeout.connect(self.redraw)
         self.input.textChanged.connect(self.invalidate)
         self.mode.currentIndexChanged.connect(self.invalidate)
+        self._build_menus()
         self.redraw()
         self.display(load(MODEL_DIR/'results/example.json'),True)
         self.status.setText('正在显示已保存的香豆素示例。输入结构后按回车即可预测。')
+
+    def _build_menus(self):
+        bar=self.menuBar()
+        file_menu=bar.addMenu('文件')
+        act_open=QAction('批量导入 CSV…',self)
+        act_open.setShortcut(QKeySequence.Open)
+        act_open.triggered.connect(self.batch)
+        file_menu.addAction(act_open)
+        act_save=QAction('导出本条结果…',self)
+        act_save.setShortcut(QKeySequence.Save)
+        act_save.triggered.connect(self.save)
+        file_menu.addAction(act_save)
+        file_menu.addSeparator()
+        act_report=QAction('续训对照报告',self)
+        act_report.setShortcut(QKeySequence('Ctrl+R'))
+        act_report.triggered.connect(self.show_report)
+        file_menu.addAction(act_report)
+
+        pred_menu=bar.addMenu('预测')
+        act_run=QAction('预测水溶解度',self)
+        act_run.setShortcut(QKeySequence('Ctrl+Return'))
+        act_run.triggered.connect(self.estimate)
+        pred_menu.addAction(act_run)
+        pred_menu.addSeparator()
+        for idx,label in enumerate(['精细 · 1.1 续训权重','快速 · 1.0 二维分子图','对照 · 1.0 续训前权重']):
+            act=QAction(label,self)
+            act.setShortcut(QKeySequence(f'Ctrl+{idx+1}'))
+            act.triggered.connect(lambda checked=False,i=idx:self.mode.setCurrentIndex(i))
+            pred_menu.addAction(act)
+
+        help_menu=bar.addMenu('帮助')
+        act_about=QAction('关于 MolAstria Chemical AI',self)
+        act_about.setMenuRole(QAction.AboutRole)
+        act_about.triggered.connect(self.show_about)
+        help_menu.addAction(act_about)
+        act_docs=QAction('查看本地说明',self)
+        act_docs.triggered.connect(lambda:QDesktopServices.openUrl(QUrl.fromLocalFile(str(ROOT/('README.zh-CN.md' if (ROOT/'README.zh-CN.md').exists() else 'README.md')))))
+        help_menu.addAction(act_docs)
+
+    def show_about(self):
+        from . import __version__
+        QMessageBox.about(self,'关于 MolAstria Chemical AI',
+            f'MolAstria Chemical AI v{__version__}\n\n'
+            '近室温水溶解度本地离线预测（4 分支集成 + 校准预测区间 + 近邻参照）。\n\n'
+            f'运行环境：{platform_summary()}\n'
+            f'模型目录：{MODEL_DIR}\n\n'
+            '提示：Apple Silicon 上自动模式默认使用 CPU 以避免 TabICLv2 的 MPS 减速与 AMP 数值漂移；'
+            '选择「MPS (Metal 混合)」时图编码器与融合网络将运行在 Metal 上。')
 
     def show_report(self):
         p=ROOT/'results/report.html'
@@ -318,7 +382,7 @@ class Window(QMainWindow):
         from rdkit.Chem import rdMolDescriptors as rm,Descriptors
         s=self.input.text().strip()
         try:
-            pm=draw(s,min(325,max(260,self.molecule.width()-15)),158)
+            pm=draw(s,min(325,max(260,self.molecule.width()-15)),158,self.devicePixelRatioF())
             self.molecule.setPixmap(pm)
             with rdBase.BlockLogs():m=Chem.MolFromSmiles(s) if s and not pm.isNull() else None
             self.identity.setText(f'{rm.CalcMolFormula(m)}    ·    {Descriptors.MolWt(m):.2f} g/mol' if m else '请核对分子结构')
@@ -351,7 +415,8 @@ class Window(QMainWindow):
         mg=r['mg_L']
         self.mass.setText((f"{float(f'{mg:.3g}'):,.0f}" if 1000<=mg<1e7 else f"{mg:.3g}")+' mg/L')
         tag=('精细 1.1' if r.get('model_version')=='1.1' else '对照 1.0') if r['mode']=='precision' else '快速 1.0'
-        self.which.setText('示例  ·  '+tag if example else tag+'  ·  '+r['device'].upper())
+        dev_tag='MPS 混合' if (r['device']=='mps' and r['mode']=='precision') else r['device'].upper()
+        self.which.setText('示例  ·  '+tag if example else tag+'  ·  '+dev_tag)
         self.bounds.setText(f"目标 90% 预测区间      {r['lower90']:.2f}  至  {r['upper90']:.2f}    logS")
         self.interval.values=(r['lower90'],r['logS'],r['upper90']);self.interval.update()
         same='训练集有相同连接结构' if r['in_training'] else '训练集无相同连接结构'
@@ -362,7 +427,7 @@ class Window(QMainWindow):
         self.save_button.setEnabled(True)
 
     def path_for(self,name):
-        path,_=QFileDialog.getSaveFileName(self,'另存为新文件',str(Path.home()/name),'CSV (*.csv)')
+        path,_=QFileDialog.getSaveFileName(self,'另存为新文件',str(default_save_dir()/name),'CSV (*.csv)')
         if not path:return
         if Path(path).exists():
             self.status.setText('该文件已存在，请另选名称。')
@@ -378,20 +443,21 @@ class Window(QMainWindow):
             except OSError as e:self.status.setText(str(e))
 
     def set_busy(self,busy):
-        for w in [self.run_button,self.batch_button,self.input,self.mode,*self.samples]:
+        for w in [self.run_button,self.batch_button,self.input,self.mode,self.device_box,*self.samples]:
             w.setEnabled(not busy)
         self.save_button.setEnabled(not busy and self.sample is not None)
         self.run_button.setText('计算中…' if busy else '预测水溶解度')
 
-    def process(self,pairs,mode,path):
+    def process(self,pairs,mode,device_req,path):
         from .predict import Predictor
         continued=mode=='precision'
-        if self.model is None or self.model.continuation!=continued:
+        if self.model is None or self.model.continuation!=continued or self._loaded_device!=device_req:
             self.model=None
-            import gc,torch
+            import gc
             gc.collect()
-            if torch.cuda.is_available():torch.cuda.empty_cache()
-            self.model=Predictor(continuation=continued)
+            empty_accelerator_cache()
+            self.model=Predictor(device=device_req,continuation=continued)
+            self._loaded_device=device_req
         ids,smiles=zip(*pairs)
         results=self.model.predict_many(smiles,'precision' if mode=='original' else mode)
         if path:
@@ -404,7 +470,7 @@ class Window(QMainWindow):
         self.error_msg=''
         self.set_busy(True)
         self.status.setText(f'正在本地处理 {len(pairs)} 个结构。首次加载模型需要一些时间。')
-        self.job=self.pool.submit(self.process,pairs,self.mode.currentData(),path)
+        self.job=self.pool.submit(self.process,pairs,self.mode.currentData(),self.device_box.currentData(),path)
         self.timer.start()
 
     def estimate(self):
@@ -444,6 +510,15 @@ class Window(QMainWindow):
 def main():
     app=QApplication(sys.argv)
     app.setApplicationName('MolAstria Chemical AI')
+    app.setApplicationDisplayName('MolAstria Chemical AI')
+    app.setOrganizationName('MolAstria')
+    app.setOrganizationDomain('molastria.ai')
+    if is_macos():
+        app.setQuitOnLastWindowClosed(True)
+        hints=app.styleHints()
+        if hasattr(hints,'setColorScheme') and hasattr(Qt,'ColorScheme'):
+            hints.setColorScheme(Qt.ColorScheme.Light)
+    app.setWindowIcon(QIcon(brand(128,2)))
     if not (MODEL_DIR/'results/example.json').is_file():
         QMessageBox.warning(None,'MolAstria','请先在项目目录运行 python download_model.py')
         return 1

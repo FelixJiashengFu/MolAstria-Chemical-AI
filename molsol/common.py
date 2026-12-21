@@ -1,8 +1,9 @@
 from pathlib import Path
-import json, hashlib
+import json, hashlib, os
 import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
-MODEL_DIR = ROOT / '.models'
+_model_override = os.environ.get('MOLASTRIA_MODEL_DIR')
+MODEL_DIR = Path(_model_override).expanduser().resolve() if _model_override else ROOT / '.models'
 ART = MODEL_DIR / 'artifacts'
 PRE = MODEL_DIR / 'pretrained'
 CACHE = ROOT / 'cache'

@@ -43,7 +43,7 @@ def trace(device):
     with torch.inference_mode():
         h = cache["chemeleon"](g).cpu().numpy()
         r = encode(cache["encoder3d"], [xyz], dev)
-        full = torch.as_tensor(np.column_stack([x, h, r]), device=dev)
+        full = torch.as_tensor(np.column_stack([x, h, r]), dtype=torch.float32, device=dev)
         _, tab = cache["enhanced_tabicl"]
         context = context_features(x, h, r, tab)
         data["shapes"] = {name: list(a.shape) for name,a in [
@@ -101,7 +101,7 @@ def trace(device):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--device",default="auto",choices=["auto","cpu","cuda"])
+    parser.add_argument("--device",default="auto",choices=["auto","cpu","cuda","mps"])
     parser.add_argument("--out",type=Path,help="Create a new JSON file instead of printing")
     args = parser.parse_args()
     output = json.dumps(trace(args.device),indent=2,allow_nan=False)

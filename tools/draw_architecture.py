@@ -33,9 +33,13 @@ def t(en,cn):return cn if zh else en
 
 def font(px,bold):
     options=([r"C:/Windows/Fonts/msyhbd.ttc" if bold else r"C:/Windows/Fonts/msyh.ttc",
+              "/System/Library/Fonts/PingFang.ttc",
+              "/System/Library/Fonts/Hiragino Sans GB.ttc",
               "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc" if bold else
               "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"] if zh else
-             [r"C:/Windows/Fonts/segoeuib.ttf" if bold else r"C:/Windows/Fonts/segoeui.ttf"])
+             [r"C:/Windows/Fonts/segoeuib.ttf" if bold else r"C:/Windows/Fonts/segoeui.ttf",
+              "/System/Library/Fonts/Supplemental/Arial Bold.ttf" if bold else
+              "/System/Library/Fonts/Supplemental/Arial.ttf"])
     for p in options:
         if Path(p).exists():return FontProperties(fname=p,size=px*0.72)
     return FontProperties(family="DejaVu Sans",size=px*0.72,weight="bold" if bold else "regular")

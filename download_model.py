@@ -3,10 +3,12 @@ from pathlib import Path
 import argparse
 import hashlib
 import json
+import os
 import sys
 
 HERE = Path(__file__).resolve().parent
-DEST = HERE / ".models"
+_OVERRIDE = os.environ.get("MOLASTRIA_MODEL_DIR")
+DEST = Path(_OVERRIDE).expanduser().resolve() if _OVERRIDE else HERE / ".models"
 REPO = "felixfufu723/MolAstria-Chemical-AI"
 REVISION = "c2c478ba80786e6db2f58e948cabc28afb2074fc"
 
@@ -14,7 +16,7 @@ REVISION = "c2c478ba80786e6db2f58e948cabc28afb2074fc"
 def inspect_files():
     manifest = json.loads((HERE / "model-files.json").read_text(encoding="utf-8"))
     wrong = []
-    if DEST.is_symlink() or DEST.resolve().parent != HERE:
+    if not _OVERRIDE and (DEST.is_symlink() or DEST.resolve().parent != HERE):
         raise ValueError("Expected a local .models directory")
     for name, record in manifest.items():
         path = DEST / name

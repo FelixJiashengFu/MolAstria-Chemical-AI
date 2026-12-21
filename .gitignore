@@ -20,5 +20,6 @@ __pycache__/
 artifacts/
 pretrained/
 tuned/
+dist/
 results/example.json
 .DS_Store

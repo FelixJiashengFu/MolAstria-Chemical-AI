@@ -39,7 +39,7 @@ def main():
     grp.add_argument('--smiles',nargs='+')
     grp.add_argument('--csv',type=Path)
     p.add_argument('--out',type=Path,help='Create a new CSV, never overwrite an existing file')
-    p.add_argument('--device',choices=['auto','cpu','cuda'],default='auto')
+    p.add_argument('--device',choices=['auto','cpu','cuda','mps'],default='auto')
     p.add_argument('--mode',choices=['fast','precision'],default='precision')
     p.add_argument('--original',action='store_true',help='Use the v1.0 checkpoint before continuation')
     args=p.parse_args()

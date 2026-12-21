@@ -1,6 +1,6 @@
 # MolAstria Chemical AI
 
-**[简体中文](README.zh-CN.md)** · [Model on Hugging Face](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI) · [Parameters](docs/parameters/inventory.json) · [Training](docs/TRAINING.md) · [Evaluation](docs/EVALUATION.md) · [Attribution](ATTRIBUTION.md)
+**[简体中文](README.zh-CN.md)** · [Apple Silicon guide](docs/APPLE.md) · [Model on Hugging Face](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI) · [Parameters](docs/parameters/inventory.json) · [Training](docs/TRAINING.md) · [Evaluation](docs/EVALUATION.md) · [Attribution](ATTRIBUTION.md)
 
 MolAstria estimates **aqueous solubility near room temperature** from a single SMILES string. It returns the predicted concentration, a calibrated prediction interval, the three closest measured references and a breakdown of the ensemble. Run it locally through Python, the CLI or a Chinese desktop app.
 
@@ -21,7 +21,7 @@ python smoke_test.py
 python -m molsol.cli --smiles "O=c1ccc2ccccc2o1"
 ```
 
-The tested system used Windows x64, an RTX 2080, PyTorch 2.13.0 with CUDA 12.6 and RDKit 2026.09.1. For that setup substitute [requirements-win.txt](requirements-win.txt) for the portable dependency list. Other platforms are unverified. Startup checks the exact RDKit version and feature order. The smoke test covers the precision and fast results for coumarin and rejection of a salt.
+The tested system used Windows x64, an RTX 2080, PyTorch 2.13.0 with CUDA 12.6 and RDKit 2026.09.1. For that setup substitute [requirements-win.txt](requirements-win.txt). On **Apple Silicon Macs (macOS 14+, arm64)**, use [requirements-macos-arm64.txt](requirements-macos-arm64.txt) or run `./macos/setup_mac.sh` to set up `.venv`, verify the models and build `dist/MolAstria.app`; see [Apple platform guide](docs/APPLE.md) for verified M2 benchmarks, Metal/MPS routing and limitations. Linux remains unverified. Startup checks the exact RDKit version and feature order. The smoke test covers the precision and fast results for coumarin and rejection of a salt.
 
 | Route | How to select | Use case | Coumarin logS |
 |---|---|---|---:|
@@ -51,7 +51,7 @@ python download_model.py --check
 
 - Use the [example CSV](examples.csv) as a template. UTF-8 input needs `SMILES` and may include `id`. Results keep input order and add estimates, units, interval endpoints, domain flags and nearest-reference information. Existing output files are protected. Exit 2 indicates at least one invalid record. See [CLI schema](molsol/cli.py).
 - Install `PySide6-Essentials==6.12.1` for the optional desktop app. Run `python -m molsol.desktop` in a graphical session. This dependency is already in the Windows list.
-- Reuse a predictor with `model.predict_many(smiles, mode="fast")`. Set `continuation=False` on initialization to compare original precision outputs. Queries are chunked at 48, with Monroe sub-batches up to 24. Auto selects CUDA only above 4 GiB of reported free VRAM, with PyTorch's allocator limited to 64% of total VRAM. If you run out of memory, retry explicitly on CPU or reduce the number of queries. CPU precision inference can be slow.
+- Reuse a predictor with `model.predict_many(smiles, mode="fast")`. Set `continuation=False` on initialization to compare original precision outputs. Queries are chunked at 48, with Monroe sub-batches up to 24. Auto selects CUDA only above 4 GiB of reported free VRAM, with PyTorch's allocator limited to 64% of total VRAM. On Apple Silicon, `auto` defaults to CPU (tuned thread count) for latency and numerical parity; explicit `--device mps` runs CheMeleon, Monroe, fusion and fast-mode neural layers on Metal while keeping TabICLv2 on CPU (see [docs/APPLE.md](docs/APPLE.md)). If you run out of memory, retry explicitly on CPU or reduce the number of queries. CPU precision inference can be slow.
 - A `3d_failed` result means geometry preparation failed or did not converge. Fast mode is a separate 2D estimate. A `multiple_fragments` or `net_charge` error calls for checking the intended chemical form. Removing counterions or changing charge can change the measured endpoint.
 
 </details>
