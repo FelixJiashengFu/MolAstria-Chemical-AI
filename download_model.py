@@ -11,8 +11,8 @@ _OVERRIDE = os.environ.get("MOLASTRIA_MODEL_DIR")
 _HUB_LAYOUT = (HERE / "artifacts/model.json").is_file()
 DEST = Path(_OVERRIDE).expanduser().resolve() if _OVERRIDE else (HERE if _HUB_LAYOUT else HERE / ".models")
 REPO = "felixfufu723/MolAstria-Chemical-AI"
-REVISION = "v1.2.0"
-PINNED_COMMIT = "561adccd4e93e15c5922af9166a3f1219ee9c8ea"
+REVISION = "v1.3.0"
+PINNED_COMMIT = REVISION
 
 
 def inspect_files():
@@ -38,9 +38,6 @@ def main():
     parser.add_argument("--check", action="store_true", help="Verify the local files without network access")
     args = parser.parse_args()
     missing = inspect_files()
-    if not args.check and any(name.startswith('v13/') for name in missing):
-        print('The 1.3 candidate is local. Extract its complete package to restore v13 files.',file=sys.stderr)
-        return 1
     if missing and not args.check:
         from huggingface_hub import snapshot_download
         print(f"Downloading {len(missing)} pinned model files to {DEST}", flush=True)

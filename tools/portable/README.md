@@ -1,8 +1,14 @@
 # Windows x64 CPU archive
 
-This private, unsigned build keeps the five 1.3 views, domain checks, local calibration and both optional panels. It requires no Python installation. Extract it fully before using **Open MolAstria.cmd**. Use **Check.cmd** for a manifest audit and offline inference tests. The CPU package does not include the earlier 1.0–1.2 or CUDA paths.
+This unsigned Windows release keeps the five 1.3 views, domain checks, local calibration and both optional panels. It requires no Python installation. Extract it fully before using **Open MolAstria.cmd**. Use **Check.cmd** for a manifest audit and offline inference tests. The CPU package does not include the earlier 1.0–1.2 or CUDA paths.
 
 The Python client and the array version have different model-file hashes. Both implement the same 1.3 transformations. The Windows package uses NumPy for the frozen graph encoder, batch-normalized residual networks and symmetric trees. The tree exporter reads numeric splits and verifies each converted model against the native evaluator. The complete application is then compared against the saved forecasts. The comparison is a test of numerical implementation, not new evidence of predictive accuracy.
+
+## Third-party library sources and replacement
+
+The Windows runtime uses separate, dynamically loaded Qt Base, Qt SVG, PySide6 and Shiboken6 libraries from 6.12.1. [Source archives, notices and build instructions](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/download/v1.3.0/MolAstria-Chemical-AI-1.3.0-Library-Sources.zip) are available alongside the Windows download. The runtime includes LGPL v3 and GPL v3 texts. Cairo 1.18.6 sources and notices are included in the same source archive.
+
+You may replace those libraries with modified, compatible builds, and debug modifications to them. Close MolAstria and replace the corresponding files under `runtime/packages/PySide6` or `runtime/packages/shiboken6` in a working copy, preserving the Python 3.12 x64 ABI and plugin layout. Launch with `Open MolAstria.cmd`. The archive integrity checker will report changed files. It does not control startup.
 
 ## Rebuild from the full application
 
@@ -22,4 +28,4 @@ Qt, Shiboken and the other native libraries stay separate from the application c
 
 ## 中文说明
 
-完整解压后双击 **Open MolAstria.cmd**。如需检查权重和程序，可双击 **Check.cmd**。本包使用内置的 CPU 运行环境，保留本征校正、物性输入、pH 推演和本地校准。解压目录包含运行库和许可说明，不会向系统 Python 安装依赖。它是个人本地候选包，未额外签名。
+完整解压后双击 **Open MolAstria.cmd**。如需检查权重和程序，可双击 **Check.cmd**。本包使用内置的 CPU 运行环境，保留本征校正、物性输入、pH 推演和本地校准。解压目录包含运行库和许可说明，不会向系统 Python 安装依赖。Windows 包未额外进行数字签名。

@@ -1,6 +1,6 @@
 # MolAstria Chemical AI · 1.2
 
-[English](README.md) · [GitHub 发行版](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/tag/v1.2.0) · [模型权重](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI/tree/v1.2.0) · [参数清单](docs/parameters/README.md) · [Apple Silicon](docs/APPLE.zh-CN.md) · [数据与许可](ATTRIBUTION.md)
+[English](README-1.2.md) · [GitHub 发行版](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/tag/v1.2.0) · [模型权重](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI/tree/v1.2.0) · [参数清单](docs/parameters/README.md) · [Apple Silicon](docs/APPLE.zh-CN.md) · [数据与许可](ATTRIBUTION.md)
 
 输入一个小分子的 SMILES，在本地估计近室温下的**水相溶解度**。结果包括 log₁₀(S / (mol·L⁻¹))、mol/L、mg/L、目标 90% 的预测区间，以及结构相近分子的实验值。Python 和 JSON 返回三个近邻，CSV 导出最近的一个。
 

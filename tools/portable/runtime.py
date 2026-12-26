@@ -1,4 +1,4 @@
-"""Prepare a relocatable Windows x64 private runtime from the verified Python archive and installed wheels."""
+"""Prepare a relocatable Windows x64 runtime from the verified Python archive and installed wheels."""
 from pathlib import Path
 from importlib.metadata import distribution
 import sys,zipfile,hashlib,shutil,base64,json
@@ -64,12 +64,12 @@ def install(root,cache):
         shutil.copyfile(cache/name,rt/name)
     (rt/'versions.json').write_text(json.dumps(dict(python='3.12.10',archive=RUNTIME_SHA,wheels=manifest),indent=2),encoding='utf8')
     (rt/'NOTICE.txt').write_text(
-        'Private, local Windows x64 runtime. This is not a signed installer.\n'
+        'MolAstria 1.3.0 Windows x64 runtime. This build is unsigned.\n'
         'CPython 3.12.10, https://www.python.org/downloads/release/python-31210/ . See LICENSE.txt.\n'
         'The runtime contains a subset of the installed NumPy, RDKit, Pillow, PySide6 Essentials, Shiboken6 and threadpoolctl wheels.\n'
         'Version information is in versions.json and included license notices are in packages/*.dist-info.\n'
         'Qt, PySide6 and Shiboken6 are separate dynamically loaded libraries, available under LGPL v3.\n'
         'Library files are unmodified and replaceable. See LGPL-3.0.txt and GPL-3.0.txt.\n'
         'Corresponding upstream source: https://code.qt.io/cgit/qt/qtbase.git/ and https://code.qt.io/cgit/pyside/pyside-setup.git/ .\n'
-        'Keep original notices with binaries. Check third-party terms before redistributing.\n',encoding='utf8')
+        'Corresponding sources and licenses: https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/download/v1.3.0/MolAstria-Chemical-AI-1.3.0-Library-Sources.zip\n',encoding='utf8')
 if __name__=='__main__':install(Path(sys.argv[1]).resolve(),Path(sys.argv[2]).resolve())

@@ -23,5 +23,8 @@ Predict.cmd --endpoint intrinsic --smiles "O=c1ccc2ccccc2o1"
 pH 敏感性范围未经特定 pH 的实测校准。物性辅助模型在 SolCbio3 历史面板中只覆盖 75.7%。
 温度、晶型、电离形式和测量流程都会影响结果。本工具只用于研究筛选。
 
-此版本面向本地运行，没有经过 Windows 数字签名。使用独立的嵌入式 Python 和转换后的 NumPy 权重，无需安装 PyTorch。
+此版本未额外进行 Windows 数字签名。使用独立的嵌入式 Python 和转换后的 NumPy 权重，无需安装 PyTorch。
 如需 GPU、旧版对照或训练功能，请使用 Python 完整包。运行库说明见 runtime\NOTICE.txt，数据和模型来源见 ATTRIBUTION.md。
+Qt、PySide6 和 Shiboken6 6.12.1 以 LGPL v3 提供，独立动态加载，可替换为兼容版本。
+许可见 runtime 下的 LGPL-3.0.txt 和 GPL-3.0.txt。对应源码及重新链接说明可从以下地址下载。
+https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/download/v1.3.0/MolAstria-Chemical-AI-1.3.0-Library-Sources.zip

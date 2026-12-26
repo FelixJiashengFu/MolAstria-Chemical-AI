@@ -1,4 +1,6 @@
-# MolAstria Chemical AI 1.3 · 本地候选版
+# MolAstria Chemical AI 1.3.0
+
+[GitHub v1.3.0](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/tag/v1.3.0) · [Windows 免安装版](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/download/v1.3.0/MolAstria-Chemical-AI-1.3.0-Windows-x64.zip) · [Python 轻量包](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/download/v1.3.0/MolAstria-Chemical-AI-1.3.0-Graph.zip) · [Python 完整包](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/download/v1.3.0/MolAstria-Chemical-AI-1.3.0-Full.zip) · [Hugging Face 权重](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI/tree/v1.3.0)
 
 [English](README.md) · [离线验证报告](results/report-1.3.html) · [数值表](results/v13/metrics.csv) · [来源及许可](ATTRIBUTION.md) · [历史版本 1.2](README-1.2.zh-CN.md)
 
@@ -20,7 +22,20 @@
 
 ## 在本机运行
 
-使用完整解压的应用包及 Python 3.12。1.3 权重随候选包提供。GitHub 与 Hugging Face 公开的 1.2 下载器无法补齐这批新权重。下列命令在已激活的 Python 环境运行。Windows 用户可创建同目录的 `.venv` 后双击 `Open MolAstria 1.3.cmd`，也可用环境变量 `MOLASTRIA_ENV` 指向现有的虚拟环境。
+**Windows x64**　下载并完整解压免安装版，双击 `Open MolAstria.cmd` 即可在 CPU 上使用，`Check.cmd` 可核验安装。此包未额外签名，内置 Python，无需另装 PyTorch。另提供[第三方库源码及许可说明](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/download/v1.3.0/MolAstria-Chemical-AI-1.3.0-Library-Sources.zip)。
+
+**Python 3.12**　轻量包附带 30 个 1.3 推理文件，完整包附带全部 72 个模型文件。GitHub 自动生成的源码归档不含模型。从源码安装时，在独立 Python 环境执行以下命令。
+
+```bash
+git clone --branch v1.3.0 https://github.com/FelixJiashengFu/MolAstria-Chemical-AI.git
+cd MolAstria-Chemical-AI
+python -m pip install -r requirements.txt
+python download_model.py
+python verify.py
+python smoke_test.py
+```
+
+下方命令适用于已解压的 Python 轻量包。Windows 用户可创建同目录的 `.venv` 后双击 `Open MolAstria 1.3.cmd`，也可用环境变量 `MOLASTRIA_ENV` 指向现有的虚拟环境。
 
 ```powershell
 py -3.12 -m venv .venv
@@ -52,7 +67,7 @@ for name, row in profile.items():
     print(row["neighbors"][0], row["warnings"])
 ```
 
-Python 的无参数 `Predictor()` 保持 1.2 旧行为。1.3 需显式传入版本。命令行和桌面默认使用 1.3。完整版原有命令 `--mode compact`、`--mode precision`、`--version 1.1`、`--original` 和 `--mode fast` 仍可单独使用。1.3 的香豆素综合水相示例约为 −1.733 logS。
+完整安装中，Python 的无参数 `Predictor()` 保持 1.2 旧行为。轻量包默认使用 1.3。为避免歧义，建议显式传入版本。命令行和桌面默认使用 1.3。完整版原有命令 `--mode compact`、`--mode precision`、`--version 1.1`、`--original` 和 `--mode fast` 仍可单独使用。1.3 的香豆素综合水相示例约为 −1.733 logS。
 
 ## 需要额外数据的三种功能
 
@@ -82,4 +97,4 @@ python -m molsol.cli --endpoint buffer --calibration measured.csv --csv examples
 - ChEMBL 本征面板的专用模型误差为 1.410，经跨终点校正后为 0.664。这是观察首轮结果后作出的改进，只能当作回测。另留出的 43 个 QsarDB 分子上，1.2、专用模型和校正模型分别为 0.881、0.734 和 0.823，校正模型相对 1.2 的差异区间跨零。
 - SolCbio3 874 条历史记录上的 MAE 分别为 1.2 的 0.805、1.3 专用模型的 0.765、结构校正版的 0.815。使用额外两项物性时为 0.702，辅助区间只覆盖 75.7%。请按实际可得的输入条件比较。
 
-另见[方法、训练参数和分区审计](docs/METHODS-1.3.zh-CN.md)、[浓度筛选与排序](results/v13/screening.csv)和[离线验证报告](results/report-1.3.html)。Biogen 的 Spearman 秩相关系数从 0.660 下降至 0.613。本地候选版没有改变已经发布的 v1.2.0。
+另见[方法、训练参数和分区审计](docs/METHODS-1.3.zh-CN.md)、[浓度筛选与排序](results/v13/screening.csv)和[离线验证报告](results/report-1.3.html)。Biogen 的 Spearman 秩相关系数从 0.660 下降至 0.613。[独立复跑](results/v13/reproduction.csv)中，12 个面板的 MAE 最大变化小于 0.004 logS。旧版 v1.2.0 仍可下载。

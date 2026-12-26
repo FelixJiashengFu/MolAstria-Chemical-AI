@@ -652,6 +652,567 @@ v12/long/gated_97.pt,res.2.weight,parameter,"[32, 80]",float32,2560
 v12/long/gated_97.pt,res.2.bias,parameter,[32],float32,32
 v12/long/gated_97.pt,res.4.weight,parameter,"[1, 32]",float32,32
 v12/long/gated_97.pt,res.4.bias,parameter,[1],float32,1
+v13/balance-137.pt,desc.0.weight,parameter,"[128, 121]",float32,15488
+v13/balance-137.pt,desc.0.bias,parameter,[128],float32,128
+v13/balance-137.pt,desc.1.weight,parameter,[128],float32,128
+v13/balance-137.pt,desc.1.bias,parameter,[128],float32,128
+v13/balance-137.pt,desc.1.running_mean,buffer,[128],float32,128
+v13/balance-137.pt,desc.1.running_var,buffer,[128],float32,128
+v13/balance-137.pt,desc.1.num_batches_tracked,buffer,[],int64,1
+v13/balance-137.pt,graph.1.weight,parameter,"[256, 2048]",float32,524288
+v13/balance-137.pt,graph.2.weight,parameter,[256],float32,256
+v13/balance-137.pt,graph.2.bias,parameter,[256],float32,256
+v13/balance-137.pt,graph.2.running_mean,buffer,[256],float32,256
+v13/balance-137.pt,graph.2.running_var,buffer,[256],float32,256
+v13/balance-137.pt,graph.2.num_batches_tracked,buffer,[],int64,1
+v13/balance-137.pt,fp.1.weight,parameter,"[96, 512]",float32,49152
+v13/balance-137.pt,fp.2.weight,parameter,[96],float32,96
+v13/balance-137.pt,fp.2.bias,parameter,[96],float32,96
+v13/balance-137.pt,fp.2.running_mean,buffer,[96],float32,96
+v13/balance-137.pt,fp.2.running_var,buffer,[96],float32,96
+v13/balance-137.pt,fp.2.num_batches_tracked,buffer,[],int64,1
+v13/balance-137.pt,trunk.0.weight,parameter,"[256, 480]",float32,122880
+v13/balance-137.pt,trunk.0.bias,parameter,[256],float32,256
+v13/balance-137.pt,trunk.1.weight,parameter,[256],float32,256
+v13/balance-137.pt,trunk.1.bias,parameter,[256],float32,256
+v13/balance-137.pt,trunk.1.running_mean,buffer,[256],float32,256
+v13/balance-137.pt,trunk.1.running_var,buffer,[256],float32,256
+v13/balance-137.pt,trunk.1.num_batches_tracked,buffer,[],int64,1
+v13/balance-137.pt,trunk.4.weight,parameter,"[128, 256]",float32,32768
+v13/balance-137.pt,trunk.4.bias,parameter,[128],float32,128
+v13/balance-137.pt,trunk.5.weight,parameter,[128],float32,128
+v13/balance-137.pt,trunk.5.bias,parameter,[128],float32,128
+v13/balance-137.pt,trunk.5.running_mean,buffer,[128],float32,128
+v13/balance-137.pt,trunk.5.running_var,buffer,[128],float32,128
+v13/balance-137.pt,trunk.5.num_batches_tracked,buffer,[],int64,1
+v13/balance-137.pt,residual.weight,parameter,"[5, 128]",float32,640
+v13/balance-137.pt,residual.bias,parameter,[5],float32,5
+v13/balance-137.pt,scale.weight,parameter,"[5, 128]",float32,640
+v13/balance-137.pt,scale.bias,parameter,[5],float32,5
+v13/balance-137.pt,domain.weight,parameter,"[1, 128]",float32,128
+v13/balance-137.pt,domain.bias,parameter,[1],float32,1
+v13/balance-137.pt,aux.weight,parameter,"[2, 128]",float32,256
+v13/balance-137.pt,aux.bias,parameter,[2],float32,2
+v13/balance-471.pt,desc.0.weight,parameter,"[128, 121]",float32,15488
+v13/balance-471.pt,desc.0.bias,parameter,[128],float32,128
+v13/balance-471.pt,desc.1.weight,parameter,[128],float32,128
+v13/balance-471.pt,desc.1.bias,parameter,[128],float32,128
+v13/balance-471.pt,desc.1.running_mean,buffer,[128],float32,128
+v13/balance-471.pt,desc.1.running_var,buffer,[128],float32,128
+v13/balance-471.pt,desc.1.num_batches_tracked,buffer,[],int64,1
+v13/balance-471.pt,graph.1.weight,parameter,"[256, 2048]",float32,524288
+v13/balance-471.pt,graph.2.weight,parameter,[256],float32,256
+v13/balance-471.pt,graph.2.bias,parameter,[256],float32,256
+v13/balance-471.pt,graph.2.running_mean,buffer,[256],float32,256
+v13/balance-471.pt,graph.2.running_var,buffer,[256],float32,256
+v13/balance-471.pt,graph.2.num_batches_tracked,buffer,[],int64,1
+v13/balance-471.pt,fp.1.weight,parameter,"[96, 512]",float32,49152
+v13/balance-471.pt,fp.2.weight,parameter,[96],float32,96
+v13/balance-471.pt,fp.2.bias,parameter,[96],float32,96
+v13/balance-471.pt,fp.2.running_mean,buffer,[96],float32,96
+v13/balance-471.pt,fp.2.running_var,buffer,[96],float32,96
+v13/balance-471.pt,fp.2.num_batches_tracked,buffer,[],int64,1
+v13/balance-471.pt,trunk.0.weight,parameter,"[256, 480]",float32,122880
+v13/balance-471.pt,trunk.0.bias,parameter,[256],float32,256
+v13/balance-471.pt,trunk.1.weight,parameter,[256],float32,256
+v13/balance-471.pt,trunk.1.bias,parameter,[256],float32,256
+v13/balance-471.pt,trunk.1.running_mean,buffer,[256],float32,256
+v13/balance-471.pt,trunk.1.running_var,buffer,[256],float32,256
+v13/balance-471.pt,trunk.1.num_batches_tracked,buffer,[],int64,1
+v13/balance-471.pt,trunk.4.weight,parameter,"[128, 256]",float32,32768
+v13/balance-471.pt,trunk.4.bias,parameter,[128],float32,128
+v13/balance-471.pt,trunk.5.weight,parameter,[128],float32,128
+v13/balance-471.pt,trunk.5.bias,parameter,[128],float32,128
+v13/balance-471.pt,trunk.5.running_mean,buffer,[128],float32,128
+v13/balance-471.pt,trunk.5.running_var,buffer,[128],float32,128
+v13/balance-471.pt,trunk.5.num_batches_tracked,buffer,[],int64,1
+v13/balance-471.pt,residual.weight,parameter,"[5, 128]",float32,640
+v13/balance-471.pt,residual.bias,parameter,[5],float32,5
+v13/balance-471.pt,scale.weight,parameter,"[5, 128]",float32,640
+v13/balance-471.pt,scale.bias,parameter,[5],float32,5
+v13/balance-471.pt,domain.weight,parameter,"[1, 128]",float32,128
+v13/balance-471.pt,domain.bias,parameter,[1],float32,1
+v13/balance-471.pt,aux.weight,parameter,"[2, 128]",float32,256
+v13/balance-471.pt,aux.bias,parameter,[2],float32,2
+v13/balance-923.pt,desc.0.weight,parameter,"[128, 121]",float32,15488
+v13/balance-923.pt,desc.0.bias,parameter,[128],float32,128
+v13/balance-923.pt,desc.1.weight,parameter,[128],float32,128
+v13/balance-923.pt,desc.1.bias,parameter,[128],float32,128
+v13/balance-923.pt,desc.1.running_mean,buffer,[128],float32,128
+v13/balance-923.pt,desc.1.running_var,buffer,[128],float32,128
+v13/balance-923.pt,desc.1.num_batches_tracked,buffer,[],int64,1
+v13/balance-923.pt,graph.1.weight,parameter,"[256, 2048]",float32,524288
+v13/balance-923.pt,graph.2.weight,parameter,[256],float32,256
+v13/balance-923.pt,graph.2.bias,parameter,[256],float32,256
+v13/balance-923.pt,graph.2.running_mean,buffer,[256],float32,256
+v13/balance-923.pt,graph.2.running_var,buffer,[256],float32,256
+v13/balance-923.pt,graph.2.num_batches_tracked,buffer,[],int64,1
+v13/balance-923.pt,fp.1.weight,parameter,"[96, 512]",float32,49152
+v13/balance-923.pt,fp.2.weight,parameter,[96],float32,96
+v13/balance-923.pt,fp.2.bias,parameter,[96],float32,96
+v13/balance-923.pt,fp.2.running_mean,buffer,[96],float32,96
+v13/balance-923.pt,fp.2.running_var,buffer,[96],float32,96
+v13/balance-923.pt,fp.2.num_batches_tracked,buffer,[],int64,1
+v13/balance-923.pt,trunk.0.weight,parameter,"[256, 480]",float32,122880
+v13/balance-923.pt,trunk.0.bias,parameter,[256],float32,256
+v13/balance-923.pt,trunk.1.weight,parameter,[256],float32,256
+v13/balance-923.pt,trunk.1.bias,parameter,[256],float32,256
+v13/balance-923.pt,trunk.1.running_mean,buffer,[256],float32,256
+v13/balance-923.pt,trunk.1.running_var,buffer,[256],float32,256
+v13/balance-923.pt,trunk.1.num_batches_tracked,buffer,[],int64,1
+v13/balance-923.pt,trunk.4.weight,parameter,"[128, 256]",float32,32768
+v13/balance-923.pt,trunk.4.bias,parameter,[128],float32,128
+v13/balance-923.pt,trunk.5.weight,parameter,[128],float32,128
+v13/balance-923.pt,trunk.5.bias,parameter,[128],float32,128
+v13/balance-923.pt,trunk.5.running_mean,buffer,[128],float32,128
+v13/balance-923.pt,trunk.5.running_var,buffer,[128],float32,128
+v13/balance-923.pt,trunk.5.num_batches_tracked,buffer,[],int64,1
+v13/balance-923.pt,residual.weight,parameter,"[5, 128]",float32,640
+v13/balance-923.pt,residual.bias,parameter,[5],float32,5
+v13/balance-923.pt,scale.weight,parameter,"[5, 128]",float32,640
+v13/balance-923.pt,scale.bias,parameter,[5],float32,5
+v13/balance-923.pt,domain.weight,parameter,"[1, 128]",float32,128
+v13/balance-923.pt,domain.bias,parameter,[1],float32,1
+v13/balance-923.pt,aux.weight,parameter,"[2, 128]",float32,256
+v13/balance-923.pt,aux.bias,parameter,[2],float32,2
+v13/exact-137.pt,desc.0.weight,parameter,"[128, 121]",float32,15488
+v13/exact-137.pt,desc.0.bias,parameter,[128],float32,128
+v13/exact-137.pt,desc.1.weight,parameter,[128],float32,128
+v13/exact-137.pt,desc.1.bias,parameter,[128],float32,128
+v13/exact-137.pt,desc.1.running_mean,buffer,[128],float32,128
+v13/exact-137.pt,desc.1.running_var,buffer,[128],float32,128
+v13/exact-137.pt,desc.1.num_batches_tracked,buffer,[],int64,1
+v13/exact-137.pt,graph.1.weight,parameter,"[256, 2048]",float32,524288
+v13/exact-137.pt,graph.2.weight,parameter,[256],float32,256
+v13/exact-137.pt,graph.2.bias,parameter,[256],float32,256
+v13/exact-137.pt,graph.2.running_mean,buffer,[256],float32,256
+v13/exact-137.pt,graph.2.running_var,buffer,[256],float32,256
+v13/exact-137.pt,graph.2.num_batches_tracked,buffer,[],int64,1
+v13/exact-137.pt,trunk.0.weight,parameter,"[256, 384]",float32,98304
+v13/exact-137.pt,trunk.0.bias,parameter,[256],float32,256
+v13/exact-137.pt,trunk.1.weight,parameter,[256],float32,256
+v13/exact-137.pt,trunk.1.bias,parameter,[256],float32,256
+v13/exact-137.pt,trunk.1.running_mean,buffer,[256],float32,256
+v13/exact-137.pt,trunk.1.running_var,buffer,[256],float32,256
+v13/exact-137.pt,trunk.1.num_batches_tracked,buffer,[],int64,1
+v13/exact-137.pt,trunk.4.weight,parameter,"[128, 256]",float32,32768
+v13/exact-137.pt,trunk.4.bias,parameter,[128],float32,128
+v13/exact-137.pt,trunk.5.weight,parameter,[128],float32,128
+v13/exact-137.pt,trunk.5.bias,parameter,[128],float32,128
+v13/exact-137.pt,trunk.5.running_mean,buffer,[128],float32,128
+v13/exact-137.pt,trunk.5.running_var,buffer,[128],float32,128
+v13/exact-137.pt,trunk.5.num_batches_tracked,buffer,[],int64,1
+v13/exact-137.pt,residual.weight,parameter,"[5, 128]",float32,640
+v13/exact-137.pt,residual.bias,parameter,[5],float32,5
+v13/exact-137.pt,scale.weight,parameter,"[5, 128]",float32,640
+v13/exact-137.pt,scale.bias,parameter,[5],float32,5
+v13/exact-137.pt,domain.weight,parameter,"[1, 128]",float32,128
+v13/exact-137.pt,domain.bias,parameter,[1],float32,1
+v13/exact-137.pt,aux.weight,parameter,"[2, 128]",float32,256
+v13/exact-137.pt,aux.bias,parameter,[2],float32,2
+v13/exact-471.pt,desc.0.weight,parameter,"[128, 121]",float32,15488
+v13/exact-471.pt,desc.0.bias,parameter,[128],float32,128
+v13/exact-471.pt,desc.1.weight,parameter,[128],float32,128
+v13/exact-471.pt,desc.1.bias,parameter,[128],float32,128
+v13/exact-471.pt,desc.1.running_mean,buffer,[128],float32,128
+v13/exact-471.pt,desc.1.running_var,buffer,[128],float32,128
+v13/exact-471.pt,desc.1.num_batches_tracked,buffer,[],int64,1
+v13/exact-471.pt,graph.1.weight,parameter,"[256, 2048]",float32,524288
+v13/exact-471.pt,graph.2.weight,parameter,[256],float32,256
+v13/exact-471.pt,graph.2.bias,parameter,[256],float32,256
+v13/exact-471.pt,graph.2.running_mean,buffer,[256],float32,256
+v13/exact-471.pt,graph.2.running_var,buffer,[256],float32,256
+v13/exact-471.pt,graph.2.num_batches_tracked,buffer,[],int64,1
+v13/exact-471.pt,trunk.0.weight,parameter,"[256, 384]",float32,98304
+v13/exact-471.pt,trunk.0.bias,parameter,[256],float32,256
+v13/exact-471.pt,trunk.1.weight,parameter,[256],float32,256
+v13/exact-471.pt,trunk.1.bias,parameter,[256],float32,256
+v13/exact-471.pt,trunk.1.running_mean,buffer,[256],float32,256
+v13/exact-471.pt,trunk.1.running_var,buffer,[256],float32,256
+v13/exact-471.pt,trunk.1.num_batches_tracked,buffer,[],int64,1
+v13/exact-471.pt,trunk.4.weight,parameter,"[128, 256]",float32,32768
+v13/exact-471.pt,trunk.4.bias,parameter,[128],float32,128
+v13/exact-471.pt,trunk.5.weight,parameter,[128],float32,128
+v13/exact-471.pt,trunk.5.bias,parameter,[128],float32,128
+v13/exact-471.pt,trunk.5.running_mean,buffer,[128],float32,128
+v13/exact-471.pt,trunk.5.running_var,buffer,[128],float32,128
+v13/exact-471.pt,trunk.5.num_batches_tracked,buffer,[],int64,1
+v13/exact-471.pt,residual.weight,parameter,"[5, 128]",float32,640
+v13/exact-471.pt,residual.bias,parameter,[5],float32,5
+v13/exact-471.pt,scale.weight,parameter,"[5, 128]",float32,640
+v13/exact-471.pt,scale.bias,parameter,[5],float32,5
+v13/exact-471.pt,domain.weight,parameter,"[1, 128]",float32,128
+v13/exact-471.pt,domain.bias,parameter,[1],float32,1
+v13/exact-471.pt,aux.weight,parameter,"[2, 128]",float32,256
+v13/exact-471.pt,aux.bias,parameter,[2],float32,2
+v13/exact-923.pt,desc.0.weight,parameter,"[128, 121]",float32,15488
+v13/exact-923.pt,desc.0.bias,parameter,[128],float32,128
+v13/exact-923.pt,desc.1.weight,parameter,[128],float32,128
+v13/exact-923.pt,desc.1.bias,parameter,[128],float32,128
+v13/exact-923.pt,desc.1.running_mean,buffer,[128],float32,128
+v13/exact-923.pt,desc.1.running_var,buffer,[128],float32,128
+v13/exact-923.pt,desc.1.num_batches_tracked,buffer,[],int64,1
+v13/exact-923.pt,graph.1.weight,parameter,"[256, 2048]",float32,524288
+v13/exact-923.pt,graph.2.weight,parameter,[256],float32,256
+v13/exact-923.pt,graph.2.bias,parameter,[256],float32,256
+v13/exact-923.pt,graph.2.running_mean,buffer,[256],float32,256
+v13/exact-923.pt,graph.2.running_var,buffer,[256],float32,256
+v13/exact-923.pt,graph.2.num_batches_tracked,buffer,[],int64,1
+v13/exact-923.pt,trunk.0.weight,parameter,"[256, 384]",float32,98304
+v13/exact-923.pt,trunk.0.bias,parameter,[256],float32,256
+v13/exact-923.pt,trunk.1.weight,parameter,[256],float32,256
+v13/exact-923.pt,trunk.1.bias,parameter,[256],float32,256
+v13/exact-923.pt,trunk.1.running_mean,buffer,[256],float32,256
+v13/exact-923.pt,trunk.1.running_var,buffer,[256],float32,256
+v13/exact-923.pt,trunk.1.num_batches_tracked,buffer,[],int64,1
+v13/exact-923.pt,trunk.4.weight,parameter,"[128, 256]",float32,32768
+v13/exact-923.pt,trunk.4.bias,parameter,[128],float32,128
+v13/exact-923.pt,trunk.5.weight,parameter,[128],float32,128
+v13/exact-923.pt,trunk.5.bias,parameter,[128],float32,128
+v13/exact-923.pt,trunk.5.running_mean,buffer,[128],float32,128
+v13/exact-923.pt,trunk.5.running_var,buffer,[128],float32,128
+v13/exact-923.pt,trunk.5.num_batches_tracked,buffer,[],int64,1
+v13/exact-923.pt,residual.weight,parameter,"[5, 128]",float32,640
+v13/exact-923.pt,residual.bias,parameter,[5],float32,5
+v13/exact-923.pt,scale.weight,parameter,"[5, 128]",float32,640
+v13/exact-923.pt,scale.bias,parameter,[5],float32,5
+v13/exact-923.pt,domain.weight,parameter,"[1, 128]",float32,128
+v13/exact-923.pt,domain.bias,parameter,[1],float32,1
+v13/exact-923.pt,aux.weight,parameter,"[2, 128]",float32,256
+v13/exact-923.pt,aux.bias,parameter,[2],float32,2
+v13/finger-137.pt,desc.0.weight,parameter,"[128, 121]",float32,15488
+v13/finger-137.pt,desc.0.bias,parameter,[128],float32,128
+v13/finger-137.pt,desc.1.weight,parameter,[128],float32,128
+v13/finger-137.pt,desc.1.bias,parameter,[128],float32,128
+v13/finger-137.pt,desc.1.running_mean,buffer,[128],float32,128
+v13/finger-137.pt,desc.1.running_var,buffer,[128],float32,128
+v13/finger-137.pt,desc.1.num_batches_tracked,buffer,[],int64,1
+v13/finger-137.pt,graph.1.weight,parameter,"[256, 2048]",float32,524288
+v13/finger-137.pt,graph.2.weight,parameter,[256],float32,256
+v13/finger-137.pt,graph.2.bias,parameter,[256],float32,256
+v13/finger-137.pt,graph.2.running_mean,buffer,[256],float32,256
+v13/finger-137.pt,graph.2.running_var,buffer,[256],float32,256
+v13/finger-137.pt,graph.2.num_batches_tracked,buffer,[],int64,1
+v13/finger-137.pt,fp.1.weight,parameter,"[96, 512]",float32,49152
+v13/finger-137.pt,fp.2.weight,parameter,[96],float32,96
+v13/finger-137.pt,fp.2.bias,parameter,[96],float32,96
+v13/finger-137.pt,fp.2.running_mean,buffer,[96],float32,96
+v13/finger-137.pt,fp.2.running_var,buffer,[96],float32,96
+v13/finger-137.pt,fp.2.num_batches_tracked,buffer,[],int64,1
+v13/finger-137.pt,trunk.0.weight,parameter,"[256, 480]",float32,122880
+v13/finger-137.pt,trunk.0.bias,parameter,[256],float32,256
+v13/finger-137.pt,trunk.1.weight,parameter,[256],float32,256
+v13/finger-137.pt,trunk.1.bias,parameter,[256],float32,256
+v13/finger-137.pt,trunk.1.running_mean,buffer,[256],float32,256
+v13/finger-137.pt,trunk.1.running_var,buffer,[256],float32,256
+v13/finger-137.pt,trunk.1.num_batches_tracked,buffer,[],int64,1
+v13/finger-137.pt,trunk.4.weight,parameter,"[128, 256]",float32,32768
+v13/finger-137.pt,trunk.4.bias,parameter,[128],float32,128
+v13/finger-137.pt,trunk.5.weight,parameter,[128],float32,128
+v13/finger-137.pt,trunk.5.bias,parameter,[128],float32,128
+v13/finger-137.pt,trunk.5.running_mean,buffer,[128],float32,128
+v13/finger-137.pt,trunk.5.running_var,buffer,[128],float32,128
+v13/finger-137.pt,trunk.5.num_batches_tracked,buffer,[],int64,1
+v13/finger-137.pt,residual.weight,parameter,"[5, 128]",float32,640
+v13/finger-137.pt,residual.bias,parameter,[5],float32,5
+v13/finger-137.pt,scale.weight,parameter,"[5, 128]",float32,640
+v13/finger-137.pt,scale.bias,parameter,[5],float32,5
+v13/finger-137.pt,domain.weight,parameter,"[1, 128]",float32,128
+v13/finger-137.pt,domain.bias,parameter,[1],float32,1
+v13/finger-137.pt,aux.weight,parameter,"[2, 128]",float32,256
+v13/finger-137.pt,aux.bias,parameter,[2],float32,2
+v13/finger-471.pt,desc.0.weight,parameter,"[128, 121]",float32,15488
+v13/finger-471.pt,desc.0.bias,parameter,[128],float32,128
+v13/finger-471.pt,desc.1.weight,parameter,[128],float32,128
+v13/finger-471.pt,desc.1.bias,parameter,[128],float32,128
+v13/finger-471.pt,desc.1.running_mean,buffer,[128],float32,128
+v13/finger-471.pt,desc.1.running_var,buffer,[128],float32,128
+v13/finger-471.pt,desc.1.num_batches_tracked,buffer,[],int64,1
+v13/finger-471.pt,graph.1.weight,parameter,"[256, 2048]",float32,524288
+v13/finger-471.pt,graph.2.weight,parameter,[256],float32,256
+v13/finger-471.pt,graph.2.bias,parameter,[256],float32,256
+v13/finger-471.pt,graph.2.running_mean,buffer,[256],float32,256
+v13/finger-471.pt,graph.2.running_var,buffer,[256],float32,256
+v13/finger-471.pt,graph.2.num_batches_tracked,buffer,[],int64,1
+v13/finger-471.pt,fp.1.weight,parameter,"[96, 512]",float32,49152
+v13/finger-471.pt,fp.2.weight,parameter,[96],float32,96
+v13/finger-471.pt,fp.2.bias,parameter,[96],float32,96
+v13/finger-471.pt,fp.2.running_mean,buffer,[96],float32,96
+v13/finger-471.pt,fp.2.running_var,buffer,[96],float32,96
+v13/finger-471.pt,fp.2.num_batches_tracked,buffer,[],int64,1
+v13/finger-471.pt,trunk.0.weight,parameter,"[256, 480]",float32,122880
+v13/finger-471.pt,trunk.0.bias,parameter,[256],float32,256
+v13/finger-471.pt,trunk.1.weight,parameter,[256],float32,256
+v13/finger-471.pt,trunk.1.bias,parameter,[256],float32,256
+v13/finger-471.pt,trunk.1.running_mean,buffer,[256],float32,256
+v13/finger-471.pt,trunk.1.running_var,buffer,[256],float32,256
+v13/finger-471.pt,trunk.1.num_batches_tracked,buffer,[],int64,1
+v13/finger-471.pt,trunk.4.weight,parameter,"[128, 256]",float32,32768
+v13/finger-471.pt,trunk.4.bias,parameter,[128],float32,128
+v13/finger-471.pt,trunk.5.weight,parameter,[128],float32,128
+v13/finger-471.pt,trunk.5.bias,parameter,[128],float32,128
+v13/finger-471.pt,trunk.5.running_mean,buffer,[128],float32,128
+v13/finger-471.pt,trunk.5.running_var,buffer,[128],float32,128
+v13/finger-471.pt,trunk.5.num_batches_tracked,buffer,[],int64,1
+v13/finger-471.pt,residual.weight,parameter,"[5, 128]",float32,640
+v13/finger-471.pt,residual.bias,parameter,[5],float32,5
+v13/finger-471.pt,scale.weight,parameter,"[5, 128]",float32,640
+v13/finger-471.pt,scale.bias,parameter,[5],float32,5
+v13/finger-471.pt,domain.weight,parameter,"[1, 128]",float32,128
+v13/finger-471.pt,domain.bias,parameter,[1],float32,1
+v13/finger-471.pt,aux.weight,parameter,"[2, 128]",float32,256
+v13/finger-471.pt,aux.bias,parameter,[2],float32,2
+v13/finger-923.pt,desc.0.weight,parameter,"[128, 121]",float32,15488
+v13/finger-923.pt,desc.0.bias,parameter,[128],float32,128
+v13/finger-923.pt,desc.1.weight,parameter,[128],float32,128
+v13/finger-923.pt,desc.1.bias,parameter,[128],float32,128
+v13/finger-923.pt,desc.1.running_mean,buffer,[128],float32,128
+v13/finger-923.pt,desc.1.running_var,buffer,[128],float32,128
+v13/finger-923.pt,desc.1.num_batches_tracked,buffer,[],int64,1
+v13/finger-923.pt,graph.1.weight,parameter,"[256, 2048]",float32,524288
+v13/finger-923.pt,graph.2.weight,parameter,[256],float32,256
+v13/finger-923.pt,graph.2.bias,parameter,[256],float32,256
+v13/finger-923.pt,graph.2.running_mean,buffer,[256],float32,256
+v13/finger-923.pt,graph.2.running_var,buffer,[256],float32,256
+v13/finger-923.pt,graph.2.num_batches_tracked,buffer,[],int64,1
+v13/finger-923.pt,fp.1.weight,parameter,"[96, 512]",float32,49152
+v13/finger-923.pt,fp.2.weight,parameter,[96],float32,96
+v13/finger-923.pt,fp.2.bias,parameter,[96],float32,96
+v13/finger-923.pt,fp.2.running_mean,buffer,[96],float32,96
+v13/finger-923.pt,fp.2.running_var,buffer,[96],float32,96
+v13/finger-923.pt,fp.2.num_batches_tracked,buffer,[],int64,1
+v13/finger-923.pt,trunk.0.weight,parameter,"[256, 480]",float32,122880
+v13/finger-923.pt,trunk.0.bias,parameter,[256],float32,256
+v13/finger-923.pt,trunk.1.weight,parameter,[256],float32,256
+v13/finger-923.pt,trunk.1.bias,parameter,[256],float32,256
+v13/finger-923.pt,trunk.1.running_mean,buffer,[256],float32,256
+v13/finger-923.pt,trunk.1.running_var,buffer,[256],float32,256
+v13/finger-923.pt,trunk.1.num_batches_tracked,buffer,[],int64,1
+v13/finger-923.pt,trunk.4.weight,parameter,"[128, 256]",float32,32768
+v13/finger-923.pt,trunk.4.bias,parameter,[128],float32,128
+v13/finger-923.pt,trunk.5.weight,parameter,[128],float32,128
+v13/finger-923.pt,trunk.5.bias,parameter,[128],float32,128
+v13/finger-923.pt,trunk.5.running_mean,buffer,[128],float32,128
+v13/finger-923.pt,trunk.5.running_var,buffer,[128],float32,128
+v13/finger-923.pt,trunk.5.num_batches_tracked,buffer,[],int64,1
+v13/finger-923.pt,residual.weight,parameter,"[5, 128]",float32,640
+v13/finger-923.pt,residual.bias,parameter,[5],float32,5
+v13/finger-923.pt,scale.weight,parameter,"[5, 128]",float32,640
+v13/finger-923.pt,scale.bias,parameter,[5],float32,5
+v13/finger-923.pt,domain.weight,parameter,"[1, 128]",float32,128
+v13/finger-923.pt,domain.bias,parameter,[1],float32,1
+v13/finger-923.pt,aux.weight,parameter,"[2, 128]",float32,256
+v13/finger-923.pt,aux.bias,parameter,[2],float32,2
+v13/limits-137.pt,desc.0.weight,parameter,"[128, 121]",float32,15488
+v13/limits-137.pt,desc.0.bias,parameter,[128],float32,128
+v13/limits-137.pt,desc.1.weight,parameter,[128],float32,128
+v13/limits-137.pt,desc.1.bias,parameter,[128],float32,128
+v13/limits-137.pt,desc.1.running_mean,buffer,[128],float32,128
+v13/limits-137.pt,desc.1.running_var,buffer,[128],float32,128
+v13/limits-137.pt,desc.1.num_batches_tracked,buffer,[],int64,1
+v13/limits-137.pt,graph.1.weight,parameter,"[256, 2048]",float32,524288
+v13/limits-137.pt,graph.2.weight,parameter,[256],float32,256
+v13/limits-137.pt,graph.2.bias,parameter,[256],float32,256
+v13/limits-137.pt,graph.2.running_mean,buffer,[256],float32,256
+v13/limits-137.pt,graph.2.running_var,buffer,[256],float32,256
+v13/limits-137.pt,graph.2.num_batches_tracked,buffer,[],int64,1
+v13/limits-137.pt,trunk.0.weight,parameter,"[256, 384]",float32,98304
+v13/limits-137.pt,trunk.0.bias,parameter,[256],float32,256
+v13/limits-137.pt,trunk.1.weight,parameter,[256],float32,256
+v13/limits-137.pt,trunk.1.bias,parameter,[256],float32,256
+v13/limits-137.pt,trunk.1.running_mean,buffer,[256],float32,256
+v13/limits-137.pt,trunk.1.running_var,buffer,[256],float32,256
+v13/limits-137.pt,trunk.1.num_batches_tracked,buffer,[],int64,1
+v13/limits-137.pt,trunk.4.weight,parameter,"[128, 256]",float32,32768
+v13/limits-137.pt,trunk.4.bias,parameter,[128],float32,128
+v13/limits-137.pt,trunk.5.weight,parameter,[128],float32,128
+v13/limits-137.pt,trunk.5.bias,parameter,[128],float32,128
+v13/limits-137.pt,trunk.5.running_mean,buffer,[128],float32,128
+v13/limits-137.pt,trunk.5.running_var,buffer,[128],float32,128
+v13/limits-137.pt,trunk.5.num_batches_tracked,buffer,[],int64,1
+v13/limits-137.pt,residual.weight,parameter,"[5, 128]",float32,640
+v13/limits-137.pt,residual.bias,parameter,[5],float32,5
+v13/limits-137.pt,scale.weight,parameter,"[5, 128]",float32,640
+v13/limits-137.pt,scale.bias,parameter,[5],float32,5
+v13/limits-137.pt,domain.weight,parameter,"[1, 128]",float32,128
+v13/limits-137.pt,domain.bias,parameter,[1],float32,1
+v13/limits-137.pt,aux.weight,parameter,"[2, 128]",float32,256
+v13/limits-137.pt,aux.bias,parameter,[2],float32,2
+v13/limits-471.pt,desc.0.weight,parameter,"[128, 121]",float32,15488
+v13/limits-471.pt,desc.0.bias,parameter,[128],float32,128
+v13/limits-471.pt,desc.1.weight,parameter,[128],float32,128
+v13/limits-471.pt,desc.1.bias,parameter,[128],float32,128
+v13/limits-471.pt,desc.1.running_mean,buffer,[128],float32,128
+v13/limits-471.pt,desc.1.running_var,buffer,[128],float32,128
+v13/limits-471.pt,desc.1.num_batches_tracked,buffer,[],int64,1
+v13/limits-471.pt,graph.1.weight,parameter,"[256, 2048]",float32,524288
+v13/limits-471.pt,graph.2.weight,parameter,[256],float32,256
+v13/limits-471.pt,graph.2.bias,parameter,[256],float32,256
+v13/limits-471.pt,graph.2.running_mean,buffer,[256],float32,256
+v13/limits-471.pt,graph.2.running_var,buffer,[256],float32,256
+v13/limits-471.pt,graph.2.num_batches_tracked,buffer,[],int64,1
+v13/limits-471.pt,trunk.0.weight,parameter,"[256, 384]",float32,98304
+v13/limits-471.pt,trunk.0.bias,parameter,[256],float32,256
+v13/limits-471.pt,trunk.1.weight,parameter,[256],float32,256
+v13/limits-471.pt,trunk.1.bias,parameter,[256],float32,256
+v13/limits-471.pt,trunk.1.running_mean,buffer,[256],float32,256
+v13/limits-471.pt,trunk.1.running_var,buffer,[256],float32,256
+v13/limits-471.pt,trunk.1.num_batches_tracked,buffer,[],int64,1
+v13/limits-471.pt,trunk.4.weight,parameter,"[128, 256]",float32,32768
+v13/limits-471.pt,trunk.4.bias,parameter,[128],float32,128
+v13/limits-471.pt,trunk.5.weight,parameter,[128],float32,128
+v13/limits-471.pt,trunk.5.bias,parameter,[128],float32,128
+v13/limits-471.pt,trunk.5.running_mean,buffer,[128],float32,128
+v13/limits-471.pt,trunk.5.running_var,buffer,[128],float32,128
+v13/limits-471.pt,trunk.5.num_batches_tracked,buffer,[],int64,1
+v13/limits-471.pt,residual.weight,parameter,"[5, 128]",float32,640
+v13/limits-471.pt,residual.bias,parameter,[5],float32,5
+v13/limits-471.pt,scale.weight,parameter,"[5, 128]",float32,640
+v13/limits-471.pt,scale.bias,parameter,[5],float32,5
+v13/limits-471.pt,domain.weight,parameter,"[1, 128]",float32,128
+v13/limits-471.pt,domain.bias,parameter,[1],float32,1
+v13/limits-471.pt,aux.weight,parameter,"[2, 128]",float32,256
+v13/limits-471.pt,aux.bias,parameter,[2],float32,2
+v13/limits-923.pt,desc.0.weight,parameter,"[128, 121]",float32,15488
+v13/limits-923.pt,desc.0.bias,parameter,[128],float32,128
+v13/limits-923.pt,desc.1.weight,parameter,[128],float32,128
+v13/limits-923.pt,desc.1.bias,parameter,[128],float32,128
+v13/limits-923.pt,desc.1.running_mean,buffer,[128],float32,128
+v13/limits-923.pt,desc.1.running_var,buffer,[128],float32,128
+v13/limits-923.pt,desc.1.num_batches_tracked,buffer,[],int64,1
+v13/limits-923.pt,graph.1.weight,parameter,"[256, 2048]",float32,524288
+v13/limits-923.pt,graph.2.weight,parameter,[256],float32,256
+v13/limits-923.pt,graph.2.bias,parameter,[256],float32,256
+v13/limits-923.pt,graph.2.running_mean,buffer,[256],float32,256
+v13/limits-923.pt,graph.2.running_var,buffer,[256],float32,256
+v13/limits-923.pt,graph.2.num_batches_tracked,buffer,[],int64,1
+v13/limits-923.pt,trunk.0.weight,parameter,"[256, 384]",float32,98304
+v13/limits-923.pt,trunk.0.bias,parameter,[256],float32,256
+v13/limits-923.pt,trunk.1.weight,parameter,[256],float32,256
+v13/limits-923.pt,trunk.1.bias,parameter,[256],float32,256
+v13/limits-923.pt,trunk.1.running_mean,buffer,[256],float32,256
+v13/limits-923.pt,trunk.1.running_var,buffer,[256],float32,256
+v13/limits-923.pt,trunk.1.num_batches_tracked,buffer,[],int64,1
+v13/limits-923.pt,trunk.4.weight,parameter,"[128, 256]",float32,32768
+v13/limits-923.pt,trunk.4.bias,parameter,[128],float32,128
+v13/limits-923.pt,trunk.5.weight,parameter,[128],float32,128
+v13/limits-923.pt,trunk.5.bias,parameter,[128],float32,128
+v13/limits-923.pt,trunk.5.running_mean,buffer,[128],float32,128
+v13/limits-923.pt,trunk.5.running_var,buffer,[128],float32,128
+v13/limits-923.pt,trunk.5.num_batches_tracked,buffer,[],int64,1
+v13/limits-923.pt,residual.weight,parameter,"[5, 128]",float32,640
+v13/limits-923.pt,residual.bias,parameter,[5],float32,5
+v13/limits-923.pt,scale.weight,parameter,"[5, 128]",float32,640
+v13/limits-923.pt,scale.bias,parameter,[5],float32,5
+v13/limits-923.pt,domain.weight,parameter,"[1, 128]",float32,128
+v13/limits-923.pt,domain.bias,parameter,[1],float32,1
+v13/limits-923.pt,aux.weight,parameter,"[2, 128]",float32,256
+v13/limits-923.pt,aux.bias,parameter,[2],float32,2
+v13/polar-137.pt,desc.0.weight,parameter,"[128, 121]",float32,15488
+v13/polar-137.pt,desc.0.bias,parameter,[128],float32,128
+v13/polar-137.pt,desc.1.weight,parameter,[128],float32,128
+v13/polar-137.pt,desc.1.bias,parameter,[128],float32,128
+v13/polar-137.pt,desc.1.running_mean,buffer,[128],float32,128
+v13/polar-137.pt,desc.1.running_var,buffer,[128],float32,128
+v13/polar-137.pt,desc.1.num_batches_tracked,buffer,[],int64,1
+v13/polar-137.pt,graph.1.weight,parameter,"[256, 2048]",float32,524288
+v13/polar-137.pt,graph.2.weight,parameter,[256],float32,256
+v13/polar-137.pt,graph.2.bias,parameter,[256],float32,256
+v13/polar-137.pt,graph.2.running_mean,buffer,[256],float32,256
+v13/polar-137.pt,graph.2.running_var,buffer,[256],float32,256
+v13/polar-137.pt,graph.2.num_batches_tracked,buffer,[],int64,1
+v13/polar-137.pt,trunk.0.weight,parameter,"[256, 384]",float32,98304
+v13/polar-137.pt,trunk.0.bias,parameter,[256],float32,256
+v13/polar-137.pt,trunk.1.weight,parameter,[256],float32,256
+v13/polar-137.pt,trunk.1.bias,parameter,[256],float32,256
+v13/polar-137.pt,trunk.1.running_mean,buffer,[256],float32,256
+v13/polar-137.pt,trunk.1.running_var,buffer,[256],float32,256
+v13/polar-137.pt,trunk.1.num_batches_tracked,buffer,[],int64,1
+v13/polar-137.pt,trunk.4.weight,parameter,"[128, 256]",float32,32768
+v13/polar-137.pt,trunk.4.bias,parameter,[128],float32,128
+v13/polar-137.pt,trunk.5.weight,parameter,[128],float32,128
+v13/polar-137.pt,trunk.5.bias,parameter,[128],float32,128
+v13/polar-137.pt,trunk.5.running_mean,buffer,[128],float32,128
+v13/polar-137.pt,trunk.5.running_var,buffer,[128],float32,128
+v13/polar-137.pt,trunk.5.num_batches_tracked,buffer,[],int64,1
+v13/polar-137.pt,residual.weight,parameter,"[5, 128]",float32,640
+v13/polar-137.pt,residual.bias,parameter,[5],float32,5
+v13/polar-137.pt,scale.weight,parameter,"[5, 128]",float32,640
+v13/polar-137.pt,scale.bias,parameter,[5],float32,5
+v13/polar-137.pt,domain.weight,parameter,"[1, 128]",float32,128
+v13/polar-137.pt,domain.bias,parameter,[1],float32,1
+v13/polar-137.pt,aux.weight,parameter,"[2, 128]",float32,256
+v13/polar-137.pt,aux.bias,parameter,[2],float32,2
+v13/polar-471.pt,desc.0.weight,parameter,"[128, 121]",float32,15488
+v13/polar-471.pt,desc.0.bias,parameter,[128],float32,128
+v13/polar-471.pt,desc.1.weight,parameter,[128],float32,128
+v13/polar-471.pt,desc.1.bias,parameter,[128],float32,128
+v13/polar-471.pt,desc.1.running_mean,buffer,[128],float32,128
+v13/polar-471.pt,desc.1.running_var,buffer,[128],float32,128
+v13/polar-471.pt,desc.1.num_batches_tracked,buffer,[],int64,1
+v13/polar-471.pt,graph.1.weight,parameter,"[256, 2048]",float32,524288
+v13/polar-471.pt,graph.2.weight,parameter,[256],float32,256
+v13/polar-471.pt,graph.2.bias,parameter,[256],float32,256
+v13/polar-471.pt,graph.2.running_mean,buffer,[256],float32,256
+v13/polar-471.pt,graph.2.running_var,buffer,[256],float32,256
+v13/polar-471.pt,graph.2.num_batches_tracked,buffer,[],int64,1
+v13/polar-471.pt,trunk.0.weight,parameter,"[256, 384]",float32,98304
+v13/polar-471.pt,trunk.0.bias,parameter,[256],float32,256
+v13/polar-471.pt,trunk.1.weight,parameter,[256],float32,256
+v13/polar-471.pt,trunk.1.bias,parameter,[256],float32,256
+v13/polar-471.pt,trunk.1.running_mean,buffer,[256],float32,256
+v13/polar-471.pt,trunk.1.running_var,buffer,[256],float32,256
+v13/polar-471.pt,trunk.1.num_batches_tracked,buffer,[],int64,1
+v13/polar-471.pt,trunk.4.weight,parameter,"[128, 256]",float32,32768
+v13/polar-471.pt,trunk.4.bias,parameter,[128],float32,128
+v13/polar-471.pt,trunk.5.weight,parameter,[128],float32,128
+v13/polar-471.pt,trunk.5.bias,parameter,[128],float32,128
+v13/polar-471.pt,trunk.5.running_mean,buffer,[128],float32,128
+v13/polar-471.pt,trunk.5.running_var,buffer,[128],float32,128
+v13/polar-471.pt,trunk.5.num_batches_tracked,buffer,[],int64,1
+v13/polar-471.pt,residual.weight,parameter,"[5, 128]",float32,640
+v13/polar-471.pt,residual.bias,parameter,[5],float32,5
+v13/polar-471.pt,scale.weight,parameter,"[5, 128]",float32,640
+v13/polar-471.pt,scale.bias,parameter,[5],float32,5
+v13/polar-471.pt,domain.weight,parameter,"[1, 128]",float32,128
+v13/polar-471.pt,domain.bias,parameter,[1],float32,1
+v13/polar-471.pt,aux.weight,parameter,"[2, 128]",float32,256
+v13/polar-471.pt,aux.bias,parameter,[2],float32,2
+v13/polar-923.pt,desc.0.weight,parameter,"[128, 121]",float32,15488
+v13/polar-923.pt,desc.0.bias,parameter,[128],float32,128
+v13/polar-923.pt,desc.1.weight,parameter,[128],float32,128
+v13/polar-923.pt,desc.1.bias,parameter,[128],float32,128
+v13/polar-923.pt,desc.1.running_mean,buffer,[128],float32,128
+v13/polar-923.pt,desc.1.running_var,buffer,[128],float32,128
+v13/polar-923.pt,desc.1.num_batches_tracked,buffer,[],int64,1
+v13/polar-923.pt,graph.1.weight,parameter,"[256, 2048]",float32,524288
+v13/polar-923.pt,graph.2.weight,parameter,[256],float32,256
+v13/polar-923.pt,graph.2.bias,parameter,[256],float32,256
+v13/polar-923.pt,graph.2.running_mean,buffer,[256],float32,256
+v13/polar-923.pt,graph.2.running_var,buffer,[256],float32,256
+v13/polar-923.pt,graph.2.num_batches_tracked,buffer,[],int64,1
+v13/polar-923.pt,trunk.0.weight,parameter,"[256, 384]",float32,98304
+v13/polar-923.pt,trunk.0.bias,parameter,[256],float32,256
+v13/polar-923.pt,trunk.1.weight,parameter,[256],float32,256
+v13/polar-923.pt,trunk.1.bias,parameter,[256],float32,256
+v13/polar-923.pt,trunk.1.running_mean,buffer,[256],float32,256
+v13/polar-923.pt,trunk.1.running_var,buffer,[256],float32,256
+v13/polar-923.pt,trunk.1.num_batches_tracked,buffer,[],int64,1
+v13/polar-923.pt,trunk.4.weight,parameter,"[128, 256]",float32,32768
+v13/polar-923.pt,trunk.4.bias,parameter,[128],float32,128
+v13/polar-923.pt,trunk.5.weight,parameter,[128],float32,128
+v13/polar-923.pt,trunk.5.bias,parameter,[128],float32,128
+v13/polar-923.pt,trunk.5.running_mean,buffer,[128],float32,128
+v13/polar-923.pt,trunk.5.running_var,buffer,[128],float32,128
+v13/polar-923.pt,trunk.5.num_batches_tracked,buffer,[],int64,1
+v13/polar-923.pt,residual.weight,parameter,"[5, 128]",float32,640
+v13/polar-923.pt,residual.bias,parameter,[5],float32,5
+v13/polar-923.pt,scale.weight,parameter,"[5, 128]",float32,640
+v13/polar-923.pt,scale.bias,parameter,[5],float32,5
+v13/polar-923.pt,domain.weight,parameter,"[1, 128]",float32,128
+v13/polar-923.pt,domain.bias,parameter,[1],float32,1
+v13/polar-923.pt,aux.weight,parameter,"[2, 128]",float32,256
+v13/polar-923.pt,aux.bias,parameter,[2],float32,2
 vendor/monroe_src/checkpoints/default/weights.pt,decoders.groups.graph_level_1.out_W,unused_upstream,"[60, 340, 1]",float32,20400
 vendor/monroe_src/checkpoints/default/weights.pt,decoders.groups.graph_level_1.out_b,unused_upstream,"[60, 1]",float32,60
 vendor/monroe_src/checkpoints/default/weights.pt,decoders.groups.graph_level_1.W.0,unused_upstream,"[60, 340, 720]",float32,14688000

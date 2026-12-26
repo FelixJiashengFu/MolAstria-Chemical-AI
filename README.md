@@ -1,4 +1,6 @@
-# MolAstria Chemical AI 1.3 · local candidate
+# MolAstria Chemical AI 1.3.0
+
+[GitHub v1.3.0](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/tag/v1.3.0) · [Windows x64](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/download/v1.3.0/MolAstria-Chemical-AI-1.3.0-Windows-x64.zip) · [Graph Python](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/download/v1.3.0/MolAstria-Chemical-AI-1.3.0-Graph.zip) · [Full Python](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/download/v1.3.0/MolAstria-Chemical-AI-1.3.0-Full.zip) · [Hugging Face weights](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI/tree/v1.3.0)
 
 [简体中文](README.zh-CN.md) · [Validation report in Chinese](results/report-1.3.html) · [Metrics CSV](results/v13/metrics.csv) · [Credits](ATTRIBUTION.md) · [Previous 1.2 guide](README-1.2.md)
 
@@ -18,7 +20,20 @@ Predict aqueous solubility from a single neutral organic SMILES, locally. A sing
 
 ## Run locally
 
-Use Python 3.12 and extract the full archive or graph-only archive before running. The candidate weights are included in those archives. The public 1.2 downloader cannot restore missing 1.3 files. For a graph-only environment, install the following in a virtual environment with a compatible PyTorch build.
+**Windows x64.** Extract the Windows ZIP completely, then run `Open MolAstria.cmd`. This unsigned CPU build includes its own Python runtime and uses NumPy instead of a separate PyTorch installation. `Check.cmd` verifies the files. [Library notices and source](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/download/v1.3.0/MolAstria-Chemical-AI-1.3.0-Library-Sources.zip) include Qt, PySide6, Shiboken6 and Cairo.
+
+**Python 3.12.** The Graph archive includes 30 files for 1.3 inference. The Full archive includes all 72 model files, with 1.0–1.2 for comparison. GitHub’s automatic source archives require a separate model download. For a source checkout, run the following commands in an isolated Python environment.
+
+```bash
+git clone --branch v1.3.0 https://github.com/FelixJiashengFu/MolAstria-Chemical-AI.git
+cd MolAstria-Chemical-AI
+python -m pip install -r requirements.txt
+python download_model.py
+python verify.py
+python smoke_test.py
+```
+
+For the ready-to-use Graph archive, extract it and run the following commands. Full installations should keep the dependencies in `requirements.txt` for legacy modes.
 
 ```bash
 python -m pip install -r requirements-graph.txt
@@ -29,7 +44,7 @@ python -m molsol.cli --endpoint buffer --target-mg-l 100 --smiles "O=c1ccc2ccccc
 python -m molsol.cli --endpoint all --csv examples.csv --out profile.csv
 ```
 
-For the desktop, add `PySide6-Essentials==6.12.1` and run `python start_desktop.py`. Windows launchers accept a local `.venv` or a virtual environment pointed to by `MOLASTRIA_ENV`. To compare historical models, use the full archive and install `requirements.txt` instead of the smaller graph-only list. `requirements-win.txt` pins the Windows CUDA runtime. The 1.2 macOS device paths are retained. This candidate was tested on Windows CPU and NVIDIA CUDA, with no physical Mac validation.
+For the desktop, add `PySide6-Essentials==6.12.1` and run `python start_desktop.py`. Windows launchers accept a local `.venv` or a virtual environment pointed to by `MOLASTRIA_ENV`. To compare historical models, use the full archive and install `requirements.txt` instead of the smaller graph-only list. `requirements-win.txt` pins the Windows CUDA runtime. The 1.2 macOS device paths are retained. Version 1.3.0 was tested on Windows CPU and NVIDIA CUDA, with no physical Mac validation.
 
 ```python
 from molsol.predict import Predictor
@@ -49,7 +64,7 @@ print(LabPredictor().estimate(row, mp_c=135, logp=1.2))
 print(ph_scenario(row, kind="acid", pka=3.5, ph=4.1, pka_span=0.2))
 ```
 
-The CLI and desktop default to graph inference. Bare `Predictor()` keeps the previous Python behavior. Request 1.3 explicitly in Python. The full archive preserves `--mode compact`, `--mode precision`, `--version 1.1`, `--original` and `--mode fast`. CSV input requires `SMILES` and accepts an optional `id`. Existing output files are never overwritten. Invalid structures receive an error row and batch status 2.
+The CLI and desktop default to graph inference. In a full installation, `Predictor()` keeps the 1.2 Python default. A graph-only installation defaults to 1.3. Request 1.3 explicitly in Python. The full archive preserves `--mode compact`, `--mode precision`, `--version 1.1`, `--original` and `--mode fast`. CSV input requires `SMILES` and accepts an optional `id`. Existing output files are never overwritten. Invalid structures receive an error row and batch status 2.
 
 ## Optional inputs
 
@@ -67,6 +82,6 @@ After inspecting the ChEMBL intrinsic shortfall, we trained an explicit transfer
 
 On the 874-row historical SolCbio3 benchmark, MAE was 0.805 for 1.2, 0.765 for the direct S₀ model and 0.815 for the paired estimate. With two additional physical inputs the assisted model reached 0.702, with only 75.7% interval coverage. This is a separate input setting from SMILES-only estimation.
 
-The [screening table](results/v13/screening.csv) covers 1, 10 and 100 mg/L thresholds and Spearman rank correlation. Biogen correlation changed from 0.660 to 0.613. See the [1.3 methods](docs/METHODS-1.3.zh-CN.md) for splits, inputs, algorithms and calibration.
+The [screening table](results/v13/screening.csv) covers 1, 10 and 100 mg/L thresholds and Spearman rank correlation. Biogen correlation changed from 0.660 to 0.613. See the [retraining comparison](results/v13/reproduction.csv) and the [1.3 methods](docs/METHODS-1.3.zh-CN.md) for splits, inputs, algorithms and calibration.
 
 Scope is a single net-neutral carbon-containing molecule with 3–70 heavy atoms. Salts, mixtures, radicals and isotope labels are rejected. Water measurements may vary with pH, solid form, concentration convention and assay conditions. The model may substantially overestimate very poorly soluble compounds. Use matched experiments for confirmation. No raw assays or per-molecule holdout labels are bundled in the application.

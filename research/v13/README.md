@@ -13,7 +13,7 @@ Five outputs are shown to users. Internally, the five learning tasks are convent
 
 ## Reproduction layout
 
-The public code does not contain raw workbooks, source assay archives, cached features or per-molecule holdout labels. The private replay supplement is a separate, offline archive assembled for the owner of this run. Its scripts and inputs are laid out for an isolated reproduction as follows.
+The public code does not contain raw workbooks, source assay archives, cached features or per-molecule holdout labels. The scripts document the complete experiment. Exact replay requires the separately retained historical input archive and cached features. These are not release attachments. The original offline experiment used the following directory layout.
 
 ```text
 new-empty-directory/
@@ -28,4 +28,4 @@ The reference data slots in `lab13/raw` are `SolCbio3Database_v1.csv`, `lovric.c
 
 ## 本地复现
 
-请在空目录解压私人复现补充包，保留里面三个并列目录。使用完整 Python 3.12 训练环境执行 `python -B -u lab13/replay.py`。原始数据、完整权重与评分标签无需联网读取。复现脚本会拒绝覆盖已冻结的模型或分区。常规使用无需运行训练。初始评估和后续本征校正都有单独的锁定记录。不可把全部数据用于拟合后再把原来的测试分数当作独立验证。
+公开仓库提供流程和代码，精确复现还需要单独保存的历史输入档案及特征。拥有完整档案时，请在空目录保留下列三个并列目录。使用完整 Python 3.12 训练环境执行 `python -B -u lab13/replay.py`。原始数据、完整权重与评分标签无需联网读取。复现脚本会拒绝覆盖已冻结的模型或分区。常规使用无需运行训练。初始评估和后续本征校正都有单独的锁定记录。不可把全部数据用于拟合后再把原来的测试分数当作独立验证。

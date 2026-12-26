@@ -1,6 +1,6 @@
 # MolAstria Chemical AI · 1.2
 
-[简体中文](README.zh-CN.md) · [GitHub release](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/tag/v1.2.0) · [Model weights](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI/tree/v1.2.0) · [Parameter atlas](docs/parameters/README.md) · [Apple Silicon](docs/APPLE.md) · [Credits](ATTRIBUTION.md)
+[简体中文](README-1.2.zh-CN.md) · [GitHub release](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/tag/v1.2.0) · [Model weights](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI/tree/v1.2.0) · [Parameter atlas](docs/parameters/README.md) · [Apple Silicon](docs/APPLE.md) · [Credits](ATTRIBUTION.md)
 
 Estimate near-room-temperature **aqueous solubility** from a SMILES string, locally. Each prediction includes log₁₀(S / (mol·L⁻¹)), mol/L, mg/L, a nominal 90% prediction interval and experimental measurements for similar structures. The Python API and JSON return three neighbors. The CSV export includes the closest neighbor.
 

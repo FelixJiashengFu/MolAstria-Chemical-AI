@@ -1,5 +1,7 @@
 # Apple 平台适配指南
 
+> 1.3 桌面和命令行默认使用分子图模型。保留 Apple Silicon 设备选择，本轮没有 macOS 真机验证。
+
 > 1.2 保留了该平台的设备路由和启动包构建脚本。下文实测数字属于 1.1。本次验证了路由和启动包元数据，没有在 macOS 上重测 1.2。CPU 推荐先运行 `python -m molsol.cli --mode compact --smiles "CCO"`。
 
 [项目总览](../README.zh-CN.md) · [English](APPLE.md) · [macOS arm64 锁定依赖](../requirements-macos-arm64.txt)

@@ -1,6 +1,8 @@
 # Data and model credits · 数据与模型来源
 
-## 1.3 local candidate · 本地候选版
+## 1.3.0 · Data, models and runtime / 数据、模型和运行库
+
+The unsigned Windows CPU archive loads replaceable Qt, PySide6 and Shiboken6 6.12.1 libraries. See [library sources](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/download/v1.3.0/MolAstria-Chemical-AI-1.3.0-Library-Sources.zip) for their corresponding source packages, Cairo 1.18.6 and license texts. Further notices are included with the Windows application. [Build and replacement instructions](tools/portable/README.md).
 
 The graph model reuses the frozen CheMeleon encoder and the structure definitions below. New tables in `v13/` retain qualified exact observations after removal of cross-partition identities, task assignment, measurement conversion and per-structure aggregation. The reference index can contain a water and an intrinsic value for one connectivity. Inequalities are excluded from exact reference retrieval. The model includes exclusion digests for local calibration. The application bundles omit raw study tables and row-level benchmark labels.
 

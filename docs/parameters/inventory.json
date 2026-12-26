@@ -1,10 +1,10 @@
 {
-  "revision": "v1.2.0",
-  "asset_bytes": 624055234,
+  "revision": "v1.3.0",
+  "asset_bytes": 710784118,
   "counts": {
-    "tensor_rows": 1041,
-    "array_rows": 48,
-    "tree_rows": 16080,
+    "tensor_rows": 1602,
+    "array_rows": 62,
+    "tree_rows": 31070,
     "descriptor_rows": 121,
     "selected_bits": 414
   },
@@ -81,6 +81,27 @@
         "v12/long/gated_347.pt"
       ],
       "parameters": 71088401
+    },
+    "graph_1.3_call": {
+      "files": [
+        "pretrained/chemeleon_mp.pt",
+        "v13/exact-137.pt",
+        "v13/exact-471.pt",
+        "v13/exact-923.pt",
+        "v13/limits-137.pt",
+        "v13/limits-471.pt",
+        "v13/limits-923.pt",
+        "v13/balance-137.pt",
+        "v13/balance-471.pt",
+        "v13/balance-923.pt",
+        "v13/polar-137.pt",
+        "v13/polar-471.pt",
+        "v13/polar-923.pt",
+        "v13/finger-137.pt",
+        "v13/finger-471.pt",
+        "v13/finger-923.pt"
+      ],
+      "parameters": 19276355
     }
   },
   "checkpoints": {
@@ -133,6 +154,66 @@
     "v12/long/gated_97.pt": {
       "buffer": 5783,
       "parameter": 933201
+    },
+    "v13/balance-137.pt": {
+      "buffer": 1733,
+      "parameter": 748493
+    },
+    "v13/balance-471.pt": {
+      "buffer": 1733,
+      "parameter": 748493
+    },
+    "v13/balance-923.pt": {
+      "buffer": 1733,
+      "parameter": 748493
+    },
+    "v13/exact-137.pt": {
+      "buffer": 1540,
+      "parameter": 674573
+    },
+    "v13/exact-471.pt": {
+      "buffer": 1540,
+      "parameter": 674573
+    },
+    "v13/exact-923.pt": {
+      "buffer": 1540,
+      "parameter": 674573
+    },
+    "v13/finger-137.pt": {
+      "buffer": 1733,
+      "parameter": 748493
+    },
+    "v13/finger-471.pt": {
+      "buffer": 1733,
+      "parameter": 748493
+    },
+    "v13/finger-923.pt": {
+      "buffer": 1733,
+      "parameter": 748493
+    },
+    "v13/limits-137.pt": {
+      "buffer": 1540,
+      "parameter": 674573
+    },
+    "v13/limits-471.pt": {
+      "buffer": 1540,
+      "parameter": 674573
+    },
+    "v13/limits-923.pt": {
+      "buffer": 1540,
+      "parameter": 674573
+    },
+    "v13/polar-137.pt": {
+      "buffer": 1540,
+      "parameter": 674573
+    },
+    "v13/polar-471.pt": {
+      "buffer": 1540,
+      "parameter": 674573
+    },
+    "v13/polar-923.pt": {
+      "buffer": 1540,
+      "parameter": 674573
     },
     "vendor/monroe_src/checkpoints/default/weights.pt": {
       "buffer": 43527,
@@ -823,6 +904,184 @@
         "bootstrap_type": "MVS",
         "max_leaves": 32
       }
+    },
+    "v13/assisted.cbm": {
+      "features": 22,
+      "trees": 923,
+      "leaves": 29450,
+      "depth_histogram": {
+        "1": 1,
+        "3": 1,
+        "4": 2,
+        "5": 919
+      },
+      "split_levels": 4607,
+      "scale": 1.0,
+      "bias": 0.0,
+      "model_metadata": {
+        "nan_mode": "Min",
+        "eval_metric": "MAE",
+        "iterations": 1400,
+        "sampling_frequency": "PerTree",
+        "leaf_estimation_method": "Newton",
+        "od_pval": 0,
+        "random_score_type": "NormalWithModelSizeDecrease",
+        "grow_policy": "SymmetricTree",
+        "penalties_coefficient": 1,
+        "boosting_type": "Plain",
+        "model_shrink_mode": "Constant",
+        "feature_border_type": "GreedyLogSum",
+        "bayesian_matrix_reg": 0.1000000015,
+        "eval_fraction": 0,
+        "force_unit_auto_pair_weights": false,
+        "l2_leaf_reg": 5,
+        "random_strength": 1,
+        "od_type": "Iter",
+        "rsm": 1,
+        "boost_from_average": false,
+        "model_size_reg": 0.5,
+        "pool_metainfo_options": {
+          "tags": {}
+        },
+        "subsample": 0.8000000119,
+        "use_best_model": true,
+        "od_wait": 180,
+        "random_seed": 1331,
+        "depth": 5,
+        "posterior_sampling": false,
+        "border_count": 64,
+        "classes_count": 0,
+        "auto_class_weights": "None",
+        "sparse_features_conflict_fraction": 0,
+        "leaf_estimation_backtracking": "AnyImprovement",
+        "best_model_min_trees": 1,
+        "model_shrink_rate": 0,
+        "min_data_in_leaf": 1,
+        "loss_function": "Huber:delta=0.6",
+        "learning_rate": 0.03999999911,
+        "score_function": "Cosine",
+        "task_type": "CPU",
+        "leaf_estimation_iterations": 1,
+        "bootstrap_type": "MVS",
+        "max_leaves": 32
+      }
+    },
+    "v13/tree6x.cbm": {
+      "features": 446,
+      "trees": 7048,
+      "leaves": 451012,
+      "depth_histogram": {
+        "2": 1,
+        "6": 7047
+      },
+      "split_levels": 42284,
+      "scale": 1.0,
+      "bias": -0.003689177567139268,
+      "model_metadata": {
+        "nan_mode": "Min",
+        "eval_metric": "RMSE",
+        "iterations": 4700,
+        "sampling_frequency": "PerTree",
+        "leaf_estimation_method": "Newton",
+        "od_pval": 0,
+        "random_score_type": "NormalWithModelSizeDecrease",
+        "grow_policy": "SymmetricTree",
+        "penalties_coefficient": 1,
+        "boosting_type": "Plain",
+        "model_shrink_mode": "Constant",
+        "feature_border_type": "GreedyLogSum",
+        "bayesian_matrix_reg": 0.1000000015,
+        "eval_fraction": 0,
+        "force_unit_auto_pair_weights": false,
+        "l2_leaf_reg": 4,
+        "random_strength": 1,
+        "od_type": "Iter",
+        "rsm": 0.4199999869,
+        "boost_from_average": false,
+        "model_size_reg": 0.5,
+        "pool_metainfo_options": {
+          "tags": {}
+        },
+        "subsample": 0.8000000119,
+        "use_best_model": true,
+        "od_wait": 380,
+        "random_seed": 563,
+        "depth": 6,
+        "posterior_sampling": false,
+        "border_count": 96,
+        "classes_count": 0,
+        "auto_class_weights": "None",
+        "sparse_features_conflict_fraction": 0,
+        "leaf_estimation_backtracking": "AnyImprovement",
+        "best_model_min_trees": 1,
+        "model_shrink_rate": 0,
+        "min_data_in_leaf": 1,
+        "loss_function": "RMSE",
+        "learning_rate": 0.04500000179,
+        "score_function": "Cosine",
+        "task_type": "CPU",
+        "leaf_estimation_iterations": 1,
+        "bootstrap_type": "MVS",
+        "max_leaves": 64
+      }
+    },
+    "v13/tree7x.cbm": {
+      "features": 446,
+      "trees": 7019,
+      "leaves": 898432,
+      "depth_histogram": {
+        "7": 7019
+      },
+      "split_levels": 49133,
+      "scale": 1.0,
+      "bias": -0.003689177567139268,
+      "model_metadata": {
+        "nan_mode": "Min",
+        "eval_metric": "RMSE",
+        "iterations": 4700,
+        "sampling_frequency": "PerTree",
+        "leaf_estimation_method": "Newton",
+        "od_pval": 0,
+        "random_score_type": "NormalWithModelSizeDecrease",
+        "grow_policy": "SymmetricTree",
+        "penalties_coefficient": 1,
+        "boosting_type": "Plain",
+        "model_shrink_mode": "Constant",
+        "feature_border_type": "GreedyLogSum",
+        "bayesian_matrix_reg": 0.1000000015,
+        "eval_fraction": 0,
+        "force_unit_auto_pair_weights": false,
+        "l2_leaf_reg": 4,
+        "random_strength": 1,
+        "od_type": "Iter",
+        "rsm": 0.4199999869,
+        "boost_from_average": false,
+        "model_size_reg": 0.5,
+        "pool_metainfo_options": {
+          "tags": {}
+        },
+        "subsample": 0.8000000119,
+        "use_best_model": true,
+        "od_wait": 380,
+        "random_seed": 268,
+        "depth": 7,
+        "posterior_sampling": false,
+        "border_count": 96,
+        "classes_count": 0,
+        "auto_class_weights": "None",
+        "sparse_features_conflict_fraction": 0,
+        "leaf_estimation_backtracking": "AnyImprovement",
+        "best_model_min_trees": 1,
+        "model_shrink_rate": 0,
+        "min_data_in_leaf": 1,
+        "loss_function": "RMSE",
+        "learning_rate": 0.03999999911,
+        "score_function": "Cosine",
+        "task_type": "CPU",
+        "leaf_estimation_iterations": 1,
+        "bootstrap_type": "MVS",
+        "max_leaves": 128
+      }
     }
   },
   "base_modes": {
@@ -1056,5 +1315,511 @@
     "n_train": 15724,
     "old_count": 6096,
     "calibration_count": 1648
+  },
+  "graph_1_3": {
+    "version": "1.3",
+    "rdkit": "2026.09.1",
+    "features": [
+      "MaxAbsEStateIndex",
+      "MaxEStateIndex",
+      "MinAbsEStateIndex",
+      "MinEStateIndex",
+      "MolWt",
+      "HeavyAtomMolWt",
+      "ExactMolWt",
+      "FpDensityMorgan1",
+      "FpDensityMorgan2",
+      "FpDensityMorgan3",
+      "AvgIpc",
+      "BalabanJ",
+      "BertzCT",
+      "Chi0",
+      "Chi0n",
+      "Chi0v",
+      "Chi1",
+      "Chi1n",
+      "Chi1v",
+      "Chi2n",
+      "Chi2v",
+      "Chi3n",
+      "Chi3v",
+      "Chi4n",
+      "Chi4v",
+      "HallKierAlpha",
+      "Kappa1",
+      "Kappa2",
+      "Kappa3",
+      "LabuteASA",
+      "PEOE_VSA1",
+      "PEOE_VSA10",
+      "PEOE_VSA11",
+      "PEOE_VSA12",
+      "PEOE_VSA13",
+      "PEOE_VSA14",
+      "PEOE_VSA2",
+      "PEOE_VSA3",
+      "PEOE_VSA4",
+      "PEOE_VSA5",
+      "PEOE_VSA6",
+      "PEOE_VSA7",
+      "PEOE_VSA8",
+      "PEOE_VSA9",
+      "SMR_VSA1",
+      "SMR_VSA10",
+      "SMR_VSA2",
+      "SMR_VSA3",
+      "SMR_VSA4",
+      "SMR_VSA5",
+      "SMR_VSA6",
+      "SMR_VSA7",
+      "SMR_VSA8",
+      "SMR_VSA9",
+      "SlogP_VSA1",
+      "SlogP_VSA10",
+      "SlogP_VSA11",
+      "SlogP_VSA12",
+      "SlogP_VSA2",
+      "SlogP_VSA3",
+      "SlogP_VSA4",
+      "SlogP_VSA5",
+      "SlogP_VSA6",
+      "SlogP_VSA7",
+      "SlogP_VSA8",
+      "SlogP_VSA9",
+      "TPSA",
+      "FractionCSP3",
+      "HeavyAtomCount",
+      "NHOHCount",
+      "NOCount",
+      "NumAliphaticCarbocycles",
+      "NumAliphaticHeterocycles",
+      "NumAliphaticRings",
+      "NumAmideBonds",
+      "NumAromaticCarbocycles",
+      "NumAromaticHeterocycles",
+      "NumAromaticRings",
+      "NumAtomStereoCenters",
+      "NumBridgeheadAtoms",
+      "NumHAcceptors",
+      "NumHDonors",
+      "NumHeteroatoms",
+      "NumHeterocycles",
+      "NumRotatableBonds",
+      "NumSaturatedCarbocycles",
+      "NumSaturatedHeterocycles",
+      "NumSaturatedRings",
+      "NumSpiroAtoms",
+      "NumUnspecifiedAtomStereoCenters",
+      "Phi",
+      "RingCount",
+      "MolLogP",
+      "MolMR",
+      "COOH",
+      "sulfonic",
+      "amine",
+      "aza",
+      "phenol",
+      "amide",
+      "alcohol",
+      "zwitterion",
+      "urea",
+      "aniline",
+      "halogen",
+      "carbocycle",
+      "ether",
+      "carbonyl",
+      "nitro",
+      "aromatic_fraction",
+      "hetero_fraction",
+      "donor_acceptor_density",
+      "polar_density",
+      "ring_fraction",
+      "atoms_per_symmetry_class",
+      "max_aromatic_system",
+      "rot_fraction",
+      "aliphatic_C",
+      "nO",
+      "nN",
+      "nC"
+    ],
+    "heads": [
+      "water",
+      "solution",
+      "buffer",
+      "intrinsic",
+      "kinetic"
+    ],
+    "target": "log10(mol/L)",
+    "families": {
+      "exact": [
+        "exact-137",
+        "exact-471",
+        "exact-923"
+      ],
+      "limits": [
+        "limits-137",
+        "limits-471",
+        "limits-923"
+      ],
+      "balance": [
+        "balance-137",
+        "balance-471",
+        "balance-923"
+      ],
+      "polar": [
+        "polar-137",
+        "polar-471",
+        "polar-923"
+      ],
+      "finger": [
+        "finger-137",
+        "finger-471",
+        "finger-923"
+      ],
+      "krr": [
+        "krr-30-72-68",
+        "krr-50-82-34",
+        "krr-55-89-11",
+        "krr-63-97-40",
+        "krr-72-93-17"
+      ],
+      "tree": [
+        "tree6x",
+        "tree7x"
+      ]
+    },
+    "networks": {
+      "exact-137": {
+        "width": 256,
+        "use_fp": false,
+        "drop": 0.18
+      },
+      "exact-471": {
+        "width": 256,
+        "use_fp": false,
+        "drop": 0.18
+      },
+      "exact-923": {
+        "width": 256,
+        "use_fp": false,
+        "drop": 0.18
+      },
+      "limits-137": {
+        "width": 256,
+        "use_fp": false,
+        "drop": 0.18
+      },
+      "limits-471": {
+        "width": 256,
+        "use_fp": false,
+        "drop": 0.18
+      },
+      "limits-923": {
+        "width": 256,
+        "use_fp": false,
+        "drop": 0.18
+      },
+      "balance-137": {
+        "width": 256,
+        "use_fp": true,
+        "drop": 0.22
+      },
+      "balance-471": {
+        "width": 256,
+        "use_fp": true,
+        "drop": 0.22
+      },
+      "balance-923": {
+        "width": 256,
+        "use_fp": true,
+        "drop": 0.22
+      },
+      "polar-137": {
+        "width": 256,
+        "use_fp": false,
+        "drop": 0.26
+      },
+      "polar-471": {
+        "width": 256,
+        "use_fp": false,
+        "drop": 0.26
+      },
+      "polar-923": {
+        "width": 256,
+        "use_fp": false,
+        "drop": 0.26
+      },
+      "finger-137": {
+        "width": 256,
+        "use_fp": true,
+        "drop": 0.2
+      },
+      "finger-471": {
+        "width": 256,
+        "use_fp": true,
+        "drop": 0.2
+      },
+      "finger-923": {
+        "width": 256,
+        "use_fp": true,
+        "drop": 0.2
+      }
+    },
+    "split_hash": "07b6ebf0067aea6b3dc4d54bd54aad80db5210ae9822c368f4c26e4344eee536",
+    "n_structures": 20013,
+    "n_samples": 21156,
+    "n_exact": 18241,
+    "n_limits": 2915,
+    "encoder": "c376624d3407204e780a0ed13a9ac097cc9bb1c13ef89cdbc633c1715c183651",
+    "weights": [
+      [
+        0.015851876357196266,
+        0.21448102263868354,
+        0.14826255847763364,
+        0.028969728818274684,
+        0.14451116331215372
+      ],
+      [
+        0.17783508222795993,
+        0.37677776432008453,
+        0.33533493481870513,
+        5.964875551191578e-18,
+        0.04222759797899292
+      ],
+      [
+        0.0,
+        0.15679564857601633,
+        0.09967711139451554,
+        0.22819833303585932,
+        0.06667296823110487
+      ],
+      [
+        0.14244582733012645,
+        0.0844976214438376,
+        0.08808342292385202,
+        0.060941105309223385,
+        2.876710175673547e-18
+      ],
+      [
+        0.024840908687049676,
+        0.0,
+        0.027269983542436052,
+        0.2471080391454674,
+        1.1246907971085806e-18
+      ],
+      [
+        0.4258768334410845,
+        0.16744794302137808,
+        0.3013719888428575,
+        0.17505767829016194,
+        0.35744321522828276
+      ],
+      [
+        0.21314947195658304,
+        3.0157229600128375e-18,
+        7.059807031926321e-19,
+        0.2597251154010133,
+        0.3891450552494657
+      ]
+    ],
+    "bias": [
+      0.005112880968156491,
+      -0.003534577739287255,
+      -0.016741024647442926,
+      -0.006701935860194572,
+      0.007351362087943765
+    ],
+    "route": {
+      "slope": 1.0,
+      "offset": -0.6,
+      "buffer": 0.9
+    },
+    "scales": {
+      "auto": [
+        0.12179688127955367,
+        0.694044655125961,
+        0.3600707583415003,
+        0.21880043457829368,
+        0.08223039200440169,
+        0.08847338132675027
+      ],
+      "water": [
+        0.16310847418422433,
+        0.7156596613231075,
+        0.3736071446178487,
+        0.18418776037046314,
+        0.1164396464874264,
+        0.21304021567991724
+      ],
+      "buffer": [
+        0.07444171792712825,
+        0.6669875122266559,
+        0.32632117766956803,
+        0.2017953103955107,
+        0.09337860038009178,
+        0.03204844173999289
+      ],
+      "intrinsic": [
+        0.08730628526541,
+        0.651030726173122,
+        0.3339874609375282,
+        0.15013358246680925,
+        0.09736339423137047,
+        0.04614319890954704
+      ],
+      "kinetic": [
+        0.06886564544009745,
+        0.6658188234904566,
+        0.33080888332649144,
+        0.168089417987038,
+        0.07535241535544702,
+        0.0470734460510936
+      ]
+    },
+    "risk": {
+      "auto": 0.6227972332586784,
+      "water": 0.7610459282744019,
+      "buffer": 0.5571913540922117,
+      "intrinsic": 0.38634351599508593,
+      "kinetic": 0.4577324109381349
+    },
+    "target_coverage": 0.9,
+    "quantiles": {
+      "auto": {
+        "n": 2167,
+        "groups": {
+          "pooled": {
+            "n": 2167,
+            "scaffolds": 1140,
+            "molecular": 2.358463275162535,
+            "balanced": 2.197184527550079,
+            "selected": 2.358463275162535
+          },
+          "legacy": {
+            "n": 718,
+            "scaffolds": 291,
+            "molecular": 2.750500328909211,
+            "balanced": 2.4690637581451345,
+            "selected": 2.750500328909211
+          },
+          "medicinal": {
+            "n": 1449,
+            "scaffolds": 865,
+            "molecular": 2.167152322602091,
+            "balanced": 2.1612494290567055,
+            "selected": 2.167152322602091
+          }
+        }
+      },
+      "water": {
+        "n": 738,
+        "groups": {
+          "pooled": {
+            "n": 738,
+            "scaffolds": 318,
+            "molecular": 2.367719459942193,
+            "balanced": 2.0984186129285582,
+            "selected": 2.367719459942193
+          },
+          "sparse": {
+            "n": 610,
+            "scaffolds": 294,
+            "molecular": 2.367719459942193,
+            "balanced": 2.1007453850627544,
+            "selected": 2.367719459942193
+          },
+          "supported": {
+            "n": 128,
+            "scaffolds": 27,
+            "molecular": 2.3962749822863927,
+            "balanced": 1.7962727576239093,
+            "selected": 2.3962749822863927
+          }
+        }
+      },
+      "buffer": {
+        "n": 1153,
+        "groups": {
+          "pooled": {
+            "n": 1153,
+            "scaffolds": 675,
+            "molecular": 2.290250019991547,
+            "balanced": 2.2713663806228808,
+            "selected": 2.290250019991547
+          },
+          "sparse": {
+            "n": 1117,
+            "scaffolds": 665,
+            "molecular": 2.290250019991547,
+            "balanced": 2.2713663806228808,
+            "selected": 2.290250019991547
+          }
+        }
+      },
+      "intrinsic": {
+        "n": 112,
+        "groups": {
+          "pooled": {
+            "n": 112,
+            "scaffolds": 59,
+            "molecular": 2.0541225650108546,
+            "balanced": 2.0339255036771235,
+            "selected": 2.0541225650108546
+          },
+          "sparse": {
+            "n": 112,
+            "scaffolds": 59,
+            "molecular": 2.0541225650108546,
+            "balanced": 2.0339255036771235,
+            "selected": 2.0541225650108546
+          }
+        }
+      },
+      "kinetic": {
+        "n": 325,
+        "groups": {
+          "pooled": {
+            "n": 325,
+            "scaffolds": 189,
+            "molecular": 2.25334424531765,
+            "balanced": 2.292981448965585,
+            "selected": 2.292981448965585
+          },
+          "sparse": {
+            "n": 307,
+            "scaffolds": 177,
+            "molecular": 2.208945637614872,
+            "balanced": 2.2072590470047992,
+            "selected": 2.292981448965585
+          }
+        }
+      }
+    },
+    "sha256": {
+      "balance-137.pt": "516681761a18ed722033a66f99459d3f71763f031ade30d7e8e5e17108265a6d",
+      "balance-471.pt": "96f577deed5b09f688f91d2bfc3b2f63b4c36f45dab2ee5134776b97caece4ce",
+      "balance-923.pt": "3a7d7398436b2db0974e2141a1fe5bd43c198c744164995a200aaf9b3ad615c3",
+      "bank.npz": "350b3a2620b871e4fa99ed5c0b594c76888851ddc869757deb117ac657e7415e",
+      "dual.npy": "d6444597d1a4172d62f193c7f2b807fe0b5bb1abc0ef898973f84ae0eba9ebad",
+      "exact-137.pt": "ba24987775d42328e26824b33edc8acd50e3eb955bec58414716492f121f77e8",
+      "exact-471.pt": "e11eeee0aeadd3dc240528d73cdaf3dbad9eb20759325d5b24a09e1e22ea4380",
+      "exact-923.pt": "efbb2d12bec8e941caaad57d734204d5606ffd1a0cb6375fe66ea898ff6c29e0",
+      "finger-137.pt": "14644370876966da5a581339bd67a46a96977ae8b547bd2219b4ea184a5afba3",
+      "finger-471.pt": "103a3501bf72ca56c88856026518985860150da0f1b30f28a74ca167a7e81cca",
+      "finger-923.pt": "9294f9af0e41dc2bf72cce285479aaccdab4e747aa850ec07730869d23b9f453",
+      "limit-keys.csv": "5640771c6e81b182eab53c3102cad80624c6565b422dc9ceca776e4baa35e043",
+      "limits-137.pt": "fe23c86cb50c5e8565e30271ec0836ba853deebcd20de9985f0e17e68bd74d44",
+      "limits-471.pt": "cd06b91abc9850731174492b2734bd211c4a27d7de4ac1815f9aa1a304437137",
+      "limits-923.pt": "b65afe271537e00f9c3d2ebe27a306b31a4755aeed10c1badf56585f3d050b67",
+      "norm.npz": "c6b8470aa4b7d2a9527baa721cfe39e1d4a98635cfa43fddfed09111d8100d14",
+      "pca.npz": "bad7ad1a3d6be7f39c15e5f9caec726f3ff2c0ecbe1ca585020988281b0739a0",
+      "polar-137.pt": "570693f687ab74f705444eb52ce5d14d3af58b4a91057358d39a86ca8778b950",
+      "polar-471.pt": "3b7004bf3490c1fc7ec3e65fd8979ed8faa1977fbdbdeaa058f352e2ee989168",
+      "polar-923.pt": "9b70bb30332d6c0c73f68d051a1e74e117e799d2e12ca325f3a4540349ad96e8",
+      "references.csv": "14e4afc7681e62f0902d0840ecfbbc22e0dec0ddaac89a44231e0440d3688516",
+      "selected.npy": "e93e72fb351d344927e40dfceaa0cf8fdb7addc86587ab0c7f724d5648b2d63c",
+      "tree6x.cbm": "287d0f4d67525150848f9e00121eb941520323ce4049b9d50f465d6cf4e07499",
+      "tree7x.cbm": "ba0caddbdbd8c3b799a2c0e61b50d1d1157bd18ee573a5f2b2adbe3495f25f82"
+    }
   }
 }
