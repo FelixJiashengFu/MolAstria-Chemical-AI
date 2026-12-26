@@ -6,9 +6,11 @@ from PySide6.QtCore import Qt,QTimer,QSize,QUrl,QRectF,QPointF
 from PySide6.QtGui import (QAction,QColor,QFont,QFontDatabase,QKeySequence,QPainter,QPen,QPixmap,QDesktopServices,
                            QIcon,QPolygonF,QFontMetrics)
 from PySide6.QtWidgets import (QApplication,QMainWindow,QWidget,QLabel,QVBoxLayout,QHBoxLayout,
-    QPushButton,QLineEdit,QComboBox,QFileDialog,QFrame,QMessageBox,QScrollArea,QSizePolicy)
+    QPushButton,QLineEdit,QComboBox,QFileDialog,QFrame,QMessageBox,QScrollArea,QSizePolicy,QButtonGroup)
 from .common import ROOT,ART,MODEL_DIR,load
 from .cli import read_csv,write_csv
+from .endpoint_catalog import ENDPOINTS,SHORT,TIPS
+from .scenario import screening_target
 from .platform_utils import (available_device_options, default_save_dir, empty_accelerator_cache,
                              is_macos, is_windows, platform_summary, ui_font_families)
 
@@ -18,7 +20,7 @@ MUTED='#4b6469'
 PAPER='#f2f5f4'
 EXAMPLES={'香豆素':'O=c1ccc2ccccc2o1','咖啡因':'Cn1c(=O)c2c(ncn2C)n(C)c1=O',
           '环辛烷':'C1CCCCCCC1','香草醛':'COc1cc(C=O)ccc1O'}
-NOTE='1.2 可能高估极难溶分子的溶解度。目标覆盖率为 90%。仅用 CPU 时推荐轻量模式。'
+NOTE='目标覆盖率为 90%，各类实验的实际覆盖率不同。极难溶结构须实测复核。'
 STYLE="""
 QWidget {{color:#142f36; font-family:{fonts};font-size:14px;}}
 QWidget#page,QScrollArea{{background:#f2f5f4;border:none;}}
@@ -37,6 +39,9 @@ QPushButton#primary {{background:#00685e;color:white;border:1px solid #00685e;fo
 QPushButton#primary:hover {{background:#095b54;}}
 QPushButton#chip {{border:none;background:#eef5f3;padding:5px 8px;font-size:13px;color:#215953;}}
 QPushButton#chip:hover{{background:#d8efea;}}
+QPushButton#endpoint {{font-size:13px;padding:6px 3px;min-height:41px;background:#ffffff;border:1px solid #cadbd7;}}
+QPushButton#endpoint:hover {{background:#e2f1ef;}}
+QPushButton#endpoint:checked {{background:#d1eee8;color:#004c43;border:2px solid #167567;padding:5px 2px;}}
 QPushButton:disabled,QPushButton#primary:disabled {{color:#738c88;background:#e8efed;border:1px solid #dde8e5;}}
 QToolTip {{color:white;background:#123b40;padding:5px;}}
 """.format(fonts=ui_font_families())
@@ -173,8 +178,10 @@ class Neighbor(QWidget):
         self.pic.setPixmap(draw(self.s,84,47,self.devicePixelRatioF()))
         self.smiles.setToolTip(self.s)
         self.elide()
-        ref=f"测量 ID {d['line']}" if 'activity_ids' in d else f"第 {d['line']} 行"
-        self.origin.setText(f"{d.get('source','AqSolDBc')}  ·  {ref}"+('  ·  需复核' if d.get('unit_review') else ''))
+        ref=f"测量 ID {d['line']}" if 'activity_ids' in d else (f"第 {d['line']} 行" if isinstance(d['line'],int) else str(d['line']))
+        origin=d.get('source','AqSolDBc')
+        if origin=='SolCbio3':ref='记录 '+ref.removeprefix('SolCbio3-')
+        self.origin.setText(f"{origin}  ·  {ref}"+('  ·  需复核' if d.get('unit_review') else ''))
         self.origin.setToolTip(d.get('assays','')+('   pH '+str(d['pH']) if d.get('pH') else ''))
         self.sim.setText(f"{d['tanimoto']:.3f}")
         self.measurement.setText(f"{d['logS']:.2f}")
@@ -190,28 +197,32 @@ class Window(QMainWindow):
         logo=brand(96,2)
         self.setWindowIcon(QIcon(logo))
         self.setStyleSheet(STYLE)
-        self.resize(1080,790)
-        self.setMinimumSize(860,625)
+        self.resize(1120,838)
+        self.setMinimumSize(880,625)
         area=QScrollArea()
         area.setWidgetResizable(True)
         self.setCentralWidget(area)
         page=QWidget()
         page.setObjectName('page')
         area.setWidget(page)
-        layout=box(gap=9,margins=(24,10,24,10));page.setLayout(layout)
+        layout=box(gap=7,margins=(24,9,24,8));page.setLayout(layout)
         top=box(True,12)
         icon=QLabel();icon.setPixmap(brand(40,2))
         top.addWidget(icon);top.addWidget(text('MolAstria',24,INK,True))
         top.addWidget(text('Chemical AI',16,TEAL,True))
         top.addSpacing(10);top.addWidget(text('水溶解度预测',16,MUTED))
         top.addStretch()
-        top.addWidget(text('本地离线  ·  v1.2',13,TEAL,True))
-        self.report=button('续训对照报告',self.show_report)
+        top.addWidget(text('本地离线  ·  v1.3',13,TEAL,True))
+        self.calibrator=None
+        self.calibration_button=button('本地校准',self.calibration_dialog)
+        self.calibration_button.setToolTip('用同一实验条件下的实测表，为当前测量类型单独校准。')
+        top.addWidget(self.calibration_button)
+        self.report=button('模型验证报告',self.show_report)
         top.addWidget(self.report)
         layout.addLayout(top)
         body=box(True,16)
         layout.addLayout(body,1)
-        left,form=card(gap=9,pad=18)
+        left,form=card(gap=6,pad=16)
         left.setMinimumWidth(345)
         body.addWidget(left,4)
         form.addWidget(text('输入分子',20,INK,True))
@@ -230,8 +241,8 @@ class Window(QMainWindow):
             self.samples.append(btn);chips.addWidget(btn)
         chips.addStretch()
         form.addLayout(chips)
-        self.molecule=QLabel();self.molecule.setMinimumHeight(136)
-        self.molecule.setSizePolicy(QSizePolicy.Ignored,QSizePolicy.Expanding)
+        self.molecule=QLabel();self.molecule.setMinimumHeight(112)
+        self.molecule.setSizePolicy(QSizePolicy.Ignored,QSizePolicy.Ignored)
         self.molecule.setAlignment(Qt.AlignCenter)
         form.addWidget(self.molecule,1)
         self.identity=text('',13,MUTED)
@@ -241,11 +252,13 @@ class Window(QMainWindow):
         form.addWidget(text('计算模式',14,INK,True))
         self.mode=QComboBox()
         self.mode.setAccessibleName('计算模式')
-        self.mode.addItem('精细   ·   1.2 续训权重','precision')
-        self.mode.addItem('对照   ·   1.1 上一版精细权重','previous')
-        self.mode.addItem('快速   ·   1.0 二维分子图','fast')
-        self.mode.addItem('对照   ·   1.0 续训前权重','original')
-        self.mode.insertItem(1,'轻量   ·   1.2 三维，不运行上下文回归','compact')
+        self.mode.addItem('1.3   ·   多终点分子图','graph')
+        if (MODEL_DIR/'v12/model.json').is_file():
+            self.mode.addItem('1.2   ·   轻量三维','compact')
+            self.mode.addItem('1.2   ·   精细三维','precision')
+            self.mode.addItem('1.1   ·   精细对照','previous')
+            self.mode.addItem('1.0   ·   快速二维','fast')
+            self.mode.addItem('1.0   ·   原版精细','original')
         form.addWidget(self.mode)
         dev_row=box(True,8)
         dev_row.addWidget(text('计算设备',13,MUTED))
@@ -255,6 +268,21 @@ class Window(QMainWindow):
             self.device_box.addItem(label,value)
         dev_row.addWidget(self.device_box,1)
         form.addLayout(dev_row)
+        threshold=box(True,8)
+        threshold.addWidget(text('目标浓度',13,MUTED))
+        self.target=QLineEdit()
+        self.target.setPlaceholderText('选填，单位 mg/L')
+        self.target.setAccessibleName('目标浓度，单位毫克每升')
+        self.target.setClearButtonEnabled(True)
+        threshold.addWidget(self.target,1)
+        form.addLayout(threshold)
+        extensions=box(True,8)
+        self.ph_button=button('pKa 与 pH 曲线',self.open_ph)
+        self.lab_button=button('熔点与 logP',self.open_lab)
+        self.ph_button.setEnabled(False)
+        self.lab_button.setEnabled(False)
+        extensions.addWidget(self.ph_button);extensions.addWidget(self.lab_button)
+        form.addLayout(extensions)
         self.run_button=button('预测水溶解度',self.estimate,'primary')
         form.addWidget(self.run_button)
         opts=box(True,8)
@@ -262,14 +290,30 @@ class Window(QMainWindow):
         self.save_button=button('导出本条结果',self.save)
         opts.addWidget(self.batch_button);opts.addWidget(self.save_button)
         form.addLayout(opts)
-        form.addWidget(text('批量文件需含 SMILES 列，可选 id 列。\n1.2 使用 15,724 个拟合结构。',12,MUTED,wrap=True))
+        self.tip=text('批量 CSV 需含 SMILES 列，可选 id 列。\n1.3 每个分子导出五项，单条导出当前项。',12,MUTED,wrap=True)
+        form.addWidget(self.tip)
         rhs=box(gap=11)
         body.addLayout(rhs,6)
+        self.strip=QWidget()
+        tabs=box(True,gap=6)
+        self.strip.setLayout(tabs)
+        self.selected='auto'
+        self.profile_data=None
+        self.tabgroup=QButtonGroup(self)
+        self.tabs={}
+        for ep in ENDPOINTS:
+            w=button(SHORT[ep]+'\n—',lambda checked=False,key=ep:self.select_endpoint(key),'endpoint')
+            w.setToolTip(TIPS[ep]);w.setAccessibleName(SHORT[ep])
+            w.setCheckable(True);w.setChecked(ep==self.selected)
+            self.tabgroup.addButton(w);self.tabs[ep]=w
+            tabs.addWidget(w,1)
+        rhs.addWidget(self.strip)
         banner,hero=card('banner',6,18)
         self.banner=banner
         rhs.addWidget(banner)
         header=box(True)
-        header.addWidget(text('预测值   /   log₁₀[S / (mol·L⁻¹)]',14,'#d3ede9',True))
+        self.headline=text('预测值   /   log₁₀[S / (mol·L⁻¹)]',14,'#d3ede9',True)
+        header.addWidget(self.headline)
         header.addStretch()
         self.which=text('',13,'#93e6d8',True)
         header.addWidget(self.which);hero.addLayout(header)
@@ -287,6 +331,12 @@ class Window(QMainWindow):
         hero.addWidget(self.interval)
         self.bounds=text('',14,'#f5fffd',True)
         hero.addWidget(self.bounds)
+        self.target_label=text('',13,'#ffda93',True,True)
+        self.target_label.hide()
+        hero.addWidget(self.target_label)
+        self.local_estimate=text('',13,'#aaf1e6',True,True)
+        self.local_estimate.hide()
+        hero.addWidget(self.local_estimate)
         info,panel=card(gap=6,pad=14)
         rhs.addWidget(info)
         self.flags=text('',14,TEAL,True,True)
@@ -297,7 +347,8 @@ class Window(QMainWindow):
         bottom,near=card(gap=6,pad=14)
         rhs.addWidget(bottom,1)
         line=box(True,12)
-        line.addWidget(text('相似的训练分子',16,INK,True))
+        self.near_label=text('相似的训练分子',16,INK,True)
+        line.addWidget(self.near_label)
         line.addStretch()
         line.addWidget(text('相似度',12,MUTED))
         line.addSpacing(4)
@@ -320,9 +371,10 @@ class Window(QMainWindow):
         self.input.textChanged.connect(self.invalidate)
         self.mode.currentIndexChanged.connect(self.invalidate)
         self.device_box.currentIndexChanged.connect(self.invalidate)
+        self.target.textChanged.connect(self.update_target)
         self._build_menus()
         self.redraw()
-        self.display(load(ROOT/'results/example-1.2.json'),True)
+        self.show_profile(load(ROOT/'results/example-1.3.json'),True)
         self.status.setText('正在显示已保存的香豆素示例。输入结构后按回车即可预测。')
 
     def _build_menus(self):
@@ -337,7 +389,7 @@ class Window(QMainWindow):
         act_save.triggered.connect(self.save)
         file_menu.addAction(act_save)
         file_menu.addSeparator()
-        act_report=QAction('续训对照报告',self)
+        act_report=QAction('模型验证报告',self)
         act_report.setShortcut(QKeySequence('Ctrl+R'))
         act_report.triggered.connect(self.show_report)
         file_menu.addAction(act_report)
@@ -368,14 +420,14 @@ class Window(QMainWindow):
         from . import __version__
         QMessageBox.about(self,'关于 MolAstria Chemical AI',
             f'MolAstria Chemical AI v{__version__}\n\n'
-            '近室温水溶解度本地离线预测（精细或轻量模式、校准预测区间与近邻参照）。\n\n'
+            '本地离线多终点水溶解度预测、校准区间与同类近邻。\n\n'
             f'运行环境：{platform_summary()}\n'
             f'模型目录：{MODEL_DIR}\n\n'
             '提示：Apple Silicon 上自动模式默认使用 CPU 以避免 TabICLv2 的 MPS 减速与 AMP 数值漂移；'
             '选择「MPS (Metal 混合)」时图编码器与融合网络将运行在 Metal 上。')
 
     def show_report(self):
-        p=ROOT/'results/report.html'
+        p=ROOT/'results/report-1.3.html'
         if not p.exists():p=ROOT/'README.md'
         QDesktopServices.openUrl(QUrl.fromLocalFile(str(p)))
 
@@ -383,20 +435,128 @@ class Window(QMainWindow):
         self.input.setText(s)
         self.estimate()
 
+    def select_endpoint(self,key):
+        self.selected=key
+        self.tabs[key].setChecked(True)
+        if self.profile_data:
+            self.display(self.profile_data[key],self.example)
+            self.status.setText(('香豆素示例   ·   ' if self.example else '')+TIPS[key])
+        else:
+            self.headline.setText(SHORT[key]+'   /   log₁₀[S / (mol·L⁻¹)]')
+            self.status.setText(TIPS[key])
+
+    def show_profile(self,profile,example=False):
+        if 'error' in profile[self.selected]:
+            self.display(profile[self.selected])
+            return
+        self.profile_data=profile
+        self.example=example
+        for ep,r in profile.items():
+            self.tabs[ep].setText(SHORT[ep]+f"\n{r['logS']:.2f}")
+        self.display(profile[self.selected],example)
+        for w in (self.ph_button,self.lab_button):w.setEnabled(self.job is None)
+
+    def open_lab(self):
+        if self.profile_data and self.job is None:
+            from .lab_dialog import LabDialog
+            LabDialog(self.profile_data['intrinsic'],self).exec()
+
+    def calibration_dialog(self):
+        if self.job or self.mode.currentData()!='graph':return
+        if self.calibrator is not None:
+            lab=SHORT[self.calibrator.endpoint]
+            if QMessageBox.question(self,'清除本地校准',f'清除当前会话中的{lab}校准并恢复原结果？实测文件保持不变。')==QMessageBox.Yes:
+                self.calibrator=None
+                self.calibration_button.setText('本地校准')
+                if self.profile_data:self.display(self.profile_data[self.selected],self.example)
+                self.status.setText('已清除本地校准，原权重和文件均未修改。')
+            return
+        info=(f'当前测量类型为「{SHORT[self.selected]}」。请仅使用此类型、同一实验条件下的独立实测值。\n\n'
+              'CSV 需含 SMILES 和 observed_logS，单位为 log₁₀(mol/L)。至少 12 个不同的分子，建议 45 个以上。'
+              '不允许重复结构或使用模型的拟合、开发和校准记录。请勿把预测值填为实测值。\n\n'
+              '原值会保留，校正结果仅适用于当前实验条件。数据在本机处理，关闭后清除校准参数。')
+        msg=QMessageBox(self);msg.setWindowTitle('导入实测溶解度')
+        msg.setText(info)
+        choose=msg.addButton('选择实测 CSV',QMessageBox.AcceptRole)
+        msg.addButton('取消',QMessageBox.RejectRole)
+        msg.exec()
+        if msg.clickedButton()!=choose:return
+        path,_=QFileDialog.getOpenFileName(self,'选择同一测量类型的实测表',str(ROOT),'CSV (*.csv)')
+        if path:self.start_calibration(path)
+
+    def start_calibration(self,path):
+        if self.job or self.mode.currentData()!='graph':return
+        self.set_busy(True);self.error_msg=''
+        self.status.setText('正在核对实测表中的结构并估计偏差和区间。')
+        self.job=self.pool.submit(self.fit_local,path,self.device_box.currentData(),self.selected)
+        self.timer.start()
+
+    def fit_local(self,path,device_req,ep):
+        from .local_calibration import LocalCalibration
+        self.ensure_model('graph',device_req)
+        return ('calibration',LocalCalibration.from_csv(path,self.model,ep))
+
+    def open_ph(self):
+        if self.profile_data and self.job is None:
+            from .ph_dialog import ScenarioDialog
+            ScenarioDialog(self.profile_data['intrinsic'],self).exec()
+
+    def update_target(self,*_):
+        raw=self.target.text().strip()
+        self.target_label.setVisible(bool(raw))
+        self.save_button.setEnabled(self.sample is not None and self.job is None)
+        if not raw:return
+        try:
+            value=float(raw)
+            if not 0<value<float('inf'):raise ValueError
+            if not self.sample:
+                self.target_label.setText(f'目标 {value:.4g} mg/L   ·   等待预测')
+                return
+            result=screening_target(self.sample,value)
+            state={'above':'区间整体高于目标','below':'区间整体低于目标','overlaps':'区间包含目标，需实测确认'}
+            self.target_label.setText(f"目标 {value:.4g} mg/L   ·   "+state[result['interval_vs_target']])
+            if self.sample.get('local_status')=='applied':
+                adj=screening_target(dict(self.sample,lower90=self.sample['local_lower90'],upper90=self.sample['local_upper90']),value)
+                if result['interval_vs_target']==adj['interval_vs_target']:
+                    both={'above':'均高于目标','below':'均低于目标','overlaps':'均包含目标，需实测确认'}
+                    self.target_label.setText(f"目标 {value:.4g} mg/L   ·   原区间与校正区间{both[adj['interval_vs_target']]}")
+                else:self.target_label.setText(f"目标 {value:.4g} mg/L   ·   原值{state[result['interval_vs_target']]}，本地{state[adj['interval_vs_target']]}")
+        except ValueError:
+            self.target_label.setText('目标浓度需要填写大于零的有限数。')
+            self.save_button.setEnabled(False)
+
     def redraw(self):
         from rdkit import Chem,rdBase
         from rdkit.Chem import rdMolDescriptors as rm,Descriptors
         s=self.input.text().strip()
         try:
-            pm=draw(s,min(325,max(260,self.molecule.width()-15)),158,self.devicePixelRatioF())
+            pm=draw(s,min(325,max(260,self.molecule.width()-15)),min(168,max(108,self.molecule.height()-4)),self.devicePixelRatioF())
             self.molecule.setPixmap(pm)
             with rdBase.BlockLogs():m=Chem.MolFromSmiles(s) if s and not pm.isNull() else None
             self.identity.setText(f'{rm.CalcMolFormula(m)}    ·    {Descriptors.MolWt(m):.2f} g/mol' if m else '请核对分子结构')
         except Exception:
             self.molecule.clear(); self.identity.setText('请核对分子结构')
 
+    def resizeEvent(self,event):
+        super().resizeEvent(event)
+        if hasattr(self,'structure_timer'):self.structure_timer.start(75)
+
     def invalidate(self,*_):
         self.sample=None
+        self.profile_data=None
+        self.ph_button.setEnabled(False)
+        self.lab_button.setEnabled(False)
+        graph=self.mode.currentData()=='graph'
+        self.calibration_button.setVisible(graph)
+        self.local_estimate.hide()
+        self.strip.setVisible(graph)
+        self.ph_button.setVisible(graph)
+        self.lab_button.setVisible(graph)
+        self.tip.setText('批量 CSV 需含 SMILES 列，可选 id 列。\n'+('1.3 每个分子导出五项，单条导出当前项。' if graph else '当前模式仅返回一项水相预测。'))
+        for ep,w in self.tabs.items():w.setText(SHORT[ep]+'\n—')
+        self.headline.setText((SHORT[self.selected] if graph else '预测值')+'   /   log₁₀[S / (mol·L⁻¹)]')
+        self.near_label.setText('相似的训练分子')
+        self.update_target()
         self.structure_timer.start(175)
         self.number.setText('—');self.which.setText('等待预测')
         self.bounds.setText('目标 90% 预测区间');self.molar.clear();self.mass.clear()
@@ -415,6 +575,13 @@ class Window(QMainWindow):
             self.caveat.setText(r['message'])
             self.status.setText('未预测   ·   '+r['message']); self.error_msg=r['message']
             return
+        self.local_estimate.hide()
+        if self.calibrator is not None and r.get('endpoint')==self.calibrator.endpoint and not example:
+            r=self.calibrator.apply(r)
+            if r['local_status']=='applied':
+                self.local_estimate.setText(f"本地校正 {r['local_logS']:.2f}   ·   区间 {r['local_lower90']:.2f} 至 {r['local_upper90']:.2f}   ·   区间校准 {r['local_n_interval']} 例")
+            else:self.local_estimate.setText('与实测表重合，保留原预测。')
+            self.local_estimate.show()
         self.sample=r
         self.number.setText(f"{r['logS']:.2f}")
         self.molar.setText(f"{r['mol_L']:.3g} mol/L")
@@ -422,6 +589,9 @@ class Window(QMainWindow):
         self.mass.setText((f"{float(f'{mg:.3g}'):,.0f}" if 1000<=mg<1e7 else f"{mg:.3g}")+' mg/L')
         tag=('精细 1.2' if r.get('model_version')=='1.2' else '对照 '+r['model_version']) if r['mode']=='precision' else '快速 1.0'
         if r['mode']=='compact':tag='轻量 1.2'
+        if r['mode']=='graph':tag='分子图 1.3'
+        self.headline.setText(r.get('endpoint_label','预测值')+'   /   log₁₀[S / (mol·L⁻¹)]')
+        self.near_label.setText(('同类实验近邻' if r['mode']=='graph' else '相似的训练分子'))
         dev_tag='MPS 混合' if (r['device']=='mps' and r['mode']=='precision') else r['device'].upper()
         self.which.setText('示例  ·  '+tag if example else tag+'  ·  '+dev_tag)
         self.bounds.setText(f"目标 90% 预测区间      {r['lower90']:.2f}  至  {r['upper90']:.2f}    logS")
@@ -429,10 +599,18 @@ class Window(QMainWindow):
         same='训练集有相同连接结构' if r['in_training'] else '训练集无相同连接结构'
         scaf='无环分子' if r['scaffold']=='<acyclic>' else ('已见骨架' if r['known_scaffold'] else '新骨架')
         comparison=f"   ·   1.1 预测 {r['parent_logS']:.2f}" if 'parent_logS' in r else ''
+        if r['mode']=='graph':
+            if r['in_training']:same='同类实验有相同结构' if r['in_endpoint_fit'] else '其他训练记录有相同结构'
+            comparison=f"   ·   区间校准 {r['calibration_n']} 例"
+        if r.get('intrinsic_method')=='support_blend':
+            comparison=f"   ·   专用模型 {r['intrinsic_direct_logS']:.2f}   ·   水相校正权重 {1.-r['intrinsic_support']:.0%}"
         self.flags.setText(same+'   ·   '+scaf+comparison)
         self.caveat.setText(' '.join(r['warnings']) or '结构在模型支持范围内。请结合下方近邻和预测区间判断，实验条件不同可能导致偏差。')
+        if r.get('intrinsic_method')=='support_blend':
+            self.flags.setToolTip(f"专用模型 {r['intrinsic_direct_logS']:.3f}，水相校正估计 {r['intrinsic_transfer_logS']:.3f}。权重表示结构相似程度，不是预测正确率。")
+        else:self.flags.setToolTip('')
         for item,n in zip(self.neighbors,r['neighbors']):item.fill(n)
-        self.save_button.setEnabled(True)
+        self.update_target()
 
     def path_for(self,name):
         path,_=QFileDialog.getSaveFileName(self,'另存为新文件',str(default_save_dir()/name),'CSV (*.csv)')
@@ -444,21 +622,31 @@ class Window(QMainWindow):
 
     def save(self):
         if not self.sample:return
+        row=self.sample.copy()
+        raw=self.target.text().strip()
+        if raw:
+            try:
+                row.update(screening_target(row,raw))
+                if row.get('local_status')=='applied':
+                    row['local_interval_vs_target']=screening_target(dict(row,lower90=row['local_lower90'],upper90=row['local_upper90']),raw)['interval_vs_target']
+            except ValueError:self.update_target();return
         target=self.path_for('MolAstria-logS.csv')
         if target:
             try:
-                write_csv(target,[1],[self.sample]);self.status.setText('已导出至 '+target)
+                write_csv(target,[1],[row]);self.status.setText('已导出至 '+target)
             except OSError as e:self.status.setText(str(e))
 
     def set_busy(self,busy):
-        for w in [self.run_button,self.batch_button,self.input,self.mode,self.device_box,*self.samples]:
+        for w in [self.run_button,self.batch_button,self.input,self.mode,self.device_box,self.target,self.strip,self.calibration_button,*self.samples]:
             w.setEnabled(not busy)
-        self.save_button.setEnabled(not busy and self.sample is not None)
+        for w in (self.ph_button,self.lab_button):w.setEnabled(not busy and self.profile_data is not None)
+        self.update_target()
+        if busy:self.save_button.setEnabled(False)
         self.run_button.setText('计算中…' if busy else '预测水溶解度')
 
-    def process(self,pairs,mode,device_req,path):
+    def ensure_model(self,mode,device_req):
         from .predict import Predictor
-        version={'precision':'1.2','compact':'1.2','previous':'1.1','original':'1.0','fast':'1.0'}[mode]
+        version={'graph':'1.3','precision':'1.2','compact':'1.2','previous':'1.1','original':'1.0','fast':'1.0'}[mode]
         if self.model is None or self.model.version!=version or self._loaded_device!=device_req:
             self.model=None
             import gc
@@ -466,19 +654,41 @@ class Window(QMainWindow):
             empty_accelerator_cache()
             self.model=Predictor(device=device_req,continuation=version)
             self._loaded_device=device_req
+
+    def process(self,pairs,mode,device_req,path,target=''):
+        self.ensure_model(mode,device_req)
         ids,smiles=zip(*pairs)
-        results=self.model.predict_many(smiles,mode if mode in ('fast','compact') else 'precision')
+        if mode=='graph':
+            profiles=self.model.predict_profiles(smiles)
+            if not path:return profiles[0]
+            ids,results=zip(*[(i,row) for i,profile in zip(ids,profiles) for row in profile.values()])
+        else:
+            results=self.model.predict_many(smiles,mode if mode in ('fast','compact') else 'precision')
         if path:
+            if target:
+                for row in results:
+                    if 'error' not in row:row.update(screening_target(row,target))
+            if mode=='graph' and self.calibrator is not None:
+                results=[self.calibrator.apply(r) if r.get('endpoint')==self.calibrator.endpoint else r for r in results]
             write_csv(path,ids,results)
             return f'批量完成   ·   {len(results)} 条中 {sum("error" in r for r in results)} 条未预测。已保存至 {path}'
         return results[0]
 
     def submit(self,pairs,path=None):
         if self.job:return
+        target=self.target.text().strip()
+        if target:
+            try:
+                if not 0<float(target)<float('inf'):raise ValueError
+            except ValueError:
+                self.status.setText('请输入大于零的目标浓度或清空该栏。')
+                self.target.setFocus()
+                return
         self.error_msg=''
         self.set_busy(True)
-        self.status.setText(f'正在本地处理 {len(pairs)} 个结构。精细模式在 CPU 上可能需要数分钟。')
-        self.job=self.pool.submit(self.process,pairs,self.mode.currentData(),self.device_box.currentData(),path)
+        note='精细模式在 CPU 上可能需要数分钟。' if self.mode.currentData() in ('precision','previous','original') else ''
+        self.status.setText(f'正在本地处理 {len(pairs)} 个结构。'+note)
+        self.job=self.pool.submit(self.process,pairs,self.mode.currentData(),self.device_box.currentData(),path,target)
         self.timer.start()
 
     def estimate(self):
@@ -499,13 +709,20 @@ class Window(QMainWindow):
         self.timer.stop()
         try:
             result=self.job.result()
-            if isinstance(result,str):self.status.setText(result)
+            if isinstance(result,tuple) and result[0]=='calibration':
+                self.calibrator=result[1]
+                p=self.calibrator.params
+                self.calibration_button.setText('清除校准 · '+SHORT[self.calibrator.endpoint])
+                if self.profile_data:self.display(self.profile_data[self.selected],self.example)
+                self.status.setText(f"校准完成   ·   偏差校正 {p['n_offset']} 例，区间校准 {p['n_interval']} 例。仅用于相同实验条件，示例不套用校正。")
+            elif isinstance(result,str):self.status.setText(result)
             else:
                 self.status.setText('预测完成，结果可导出为 CSV。')
-                self.display(result)
+                if 'auto' in result:self.show_profile(result)
+                else:self.display(result)
         except Exception as e:
             self.error_msg=str(e)
-            self.status.setText('未完成。可尝试快速模式或检查本地环境。'+str(e)[:145])
+            self.status.setText('未完成。'+str(e)[:160])
         finally:
             self.job=None;self.set_busy(False)
 
@@ -527,8 +744,8 @@ def main():
         if hasattr(hints,'setColorScheme') and hasattr(Qt,'ColorScheme'):
             hints.setColorScheme(Qt.ColorScheme.Light)
     app.setWindowIcon(QIcon(brand(128,2)))
-    if not (MODEL_DIR/'v12/model.json').is_file() or not (ROOT/'results/example-1.2.json').is_file():
-        QMessageBox.warning(None,'MolAstria','请先在项目目录运行 python download_model.py')
+    if not (MODEL_DIR/'v13/model.json').is_file() or not (ROOT/'results/example-1.3.json').is_file():
+        QMessageBox.warning(None,'MolAstria','请先完整解压 1.3 应用及模型包。')
         return 1
     window=Window()
     window.show()

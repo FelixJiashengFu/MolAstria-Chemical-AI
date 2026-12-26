@@ -1,0 +1,19 @@
+{
+  "panels": 12,
+  "n": 10205,
+  "partition_sha256": "c32d59943fe1bca8df0f467558b7d298369f0f1b2700d7e8376b5fb8dd135566",
+  "same_epochs": 15,
+  "primary_trees": [
+    7048,
+    7019
+  ],
+  "replayed_trees": [
+    7047,
+    7041
+  ],
+  "mean_abs_prediction_change": 0.008841835903938269,
+  "max_abs_prediction_change": 0.189990386320936,
+  "max_abs_panel_mae_change": 0.003951704888671026,
+  "primary_assisted_mae": 0.7022606437212756,
+  "replayed_assisted_mae": 0.7015974663772805
+}

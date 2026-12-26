@@ -1,4 +1,10 @@
-# 1.2 continuation code · 续训代码
+# MolAstria research · 训练代码
+
+The [1.3 graph training recipe](v13/README.md) covers the multi-endpoint models, the explicit paired S₀ follow-up and auxiliary physical inputs. See the [architecture and weights](../results/v13/architecture.json).
+
+新版的分子图训练、交叉验证、本征校正与物性辅助实验见 [1.3 复现步骤](v13/README.md)。下方保留 1.2 的训练说明。
+
+## 1.2 continuation code · 续训代码
 
 These scripts describe and implement the 1.1 → 1.2 training run. Inference uses the [released weights](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI/tree/v1.2.0) and needs none of the experimental archives below. The public source includes the training logic, split rules and aggregate measurements. Exact replay requires the original 1.0 and 1.1 split and feature archives, including the held-out labels. Those archives are not distributed here.
 

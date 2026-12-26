@@ -13,7 +13,8 @@ from download_model import inspect_files
 class ReleaseTest(unittest.TestCase):
     def test_reference_sets_and_statistics(self):
         files=json.loads((ROOT/'model-files.json').read_text('utf-8'))
-        self.assertEqual(len(files),43)
+        self.assertEqual(len(files),72)
+        self.assertEqual(sum(k.startswith('v13/') for k in files),29)
         self.assertEqual(sum(k.startswith('v12/') for k in files),9)
         s=json.loads((ROOT/'results/paired.json').read_text('utf-8'))
         self.assertEqual([s[k]['n'] for k in ('recent','recent_novel','az','water','epa_test')],[1718,1674,1582,53,605])

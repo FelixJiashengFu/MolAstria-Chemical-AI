@@ -30,3 +30,8 @@ v12/
 !results/network_change.csv
 !results/examples-1.2.csv
 !results/tails.csv
+v13/
+!results/v13/
+!results/v13/*.csv
+!research/v13/
+!examples/measured-template.csv

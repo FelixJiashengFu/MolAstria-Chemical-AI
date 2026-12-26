@@ -11,8 +11,6 @@ os.environ.setdefault('MPLCONFIGDIR',str(ROOT/'cache'/'mpl'))
 
 def client():
     from molsol import desktop
-    desktop.NOTE=('1.2 对极难溶分子有高估风险。区间以 90% 为目标。'
-                  '只有 CPU 时建议先选轻量模式。')
     return desktop
 
 if __name__=='__main__':

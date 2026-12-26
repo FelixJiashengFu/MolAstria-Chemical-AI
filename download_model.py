@@ -38,6 +38,9 @@ def main():
     parser.add_argument("--check", action="store_true", help="Verify the local files without network access")
     args = parser.parse_args()
     missing = inspect_files()
+    if not args.check and any(name.startswith('v13/') for name in missing):
+        print('The 1.3 candidate is local. Extract its complete package to restore v13 files.',file=sys.stderr)
+        return 1
     if missing and not args.check:
         from huggingface_hub import snapshot_download
         print(f"Downloading {len(missing)} pinned model files to {DEST}", flush=True)

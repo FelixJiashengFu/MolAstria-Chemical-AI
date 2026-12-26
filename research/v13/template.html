@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>MolAstria 1.3 · 水溶解度验证报告</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#153638;font:16px/1.7 "Segoe UI","Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1136px,94vw);margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:19px 0;border-bottom:1px solid #c5d7d3;gap:10px}
+.brand{display:flex;font-weight:700;font-size:21px;gap:11px;align-items:center}header small{font-size:13px;color:#405c5c}.logo{width:34px;height:34px;background:#00695e;border-radius:11px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,46px);letter-spacing:-.045em;line-height:1.22;margin:7px 0 14px}h2{font-size:clamp(22px,3vw,29px);line-height:1.34;letter-spacing:-.02em;margin:6px 0 12px}
+p{max-width:89ch}p+p{margin-top:10px}.intro{padding:32px 0 22px}.intro p{font-size:17px;color:#405e5e;max-width:970px}.label{color:#006557;font-size:13px;font-weight:700;letter-spacing:.09em}
+.strip{display:grid;grid-template-columns:1fr 1fr 1fr;background:#103e41;color:#fffcf5;border-radius:14px;padding:21px 0}
+.stat{padding:0 24px;border-right:1px solid #417071}.stat:last-child{border:0}.stat em{font-style:normal;display:block;color:#e0f4f0;font-size:14px}
+.stat b{font-size:clamp(22px,2.5vw,32px);font-weight:620;line-height:1.4}.stat span{color:#bcece3;font-size:13px;display:block}.stat:last-child span{color:#fdd19f}
+nav{display:flex;flex-wrap:wrap;gap:10px 26px;padding:18px 0 8px}a{font-weight:600;color:#006759;text-underline-offset:4px}a:hover{color:#954518}
+nav a{font-size:14px;text-decoration:none;border-bottom:1px solid #7bb2a8}
+section{padding:29px 0 12px;scroll-margin-top:8px}
+.scroll{overflow:auto;border:1px solid #d2e0dd;border-radius:12px;background:white;margin-top:16px;overscroll-behavior-x:contain}
+.scroll:focus-visible,a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #b3662e;outline-offset:3px}
+.chart svg{width:100%;min-width:970px;height:auto;display:block}
+small,.note{font-size:14px;color:#466463;display:block;line-height:1.6}.note{margin:11px 0 0}
+table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}th,td{text-align:right;padding:10px 13px;border-bottom:1px solid #e0e9e7}
+th:first-child{text-align:left}thead{background:#e8f1ef}tbody tr:last-child>*{border:0}tbody tr:hover{background:#eaf7f5}
+caption{text-align:left;font-size:14px;color:#405e5e;padding:13px;white-space:normal;font-weight:600}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-top:19px}
+select,button{font:inherit;font-size:15px;background:white;color:#164740;border:1px solid #7ea29e;border-radius:7px;min-height:40px;padding:6px 12px;cursor:pointer}select{margin-left:9px}
+button{background:#05685e;color:white;border-color:#05685e}button:hover{background:#104e48}
+.focus{border:1px solid #d1dfdb;background:white;border-radius:12px;padding:18px 20px;display:grid;gap:16px;grid-template-columns:1fr 1.5fr;margin-top:12px}
+.focus h3{font-size:21px;margin-bottom:4px}.focus p{font-size:15px;color:#264c4a}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;align-items:center}.readout b{display:block;font-size:21px}.readout div{border-left:1px solid #cfdedb;padding-left:15px}
+.explain{margin-top:20px;background:#fdf4e8;border-left:4px solid #9e561b;color:#653c19;padding:16px 22px;font-size:15px}
+details{margin-top:15px;border-top:1px solid #c8dbd5;padding-top:12px}summary{font-size:16px;font-weight:650;color:#075b50;cursor:pointer}
+footer{border-top:1px solid #bfd4d0;margin-top:25px;padding:25px 0 36px;font-size:14px;color:#466463}
+footer p{max-width:none}code{overflow-wrap:anywhere}#methods p{margin-bottom:12px}
+@media(max-width:790px){main,header,footer{width:92vw}header{align-items:start}.brand{font-size:18px}header small{text-align:right;font-size:12px;max-width:140px}.strip{grid-template-columns:1fr;padding:3px 17px}.stat{border:0;border-bottom:1px solid #417071;padding:13px 0}.stat b{font-size:24px}.intro{padding:24px 0 18px}.intro p{font-size:15px}
+nav{gap:10px 18px}.focus{grid-template-columns:1fr;padding:15px}.readout{gap:7px}.readout div{padding-left:6px}.readout b{font-size:18px}.readout small{font-size:12px}select{margin:0;display:block;max-width:100%}.controls{gap:10px;align-items:end}.controls label{max-width:100%}button{font-size:14px}.chart svg{min-width:950px}
+th:first-child{position:sticky;left:0;background:#f6f9f8;box-shadow:1px 0 #dfebe8}th,td{padding:8px 10px}section{padding:22px 0 4px}}
+@media print{body{background:white;font-size:11pt}.controls,nav{display:none}.strip{background:white;color:#173d39;border:1px solid #9db7b3}.stat em,.stat span,.stat:last-child span{color:#183a3c}.scroll{overflow:visible;break-inside:avoid}.chart svg{min-width:0}.scroll table{font-size:7pt}th,td{padding:4px}details>*{display:block}footer{break-inside:avoid}}
+.mini{display:none}
+@media screen and (max-width:790px){.chart{display:none}.mini{padding:16px;background:white;border:1px solid #d2e0dd;border-radius:12px;display:block}
+.mini article{padding:12px 0;border-bottom:1px solid #d5e0df}.mini article:last-child{border:0}.mini article>div{display:flex;justify-content:space-between;align-items:center;font-size:14px;gap:7px}.mini article b{font-size:15px}.mini article small{font-size:13px}
+.axis{position:relative;height:18px;margin:4px 0;background:linear-gradient(to right,transparent calc(50% - 1px),#657a7b 50%,transparent calc(50% + 1px))}
+.axis i,.axis u{position:absolute;display:block}.axis i{height:3px}.axis u{width:9px;height:9px;transform:translateX(-50%)}
+.intro h1{font-size:26px;text-wrap:balance;letter-spacing:-.02em}.intro p{font-size:14px}header small{max-width:131px}nav{gap:8px 14px}.brand{font-size:16px}}
+</style></head>
+<body>
+<header><div class="brand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M11 23 17 10 30 17 24 30Z" fill="none" stroke="#fff" stroke-width="2"/><g fill="#e2f8f2"><circle cx="11" cy="23" r="3.4"/><circle cx="17" cy="10" r="3.4"/><circle cx="24" cy="30" r="3.4"/></g><circle cx="30" cy="17" r="3.4" fill="#ffd390"/></svg>MolAstria 1.3</div><small>模型验证报告　·　2026 年 12 月 26 日</small></header>
+<main id="top">
+<div class="intro"><span class="label">CHEMICAL AI　/　水溶解度</span>
+<h1>缓冲液预测改善，纯水误差仍偏高</h1>
+<p>用同一批分子比较 1.2 精细模式与 1.3 分子图模型。新模型在两组缓冲液数据上降低了平均绝对误差，在两组历史水相数据上误差上升。本征溶解度还受训练分子类型影响。以下各项均为 log₁₀(S / mol·L⁻¹) 尺度。</p></div>
+<div class="strip">
+<div class="stat"><em>Biogen · 2,105 个结构</em><b>0.711 → 0.557</b><span>MAE 下降 21.7%，误差超过 2 的从 69 个降到 10 个</span></div>
+<div class="stat"><em>近年文献 · 1,718 个结构</em><b>0.685 → 0.694</b><span>综合水相误差略升，差异区间跨过零</span></div>
+<div class="stat"><em>新增纯水 · 53 个结构</em><b>0.883 → 0.958</b><span>覆盖率从 79.2% 升至 84.9%，仍未达到 90%</span></div>
+</div>
+<nav aria-label="报告章节"><a href="#change">误差差值</a><a href="#coverage">区间与难溶样本</a><a href="#s0">本征溶解度</a><a href="#local">本地校准</a><a href="#methods">验证方法和来源</a></nav>
+<section id="change" style="padding-top:10px">
+<div class="scroll chart" tabindex="0">@@forest@@</div>
+<div class="mini">@@mini@@</div>
+<p class="note">对照使用相同测量记录。1.3 的终点选择见表 1，1.2 使用统一水相输出。小屏幕可横向滚动查看完整图表。N 是评估条数，同一分子可能有多条实验记录。</p>
+<div class="controls"><label for="panel">查看面板　<select id="panel">@@options@@</select></label><button id="export" type="button">导出汇总 CSV</button></div>
+<div class="focus" id="focus" aria-live="polite"><p>逐面板数据见下表。</p></div>
+@@metrics@@
+<p class="note">MAE 是平均绝对误差，RMSE 对大误差更敏感。R² 为负表示在该组上不如用组内观测均值作常数预测。Biogen 的 1.3 R² 接近零，绝对误差下降不等于分子排序可靠。</p>
+<details open id="screening"><summary>按目标浓度筛选，还要看多少结果能明确分开</summary>
+<p>选择面板，比较三个示例目标。用各分子的摩尔质量将目标换算为 logS。只有整个预测区间位于目标一侧才记为高于或低于。方向错误包括实测值不达目标却预测高于，以及实测值达标却预测低于。</p>
+<div class="controls"><label for="screen-panel">筛选面板　<select id="screen-panel">@@options@@</select></label><button type="button" id="export-screen">导出筛选结果</button></div>
+@@screen@@
+<p class="note">ρ 为实测和预测 logS 的 Spearman 秩相关，遇到相同值时取平均秩，和 mg/L 门槛无关。以 Biogen 的 10 mg/L 为例，1.3 的 2,105 条记录中有 1,744 条区间跨越目标，不能只对剩下的明确结果计算准确率后推广到全部分子。上述比较为回顾性分析。</p>
+</details>
+</section>
+<section id="coverage"><span class="label">02　/　不确定度</span><h2>覆盖率和区间宽度需要一起看</h2>
+<p>表中的 90% 是预测区间设计目标，实际覆盖率因测量条件而异。区间分数等于平均宽度加上 20 倍的平均越界距离，兼顾区间过宽和漏掉实测值两种问题。</p>
+@@intervals@@
+<details open><summary>极难溶分子仍有高估风险</summary>@@low@@
+<p class="note">按实测值事后分层，不能在输入时预先知道分子属于哪一组。单条纯水数据或仅 3 条的 QsarDB 子组不适合作为稳定结论。</p></details>
+</section>
+<section id="s0"><span class="label">03　/　本征 S₀</span><h2>分子结构、跨终点校正和附加物性</h2>
+<p>本征样本训练区平均分子量约 193 g/mol，ChEMBL 本征标注面板约 421 g/mol。专用模型在这组数据上明显低估。后续版本用 1,143 对同结构记录学习本征与常规水相的差值，按结构适用范围加权。约 71% 的配对值相差不到 0.01，两个来源不宜视为独立实验。</p>
+@@support@@
+<p class="note">这次调整是在观察 ChEMBL 的误差后提出的，其 1.410 → 0.664 属于回测。QsarDB 的 43 个新结构在保存预测之后才揭示标签，校正值优于 1.2，但弱于直接的本征专用模型。配对区间跨零，样本有限。校正权重高时结果更依赖常规水相，不能据此确定电离行为。</p>
+<div class="explain"><b>有独立熔点和中性 logP 时</b><p>在 874 条 SolCbio3 历史记录上，通用溶解度方程 MAE 为 1.029，加入两项物性的辅助模型为 0.702。仅结构的最终估计为 0.815，原专用模型为 0.765。辅助模型用了额外信息，参考和测试来自同一汇编，不能直接与只用结构的方法进行公平排名。</p><p>物性辅助区间实际覆盖 662 / 874，即 75.7%，平均宽度 2.016。请勿用 logD 代替中性 logP。桌面 pH 曲线仅为单元酸碱的理想公式推演，未做特定 pH 实验校准。</p></div>
+</section>
+<section id="local"><span class="label">04　/　实验条件</span><h2>加入自己的实测表，会发生什么？</h2>
+<p>本地校准按测量类型独立进行。在每个面板内按骨架留出一部分作为实测表，其余样本配对计分。此模拟使用了同来源的真实标签，和前面无需实测表的结果分开看。相同来源也未必有统一的实验条件。</p>
+@@lab@@
+<p class="note">先对实测表内约三分之一的记录估计偏差，其余记录用于区间校准。Biogen 的平均误差下降，但区间也变窄且覆盖率下降。此功能默认关闭。请只使用同类独立实测值，不能用模型预测填表。</p>
+<details><summary>只有检测上限或下限时</summary>@@limits@@<p class="note">只在点预测越过相应界限时计入越界量。近年单侧报告的分子是单独选出的难例，不计入精确值 MAE。缓冲液上限和动力学上限的违反比例仍高，不宜据模型断言某个浓度一定可达。</p></details>
+</section>
+<section id="methods"><span class="label">05　/　审计</span><h2>数据隔离与适用范围</h2>
+<p>1.3 使用 20,013 个拟合结构，含 18,241 条精确测量任务和 2,915 条上下限约束。候选模型由 15 组神经网络、5 个跨终点核模型和 2 组续训树构成，输入为 RDKit 描述符、Morgan 指纹与冻结的 CheMeleon 图表示。推理无需三维构象。1.2 精细模式仍可作为对照。</p>
+<p>按分子连接键及去立体化规范互变异构体隔离拟合、开发、校准与测试。旧拟合与保护记录有 54 个规范互变异构体重合，已在新分支清理。旧模型保留原数据。最初测试集 10,162 条对应 9,887 个连接结构，另有 QsarDB 43 个新结构。同一骨架仍可出现在不同分区，预训练编码器是否见过这些结构尚未核实。</p>
+<p>差值按面板内分子骨架聚类，整组有放回抽取 10,000 次，报告第 2.5 和 97.5 百分位，种子 20261226。这些区间不包含模型重新训练的不确定度，也没有进行多重比较校正。各面板不能相加宣称独立分子总数。</p>
+<p>异构体、盐型、温度、晶型和 pH 可改变实验溶解度。仅支持净电荷为零的单一有机分子，3 至 70 个重原子。结果用于研究筛选。需要验证时请以匹配实验条件的测定为准。</p>
+<h3>同一配方再次训练</h3>
+<p>在空目录解压输入档案后，30 个阶段全部重跑。分区校验值完全相同，15 组神经网络选择了相同的训练轮次。两组树的数量由 7,048 和 7,019 变为 7,047 和 7,041。12 个面板的 MAE 最大变动为 0.004 logS。10,205 条记录的预测平均绝对变化为 0.0088，单条最大变化为 0.190。应用使用首次冻结的权重。</p>
+@@replay@@
+<h3>Windows 免安装版的数值核对</h3>
+<p>把相同的特征输入两套实现，51,844 项输出中，点预测和区间半宽最大差异均低于 0.000001 logS。重新从 SMILES 计算时，10,205 条记录中有一条与保存的评估值相差 0.001197，其余均低于 0.001。该特征紧贴决策树分界值，浮点舍入使 6 棵树改走另一个分支。这里衡量的是不同计算实现的差异，和实验验证误差分开看。</p>
+</section>
+</main>
+<footer><p>数据与方法　<a href="https://doi.org/10.6019/CHEMBL.database.37">ChEMBL 37</a> · <a href="https://github.com/molecularinformatics/Computational-ADME/blob/main/ADME_public_set_3521.csv">Biogen</a> · <a href="https://doi.org/10.1021/acs.jcim.3c00160">Fang 等</a> · <a href="https://doi.org/10.5281/zenodo.18624099">SolCbio3</a> · <a href="https://doi.org/10.5281/zenodo.4008331">Lovrić 等</a> · <a href="https://doi.org/10.15152/QDB.257">QDB.257</a> · <a href="https://doi.org/10.3390/pharmaceutics14102248">Oja 等</a> · <a href="https://doi.org/10.1021/acs.chemrev.4c00855">通用溶解度方程</a> · <a href="https://doi.org/10.48550/arXiv.2609.00065">Scientific Agent Skills</a></p><p>报告数据全部内嵌，无需联网。仅点击来源链接时会打开外部页面。　<a href="#top">回到顶部</a></p></footer>
+<script type="application/json" id="data">@@payload@@</script>
+<script>
+const overview=JSON.parse(document.getElementById('data').textContent);
+const data=overview.panels;
+const select=document.querySelector('#panel');
+const show=()=>{const d=data[Number(select.value)];const t={intrinsic:'本征 S₀',buffer:'近中性缓冲液',water:'常规水相',kinetic:'动力学',auto:'综合水相'}[d.endpoint];
+const verdict=d.ci_high<0?'区间完全小于零，平均误差下降。':d.ci_low>0?'区间完全大于零，平均误差上升。':'差异区间跨过零，方向尚不明确。';
+document.querySelector('#focus').innerHTML='<div><h3>'+d.name+' · '+t+'</h3><p>'+d.n+' 条记录，'+d.scaffold_count+' 组骨架。'+verdict+'</p></div><div class="readout">'+
+[['1.3 MAE',d.mae13.toFixed(3)],['覆盖率',(100*d.coverage13).toFixed(1)+'%'],['误差超过 2',d.over213+' 条']].map(([key,v])=>'<div><small>'+key+'</small><b>'+v+'</b></div>').join('')+'</div>'};
+select.addEventListener('change',show);show();
+const exportData=(rows,name)=>{const keys=Object.keys(rows[0]);const enc=v=>'"'+String(v??'').replaceAll('"','""')+'"';const csv=[keys.map(enc).join(','),...rows.map(r=>keys.map(k=>enc(r[k])).join(','))].join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='MolAstria-1.3-'+name+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)};
+document.querySelector('#export').onclick=()=>exportData(data,'Metrics');
+document.querySelector('#export-screen').onclick=()=>exportData(overview.screening,'Screening');
+document.querySelector('#screen-panel').onchange=e=>{
+ const d=data[Number(e.target.value)],info=overview.screening.filter(r=>r.panel===d.panel);
+ document.querySelector('#screening caption').textContent=d.name+' 在三个目标浓度下的区间判别';
+ document.querySelector('#screening tbody').innerHTML=info.map(r=>'<tr><th scope="row">'+r.model+'</th>'+[r.threshold_mg_L,r.above,r.below,r.overlaps,r.above_but_lower+r.below_but_met,r.spearman_logS.toFixed(3)].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')
+};
+</script></body></html>
