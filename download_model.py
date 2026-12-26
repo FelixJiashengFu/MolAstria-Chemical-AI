@@ -12,7 +12,7 @@ _HUB_LAYOUT = (HERE / "artifacts/model.json").is_file()
 DEST = Path(_OVERRIDE).expanduser().resolve() if _OVERRIDE else (HERE if _HUB_LAYOUT else HERE / ".models")
 REPO = "felixfufu723/MolAstria-Chemical-AI"
 REVISION = "v1.3.0"
-PINNED_COMMIT = REVISION
+PINNED_COMMIT = "1333cd0cfc54e166c422128eac494e13b9842922"
 
 
 def inspect_files():
