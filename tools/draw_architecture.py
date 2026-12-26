@@ -1,4 +1,4 @@
-"""Regenerate paired documentation figures using Matplotlib 3.11+ and CJK fonts."""
+"""Regenerate the historical 1.1 figures. Use draw_validation.py for the 1.2 comparison."""
 from pathlib import Path
 import csv
 import json
