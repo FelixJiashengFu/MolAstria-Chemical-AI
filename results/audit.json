@@ -1,0 +1,32 @@
+{
+  "data": {
+    "new_graphs": 9628,
+    "measurements": 9851,
+    "unit_conversion_max_error": 8.881784197001252e-16,
+    "training_keys": 15724,
+    "scaffolds": 6380,
+    "historical_protected_scaffolds": 1344,
+    "three_d_failures": {
+      "train": 18,
+      "recent": 2,
+      "cal": 1
+    }
+  },
+  "results": {
+    "counts": {
+      "epa_test": 605,
+      "recent": 1718,
+      "az": 1582,
+      "water": 53,
+      "aq_test": 483,
+      "aq_ochem": 968,
+      "aq_bigsol": 373,
+      "aq_cbio": 874
+    },
+    "recomputed_rows": 6656,
+    "blend_max_deviation": 1.7763568394002505e-15,
+    "paired_sha256": "028f06d7d62802c6384be1bee8b469901395ba890fb4d8a0457f741b2f819a44",
+    "checked_lock_entries": 93,
+    "omitted_intermediates": []
+  }
+}

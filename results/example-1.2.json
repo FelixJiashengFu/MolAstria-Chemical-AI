@@ -1,0 +1,52 @@
+{
+  "input": "O=c1ccc2ccccc2o1",
+  "canonical": "O=c1ccc2ccccc2o1",
+  "mode": "precision",
+  "device": "cuda",
+  "logS": -1.7947310043626252,
+  "lower90": -3.3185289848338413,
+  "upper90": -0.27093302389140916,
+  "molar_mass": 146.14500427246094,
+  "mol_L": 0.016042387249855877,
+  "mg_L": 2344.5147531706602,
+  "max_tanimoto": 0.4838709533214569,
+  "in_training": false,
+  "known_scaffold": true,
+  "scaffold": "O=c1ccc2ccccc2o1",
+  "forcefield": "MMFF94s",
+  "conformer_seed": 2026,
+  "warnings": [],
+  "components": {
+    "hybrid": -2.0425955916553002,
+    "spatial": -1.5211680436507606,
+    "fusion": -1.414785385131836,
+    "tab3d": -2.151798725128174
+  },
+  "model_version": "1.2",
+  "neighbors": [
+    {
+      "smiles": "COc1ccc2ccc(=O)oc2c1",
+      "logS": -3.1221,
+      "source": "AqSolDBc",
+      "tanimoto": 0.4838709533214569,
+      "line": 2822
+    },
+    {
+      "smiles": "O=c1ccc2cc3ccoc3cc2o1",
+      "logS": -3.74,
+      "source": "AqSolDBc",
+      "tanimoto": 0.4516128897666931,
+      "line": 6860
+    },
+    {
+      "smiles": "O=c1cc(Br)c2ccccc2o1",
+      "logS": -1.6533,
+      "source": "AqSolDBc",
+      "tanimoto": 0.4193548262119293,
+      "line": 3174
+    }
+  ],
+  "transfer_weight": 1.0,
+  "parent_logS": -1.841119288729217,
+  "calibration_group": "legacy"
+}

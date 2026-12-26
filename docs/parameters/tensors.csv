@@ -598,6 +598,60 @@ tuned/gated_97.pt,res.2.weight,parameter,"[32, 80]",float32,2560
 tuned/gated_97.pt,res.2.bias,parameter,[32],float32,32
 tuned/gated_97.pt,res.4.weight,parameter,"[1, 32]",float32,32
 tuned/gated_97.pt,res.4.bias,parameter,[1],float32,1
+v12/long/gated_347.pt,parent.output,parameter,"[8, 128]",float32,1024
+v12/long/gated_347.pt,parent.shift,parameter,[8],float32,8
+v12/long/gated_347.pt,parent.mean,buffer,[2889],float32,2889
+v12/long/gated_347.pt,parent.scale,buffer,[2889],float32,2889
+v12/long/gated_347.pt,parent.trend,buffer,[5],float32,5
+v12/long/gated_347.pt,parent.net.0.left,parameter,"[8, 2889]",float32,23112
+v12/long/gated_347.pt,parent.net.0.right,parameter,"[8, 256]",float32,2048
+v12/long/gated_347.pt,parent.net.0.bias,parameter,"[8, 256]",float32,2048
+v12/long/gated_347.pt,parent.net.0.fc.weight,parameter,"[256, 2889]",float32,739584
+v12/long/gated_347.pt,parent.net.3.left,parameter,"[8, 256]",float32,2048
+v12/long/gated_347.pt,parent.net.3.right,parameter,"[8, 192]",float32,1536
+v12/long/gated_347.pt,parent.net.3.bias,parameter,"[8, 192]",float32,1536
+v12/long/gated_347.pt,parent.net.3.fc.weight,parameter,"[192, 256]",float32,49152
+v12/long/gated_347.pt,parent.net.6.left,parameter,"[8, 192]",float32,1536
+v12/long/gated_347.pt,parent.net.6.right,parameter,"[8, 128]",float32,1024
+v12/long/gated_347.pt,parent.net.6.bias,parameter,"[8, 128]",float32,1024
+v12/long/gated_347.pt,parent.net.6.fc.weight,parameter,"[128, 192]",float32,24576
+v12/long/gated_347.pt,phys.weight,parameter,"[80, 121]",float32,9680
+v12/long/gated_347.pt,phys.bias,parameter,[80],float32,80
+v12/long/gated_347.pt,geo.weight,parameter,"[80, 720]",float32,57600
+v12/long/gated_347.pt,geo.bias,parameter,[80],float32,80
+v12/long/gated_347.pt,ctrl.weight,parameter,"[80, 160]",float32,12800
+v12/long/gated_347.pt,ctrl.bias,parameter,[80],float32,80
+v12/long/gated_347.pt,res.2.weight,parameter,"[32, 80]",float32,2560
+v12/long/gated_347.pt,res.2.bias,parameter,[32],float32,32
+v12/long/gated_347.pt,res.4.weight,parameter,"[1, 32]",float32,32
+v12/long/gated_347.pt,res.4.bias,parameter,[1],float32,1
+v12/long/gated_97.pt,parent.output,parameter,"[8, 128]",float32,1024
+v12/long/gated_97.pt,parent.shift,parameter,[8],float32,8
+v12/long/gated_97.pt,parent.mean,buffer,[2889],float32,2889
+v12/long/gated_97.pt,parent.scale,buffer,[2889],float32,2889
+v12/long/gated_97.pt,parent.trend,buffer,[5],float32,5
+v12/long/gated_97.pt,parent.net.0.left,parameter,"[8, 2889]",float32,23112
+v12/long/gated_97.pt,parent.net.0.right,parameter,"[8, 256]",float32,2048
+v12/long/gated_97.pt,parent.net.0.bias,parameter,"[8, 256]",float32,2048
+v12/long/gated_97.pt,parent.net.0.fc.weight,parameter,"[256, 2889]",float32,739584
+v12/long/gated_97.pt,parent.net.3.left,parameter,"[8, 256]",float32,2048
+v12/long/gated_97.pt,parent.net.3.right,parameter,"[8, 192]",float32,1536
+v12/long/gated_97.pt,parent.net.3.bias,parameter,"[8, 192]",float32,1536
+v12/long/gated_97.pt,parent.net.3.fc.weight,parameter,"[192, 256]",float32,49152
+v12/long/gated_97.pt,parent.net.6.left,parameter,"[8, 192]",float32,1536
+v12/long/gated_97.pt,parent.net.6.right,parameter,"[8, 128]",float32,1024
+v12/long/gated_97.pt,parent.net.6.bias,parameter,"[8, 128]",float32,1024
+v12/long/gated_97.pt,parent.net.6.fc.weight,parameter,"[128, 192]",float32,24576
+v12/long/gated_97.pt,phys.weight,parameter,"[80, 121]",float32,9680
+v12/long/gated_97.pt,phys.bias,parameter,[80],float32,80
+v12/long/gated_97.pt,geo.weight,parameter,"[80, 720]",float32,57600
+v12/long/gated_97.pt,geo.bias,parameter,[80],float32,80
+v12/long/gated_97.pt,ctrl.weight,parameter,"[80, 160]",float32,12800
+v12/long/gated_97.pt,ctrl.bias,parameter,[80],float32,80
+v12/long/gated_97.pt,res.2.weight,parameter,"[32, 80]",float32,2560
+v12/long/gated_97.pt,res.2.bias,parameter,[32],float32,32
+v12/long/gated_97.pt,res.4.weight,parameter,"[1, 32]",float32,32
+v12/long/gated_97.pt,res.4.bias,parameter,[1],float32,1
 vendor/monroe_src/checkpoints/default/weights.pt,decoders.groups.graph_level_1.out_W,unused_upstream,"[60, 340, 1]",float32,20400
 vendor/monroe_src/checkpoints/default/weights.pt,decoders.groups.graph_level_1.out_b,unused_upstream,"[60, 1]",float32,60
 vendor/monroe_src/checkpoints/default/weights.pt,decoders.groups.graph_level_1.W.0,unused_upstream,"[60, 340, 720]",float32,14688000

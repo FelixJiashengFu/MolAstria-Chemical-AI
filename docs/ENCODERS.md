@@ -1,5 +1,7 @@
 # From a molecular graph to an aqueous logS estimate
 
+> This appendix documents the 1.1 parent. See [1.2 methods and validation](CONTINUATION-1.2.md) for the current version.
+
 [Project overview](../README.md) · [简体中文](ENCODERS.zh-CN.md) · [Model and data credits](../ATTRIBUTION.md)
 
 This appendix follows one molecule through **MolAstria 1.1 precision inference**. The caller supplies only a molecular graph as SMILES. The predictor also needs stored model parameters, projections, reference features and experimental labels. No measured property of the query is required as an input.

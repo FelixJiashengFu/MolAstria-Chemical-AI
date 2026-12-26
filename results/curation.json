@@ -1,0 +1,26 @@
+{
+  "steps": {
+    "eligible": 18505,
+    "previous_key": 550,
+    "rdkit_net_charge": 22,
+    "previous_tautomer": 1,
+    "rdkit_size_scope": 443,
+    "rdkit_multiple_fragments": 15,
+    "rdkit_isotope_or_radical": 2,
+    "rdkit_element_scope": 8,
+    "ambiguous_structures": 340,
+    "ambiguous_tautomer_families": 1
+  },
+  "chembl_version": {
+    "activities": 24527044,
+    "chembl_db_version": "ChEMBL_37",
+    "chembl_release_date": "2026-05-01",
+    "compound_records": 3824604,
+    "disinct_compounds": 2921148,
+    "publications": 101100,
+    "status": "UP",
+    "targets": 18552
+  },
+  "panels": "part                channel     \naz                  AZ_buffer       1582\ncal                 aqueous          276\n                    buffer_or_pH    1154\ndev                 aqueous          283\n                    buffer_or_pH    1145\nprotected_scaffold  aqueous          249\n                    buffer_or_pH     511\nrecent              aqueous          356\n                    buffer_or_pH    1364\ntrain               aqueous         1933\n                    buffer_or_pH    7713\nwater               pure_water        53",
+  "plan": "6baa42af6acbab85ca74a92cb37a1f54265d330ed561446ba4b91acf069d1db5"
+}

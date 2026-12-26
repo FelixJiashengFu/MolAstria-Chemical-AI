@@ -1,5 +1,7 @@
 # Apple platform guide
 
+> The 1.2 release retains macOS routing and the launcher builder. Hardware numbers below describe 1.1. Only routing and bundle metadata were checked for 1.2 on the Windows build host. For CPU, try `python -m molsol.cli --mode compact --smiles "CCO"` first.
+
 [Project overview](../README.md) · [简体中文](APPLE.zh-CN.md) · [Pinned macOS arm64 lockfile](../requirements-macos-arm64.txt)
 
 MolAstria Chemical AI runs offline on **Apple Silicon Macs (macOS 14.0+, arm64, Python 3.12)**. Official `torch==2.13.0` wheels target `macosx_14_0_arm64` only, so macOS 13 and Intel Macs cannot install the pinned wheel directly.
@@ -9,11 +11,11 @@ MolAstria Chemical AI runs offline on **Apple Silicon Macs (macOS 14.0+, arm64, 
 Run the one-command bootstrap script from the repository root:
 
 ```bash
-./macos/setup_mac.sh
+bash macos/setup_mac.sh
 open dist/MolAstria.app
 ```
 
-It verifies macOS 14+ / arm64, creates a Python 3.12 `.venv` (using `uv` if installed, otherwise `python3.12 -m venv`), installs [requirements-macos-arm64.txt](../requirements-macos-arm64.txt), downloads and SHA-256-verifies the 34 pinned model files (530.43 MiB), runs `smoke_test.py`, and builds a signed (ad-hoc) Retina `dist/MolAstria.app` launcher bundle with a native multi-size `.icns` icon.
+It verifies macOS 14+ / arm64, creates a Python 3.12 `.venv` (using `uv` if installed, otherwise `python3.12 -m venv`), installs [requirements-macos-arm64.txt](../requirements-macos-arm64.txt), downloads and SHA-256-verifies the 43 pinned model files (595.15 MiB), runs `smoke_test.py`, and builds a signed (ad-hoc) Retina `dist/MolAstria.app` launcher bundle with a native multi-size `.icns` icon.
 
 To rebuild only the app bundle (for instance into `/Applications/MolAstria.app`):
 
@@ -24,7 +26,7 @@ To rebuild only the app bundle (for instance into `/Applications/MolAstria.app`)
 
 You can also store the downloaded model directory outside the checkout by setting `MOLASTRIA_MODEL_DIR` before running `download_model.py`, the CLI, or the desktop app.
 
-## Verified hardware and benchmarks
+## Historical benchmarks for 1.1
 
 Measured on **Apple M2** (16 GiB unified memory, 4 performance cores + 4 efficiency cores, macOS 27.3, Python 3.12.16, PyTorch 2.13.0, RDKit 2026.09.1):
 
@@ -55,7 +57,7 @@ End-to-end coumarin (`O=c1ccc2ccccc2o1`) verification:
 
 - Native macOS font stack (`PingFang SC`, `Hiragino Sans GB`, `.AppleSystemUIFont`, `Helvetica Neue`) with zero Windows font lookup.
 - Retina 2× brand icon and display-DPR-aware RDKit Cairo molecule rendering.
-- Native macOS system menu bar (`Cmd+O` batch CSV, `Cmd+S` export result, `Cmd+R` report, `Cmd+Return` predict, `Cmd+1/2/3` switch mode, About dialog with platform & MPS status).
+- Native macOS system menu bar (`Cmd+O` batch CSV, `Cmd+S` export result, `Cmd+R` report, `Cmd+Return` predict, `Cmd+1/2/3/4/5` switch mode, About dialog with platform & MPS status).
 - Compact layout tuned to fit MacBook screens (`1080×790` pt) with zero vertical scrollbar.
 - Device selector dropdown (`自动 (推荐 CPU)`, `CPU`, `MPS (Metal 混合)`) and `torch.mps.empty_cache()` cleanup when switching modes or devices.
 - Save dialogs default to `~/Downloads` on macOS.
@@ -65,4 +67,4 @@ End-to-end coumarin (`O=c1ccc2ccccc2o1`) verification:
 ## Limitations on other Apple platforms
 
 - **Intel Macs (x86_64) / macOS 13 and older:** Official `torch==2.13.0` wheels are no longer published for macOS x86_64 or macOS < 14. Use conda-forge or run inference on a separate host.
-- **iPadOS / iOS:** Not directly supported offline. The precision ensemble relies on C++ RDKit (including ETKDGv3 conformers), CatBoost, PyTorch Geometric GRIT (Monroe), and TabICLv2 with 530 MiB of weights. Mobile workflows should call a local Mac/server running `molsol` over a private network rather than bundling this stack.
+- **iPadOS / iOS:** Not directly supported offline. The precision ensemble relies on C++ RDKit (including ETKDGv3 conformers), CatBoost, PyTorch Geometric GRIT (Monroe), and TabICLv2 with 595 MiB of weights. Mobile workflows should call a local Mac/server running `molsol` over a private network rather than bundling this stack.

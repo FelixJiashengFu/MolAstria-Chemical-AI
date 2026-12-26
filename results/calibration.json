@@ -1,0 +1,45 @@
+{
+  "coverage_target": 0.9,
+  "partition": "source classifier raw margin >= 0",
+  "statistic": "larger of finite-sample molecular and scaffold-balanced weighted 90th percentiles",
+  "quantiles": {
+    "legacy": {
+      "n": 253,
+      "scaffolds": 105,
+      "molecular": 2.6744168143342972,
+      "scaffold": 2.649629266551949,
+      "selected": 2.6744168143342972,
+      "source_counts": {
+        "epa_cal": 191,
+        "cal": 62
+      }
+    },
+    "transfer": {
+      "n": 1395,
+      "scaffolds": 835,
+      "molecular": 1.9405869230508348,
+      "scaffold": 1.9151438406009231,
+      "selected": 1.9405869230508348,
+      "source_counts": {
+        "epa_cal": 28,
+        "cal": 1367
+      }
+    }
+  },
+  "compact_quantiles": {
+    "legacy": {
+      "n": 253,
+      "scaffolds": 105,
+      "molecular": 2.85939493744715,
+      "scaffold": 2.81020694045835,
+      "selected": 2.85939493744715
+    },
+    "transfer": {
+      "n": 1395,
+      "scaffolds": 835,
+      "molecular": 1.9677134606430595,
+      "scaffold": 1.9259190090716067,
+      "selected": 1.9677134606430595
+    }
+  }
+}

@@ -1,5 +1,7 @@
 # How MolAstria 1.1 was trained
 
+> This appendix documents the 1.1 parent. See [1.2 methods and validation](CONTINUATION-1.2.md) for the current version.
+
 [English README](../README.md) · [简体中文](TRAINING.zh-CN.md) · [Data and weights](../ATTRIBUTION.md) · [Paired evaluation](../results/comparison.json)
 
 The training target is $y=\log_{10}[S/(\mathrm{mol}\,\mathrm{L}^{-1})]$. A difference of 1 in this space means a tenfold concentration ratio. **Version 1.1 continues the four components of the precision ensemble.** The outer weights stay fixed. Fast mode retains the original 1.0 predictor.

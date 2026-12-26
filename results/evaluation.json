@@ -1,0 +1,12 @@
+{
+  "repetitions": 10000,
+  "seed": 20261226,
+  "locked": "2b4650d8d0adc94604f5693b9e164e430dc8677542c87e21e7651e6730ef2325",
+  "table_sha256": "028f06d7d62802c6384be1bee8b469901395ba890fb4d8a0457f741b2f819a44",
+  "scores_sha256": "7c0f7fb9e664f405364ecf267a3d67e6e8c1fdac50a725657c5b6c17f5b2c4ec",
+  "primary": "recent",
+  "historical": "epa_test",
+  "historical_novel": "epa_test_novel",
+  "note": "Legacy panels may overlap each other. No pooled average.",
+  "train_n": 15724
+}

@@ -1,236 +1,125 @@
-# MolAstria Chemical AI · 水溶解度预测
+# MolAstria Chemical AI · 1.2
 
-**[English](README.md)** · [Apple 平台指南](docs/APPLE.zh-CN.md) · [模型权重](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI) · [参数总表](docs/parameters/inventory.json) · [训练方法](docs/TRAINING.zh-CN.md) · [评估报告](docs/EVALUATION.zh-CN.md) · [来源与许可](ATTRIBUTION.md)
+[English](README.md) · [GitHub 发行版](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/tag/v1.2.0) · [模型权重](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI/tree/v1.2.0) · [参数清单](docs/parameters/README.md) · [Apple Silicon](docs/APPLE.zh-CN.md) · [数据与许可](ATTRIBUTION.md)
 
-输入一个有机小分子的 SMILES，MolAstria 会估算它在**近室温水中的溶解度**，并给出预测区间、三个最相似训练分子的实测值，以及四个模型分支各自的判断。可通过 Python、命令行或中文桌面程序在本地运行。
+输入一个小分子的 SMILES，在本地估计近室温下的**水相溶解度**。结果包括 log₁₀(S / (mol·L⁻¹))、mol/L、mg/L、目标 90% 的预测区间，以及结构相近分子的实验值。Python 和 JSON 返回三个近邻，CSV 导出最近的一个。
 
-**1.1 从 1.0 精细模式的检查点继续训练。** 在同一批 605 个 EPA 留出分子上，平均绝对误差从 **0.819 降至 0.765 logS**。其中，250 个分子的骨架在拟合时从未出现，误差为 **0.875 logS**。相差 1 个 logS 单位意味着浓度相差 10 倍。
+**1.2 从 1.1 的原检查点继续训练**，新增 9,628 个 ChEMBL 37 分子。在 2023 年及以后文献的 1,718 个留出分子上，平均绝对误差从 0.874 降至 **0.685 logS**。不同测量终点的结果有差异。SolCbio3 本征溶解度面板上的误差从 0.732 升至 0.805，用户可切回 1.1 对照。
 
-[本地运行](#本地运行) · [模型架构](#模型架构) · [融合网络](#融合网络) · [参数清单](#参数清单) · [香豆素算例](#香豆素算例) · [训练与续训](#训练与续训) · [评估结果](#评估结果) · [适用范围](#适用范围)
+![八个面板的 MAE 差值与按骨架配对重采样的 95% 区间。三个新增面板的误差下降，本征溶解度面板误差上升，其余四个面板变化方向不明确。](docs/figures/validation-1.2-zh.png)
 
 ## 本地运行
 
-准备独立的 **Python 3.12** 环境。下载脚本会从 [Hugging Face 固定提交](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI/tree/c2c478ba80786e6db2f58e948cabc28afb2074fc) 匿名下载 34 个文件，合计 **530.43 MiB**，逐一核对[大小与 SHA-256](model-files.json)。PyTorch 等软件依赖需要额外空间。安装和下载完成后可离线预测。
+在 Python 3.12 环境中使用与本机匹配的 PyTorch 构建。若从源码安装，执行以下命令。
 
 ```bash
-git clone https://github.com/FelixJiashengFu/MolAstria-Chemical-AI.git
+git clone --branch v1.2.0 https://github.com/FelixJiashengFu/MolAstria-Chemical-AI.git
 cd MolAstria-Chemical-AI
 python -m pip install -r requirements.txt
 python download_model.py
+python verify.py
 python smoke_test.py
-python -m molsol.cli --smiles "O=c1ccc2ccccc2o1"
+python -m molsol.cli --mode compact --smiles "O=c1ccc2ccccc2o1"
 ```
 
-最初验证环境为 Windows x64、RTX 2080、PyTorch 2.13.0、CUDA 12.6 和 RDKit 2026.09.1，可替换为 [requirements-win.txt](requirements-win.txt)。在 **Apple Silicon Mac（macOS 14+，arm64）**上，请使用 [requirements-macos-arm64.txt](requirements-macos-arm64.txt) 或直接运行 `./macos/setup_mac.sh`，自动完成环境搭建、权重校验、一致性测试及 `dist/MolAstria.app` 启动包构建；M2 实测数据、Metal/MPS 混合调度与已知边界详见 [Apple 平台指南](docs/APPLE.zh-CN.md)。Linux 尚未实测。模型启动时核对 RDKit 版本和特征顺序，测试脚本会复算香豆素并检查盐类输入能否正确拦截。
+GitHub 发行版的应用 ZIP 已包含权重。完整解压到新文件夹，安装依赖后可跳过下载步骤。使用 `python download_model.py --check` 可以离线检查现有安装。
 
-| 运行模式 | 选择方式 | 适用场景 | 香豆素 logS |
-|---|---|---|---:|
-| 1.1 精细 | 默认 | 计算三维构象，综合四路预测 | −1.841 |
-| 1.0 快速 | `--mode fast --device cpu` | 跳过构象生成，批量筛选 | −2.001 |
-| 1.0 原版精细 | `--original` | 与续训前的同一模型比较 | −1.903 |
+43 个推理文件合计约 595 MiB。SHA-256 清单覆盖模型权重、带实验标签的参考表和校准配置。GitHub 源码默认使用 `.models/`，完整 Hugging Face 快照默认从仓库根目录读取模型。可以通过 `MOLASTRIA_MODEL_DIR` 指定其他目录。公开模型可匿名下载。
 
 ```python
 from molsol.predict import Predictor
 
-model = Predictor(device="auto")
-result = model.predict("O=c1ccc2ccccc2o1", mode="precision")
-if "error" in result:
-    raise ValueError(result["message"])
-print(result["logS"], result["lower90"], result["upper90"])
-print(result["mg_L"], result["components"], result["warnings"])
+model = Predictor(device="auto", continuation="1.2")
+row = model.predict("O=c1ccc2ccccc2o1", mode="compact")
+if "error" in row:
+    raise ValueError(row["message"])
+print(row["logS"], row["lower90"], row["upper90"])
+print(row["neighbors"][0], row["warnings"])
 ```
 
-<details>
-<summary><b>批量预测、中文桌面端、设备选择和常见错误</b></summary>
-
-```bash
-python -m molsol.cli --mode fast --device cpu --csv examples.csv --out estimates.csv
-python -m molsol.cli --original --smiles "O=c1ccc2ccccc2o1"
-python download_model.py --check
-```
-
-- 使用 [examples.csv](examples.csv) 作为模板。UTF-8 文件需含 `SMILES` 列，可带 `id`。结果保留输入顺序，记录浓度、区间、适用域提示、近邻来源和错误。已有文件不会被覆盖。返回码 2 表示至少一行未能预测。[查看导出字段](molsol/cli.py)
-- 安装 `PySide6-Essentials==6.12.1`，在图形环境中运行 `python -m molsol.desktop`。Windows 锁定清单已包含桌面依赖。
-- 多条查询可复用 `model.predict_many(smiles, mode="fast")`。初始化时指定 `continuation=False` 加载续训前的精细模型。每批最多 48 个查询，Monroe 子批次最多 24 个分子。
-- 自动模式只在 CUDA 可用且空闲显存超过 4 GiB 时使用 GPU，PyTorch 分配器的上限为总显存的 64%。在 Apple Silicon 上，`auto` 按实测延迟与精度默认走 CPU（优化线程数）；显式指定 `--device mps` 可让 CheMeleon、Monroe、融合网络与快速模式神经模块运行于 Metal，并自动将 TabICLv2 保留在 CPU 以防减速与漂移（详见 [docs/APPLE.zh-CN.md](docs/APPLE.zh-CN.md)）。运行中显存不足不会自动切换设备。可缩小批次，或重新指定 `device="cpu"`。CPU 精细推理可能耗时较长。
-- `3d_failed` 表示构象生成或优化失败。可单独尝试二维快速模式。若返回 `multiple_fragments` 或 `net_charge`，请核对研究对象。直接删除对离子或改写电荷可能改变实际测量对象。
-
-</details>
-
-## 模型架构
-
-四个分支从同一个规范分子图出发，利用不同信息估算 logS。树模型检查理化特征和子结构，核回归把查询分子与拟合库比较，神经网络学习相对物性趋势的修正，上下文模型根据带标签的参考分子做回归。
-
-![精细模式从一个 SMILES 生成四类特征，经过四个预测分支、固定加权和独立区间校准。](docs/figures/architecture-zh.png)
-
-| 分支与源码 | 单个查询的输入 | 如何得到一个预测值 | 外层系数 |
-|---|---|---|---:|
-| [混合特征树](second/engine.py) | 121 个描述符 + 414 个 Morgan 位 | 分别计算 1,190 棵和 960 棵树的回归输出，再取均值 | 0.1763940513 |
-| [三维多核回归](molsol/kernel.py) | 121 维描述符、2,048 位指纹、720 维 Monroe 向量 | 线性均值项加 6,096 个参考分子的核展开 | 0.2535309256 |
-| [融合网络](molsol/fusion.py)与[门控校正](second/continue_train.py) | 121 + 2,048 + 720 = 2,889 维 | 两个独立种子，每个网络内 8 个成员共享权重，先后取均值 | 0.2414075127 |
-| [TabICLv2](second/engine.py) | 37 个描述符 + 两组各 24 个主成分 = 85 维 | 同一个预训练检查点进行 16 次变换推理，再取平均 | 0.3286675104 |
-
-**1.1 的设计重点是保留原模型的行为，再分别更新各个分支。** 两个神经网络从原权重载入，新增校正项的初值为零。树模型保留原有的树，核回归扩展方程组，TabICLv2 扩充参考上下文。四个外层系数保持不变，便于在同一组合规则下做消融比较。
-
-### 同一分子的两种图表示
-
-![香豆素经过 CheMeleon 和 Monroe 的两条计算路径，包括原子数、键数、图表示宽度和池化方式。](docs/figures/encoders-zh.png)
-
-| 符号 | 表征宽度 | 计算过程 |
-|---|---|---|
-| D | 121 个浮点数 | 94 个 RDKit 描述符、15 项 SMARTS 匹配计数和 12 个补充特征 |
-| B | 2,048 个二进制位 | Morgan 指纹，半径 2，不编码手性，压缩存储为 256 字节 |
-| H | 2,048 个浮点数 | CheMeleon。由 72 维原子和 14 维键特征初始化有向边，五次共享更新均扣除反向边消息，最后对原子求均值 |
-| R | 720 个浮点数 | Monroe。显式加氢，计算单个力场构象。16 步随机游走、32 个径向基函数、10 层各 10 头的 GRIT 和图级池化 |
-
-以香豆素为例，二维图包含 11 个重原子，三维图加氢后有 17 个原子。构象生成先用种子 2026 和 2027 尝试 ETKDGv3，必要时以 2028 和 2029 尝试普通距离几何。优先使用 MMFF94s，缺参数时尝试 UFF。[编码器内部计算与张量形状](docs/ENCODERS.zh-CN.md) · [逐列特征字典](docs/parameters/features.csv)
-
-### 树、核回归与上下文模型
-
-- **双树集成。** 保留原拟合区中至少出现 50 次的 Morgan 位，与描述符合并成 535 列。两个随机种子为 7 和 71，最大深度分别为 6 和 8。续训时各追加 240 棵树。实际树深会变化，2,150 棵点预测树共有 320,808 个叶值位置。独立的误差尺度模型另有 160 棵深度为 4 的树。
-- **多核回归。** 线性均值由截距、MolLogP、MolWt、可旋转键数与芳香原子占比组成。核函数结合常数项、Morgan 指纹 Tanimoto 相似度，以及描述符、图嵌入和 10 项精选物性特征的线性核与有理二次核。原 4,923 行和新增 1,173 行使用的对角正则分别为 0.15 和 0.23。通过舒尔补更新系数，保留原特征变换和均值项。[完整求解公式](docs/TRAINING.zh-CN.md)
-- **上下文回归。** 两种图表征分别压缩为 24 个主成分。TabICLv2 使用 6,096 × 85 的上下文特征矩阵及配套标签。列编码、行编码、上下文模块分别有 3、3、12 层，每层 8 个注意力头。4 个宽度 128 的行汇总标记拼成 512 维向量。回归头支持 999 个分位数，分支使用预测分布的均值。最终区间另行校准。
-
-## 融合网络
-
-![融合主干与逐维门控分支的层宽、激活、dropout、输出校正及成员均值。](docs/figures/fusion-zh.png)
-
-每个种子对应一个网络，内部 8 个成员共享三层主矩阵。第 $j$ 个成员在一层中的运算为
-
-$$
-z'_j = r_j \odot W(\ell_j \odot z_j) + b_j .
-$$
-
-成员各自保存输入缩放、输出缩放和偏置。若输入宽 $i$、输出宽 $o$，一层参数量就是 $io + 8(i + 2o)$。每层投影后使用 SiLU 和 dropout，推理时关闭 dropout。
-
-| 单个网络 | 维度与设置 | 参数个数 |
+| 模式 | 计算内容 | 香豆素 logS |
 |---|---|---:|
-| 共享层 1 | 2,889 → 256，dropout 0.18 | 766,792 |
-| 共享层 2 | 256 → 192，dropout 0.15 | 54,272 |
-| 共享层 3 | 192 → 128，dropout 0.10 | 28,160 |
-| 成员读出 | 8 ×（128 个权重 + 1 个偏置） | 1,032 |
-| **原网络合计** | 8 个标量输出，再加固定线性趋势 | **850,256** |
-| 物性与三维投影 | 121 → 80 和 720 → 80 | 9,760 + 57,680 |
-| 门控层 | 160 → 80，sigmoid | 12,880 |
-| 校正层 | 80 → 32 → 1，dropout 0.15 | 2,592 + 33 |
-| **新增参数** | 1 个校正值加到全部 8 个成员 | **82,945** |
-| **续训后合计** | 种子 97 和 347 各有一个网络 | **933,201** |
+| `--mode compact` | 1.2 轻量模式，使用续训后的树、空间核和融合网络，独立校准区间 | −1.620 |
+| `--mode precision` | 1.2 精细模式，使用四个分支，并计算 1.1 的预测值作对照 | −1.795 |
+| `--version 1.1` | 1.1 精细模式 | −1.841 |
+| `--version 1.0` 或 `--original` | 1.0 原版精细模式 | 见原版记录 |
+| `--mode fast` | 1.0 二维快速模型，无需构象 | −2.001 |
 
-主干对 D、H 和 R 做标准化并截断到 ±4，再分别乘以 2.5、0.58 和 1。门控分支取缩放之前的 D 和 R，投影得到 $a,b$。由 $g=\sigma(W_g[a,b]+b_g)$ 决定各维的混合比例，得到 $a\odot g+b\odot(1-g)$。标量读出 $u$ 经过 $3\tanh(u/3)$ 后加到每个成员的预测上。
-
-**为什么采用零初始化？** 校正分支最后一层从零开始，首次更新前的输出与原网络逐元素一致。±3 只约束新增校正项，主干本身仍会随续训变化。门控值也不能直接当作某个官能团的因果贡献。
-
-## 参数清单
-
-1.1 精细模式推理路径使用 **97,766,990 个神经网络参数**。其中两个本地融合网络共 **1,866,402 个参数**参与续训，其余 95,900,588 个来自固定预训练网络。这个数字不含缓冲区、未加载的上游任务头、树的分裂与叶值、核系数、投影矩阵和参考样本。
-
-| 神经模块 | 1.1 精细 | 1.0 精细 | 1.0 快速 |
-|---|---:|---:|---:|
-| 冻结 CheMeleon | 8,714,240 | 8,714,240 | 8,714,240 |
-| Monroe 编码器 | 58,641,357 | 58,641,357 | — |
-| TabICLv2 | 28,544,991 | 28,544,991 | — |
-| 两个融合网络 | 1,866,402 | 1,700,512 | — |
-| 冻结特征上的四个读出头 | — | — | 1,772,780 |
-| 独立微调的残差图网络 | — | — | 9,157,435 |
-| **单条路径合计** | **97,766,990** | **97,601,100** | **19,644,455** |
-
-快速模式保留原版五个分支。混合特征树、残差树、二维核回归、冻结特征读出和微调残差图网络的系数依次为 0.293610、0.111390、0.401917、0.060491、0.132592。快速模式跳过三维构象生成、Monroe 和 TabICLv2。
-
-| 正式发布文件的核查结果 | 内容 |
-|---|---|
-| [全精度参数总表](docs/parameters/inventory.json) | 各模式参数量、上游网络配置、CatBoost 元数据、完整权重和校准常数 |
-| [987 条张量记录](docs/parameters/tensors.csv) | 文件、张量名、形状、数据类型、元素个数和用途，区分参数、缓冲区及未加载的上游模块 |
-| [40 个数值数组](docs/parameters/arrays.csv) | 核、PCA、归一化和参考矩阵的形状，以及小型系数向量 |
-| [5,810 棵树](docs/parameters/trees.csv) | 发布包中全部模式的逐树索引、实际深度、叶值位置数和训练阶段 |
-| [121 个特征](docs/parameters/features.csv) · [414 个指纹位](docs/parameters/morgan.csv) | 从零开始的列序、SMARTS 定义、分支引用和对应指纹位 |
-| [两组各 36 轮的训练轨迹](docs/parameters/continuation.csv) | 每轮训练损失、开发集误差、选择目标值与入选标记 |
-
-[参数文件导航](docs/parameters/README.md)列出各个检查点的用途。下载资产后，可在本地复核清单。若要逐个查看权重数值，指定仓库外一个尚不存在的目录。下面两条导出命令分别生成包含完整张量的 NPZ 和包含分裂阈值、叶值的 CatBoost JSON。同一工具也能解包核回归等模块的 NPZ。
+只有 CPU 时建议先用**轻量模式**。完整精细模式为默认选项，会运行两套参考上下文。CPU 版分块执行列编码、行交互和查询注意力，同时保留全部训练键和值。11 个输入的完整复测用时约 11.6 分钟，预测和区间与 GPU 结果最大相差不到 0.00001 logS。RTX 2080 热启动后批量预测 6 个轻量模式示例用时约 0.47 秒。硬件、结构和初次加载都会影响速度。
 
 ```bash
-python tools/inspect_release.py
-python tools/inspect_release.py --export tuned/gated_97.pt ../gated-97-values
-python tools/inspect_release.py --export tuned/hybrid_7.cbm ../hybrid-7-values
+python -m molsol.cli --mode compact --csv examples.csv --out estimates.csv
+python -m molsol.cli --version 1.1 --smiles "O=c1ccc2ccccc2o1"
+python smoke_test.py --full
 ```
 
-## 香豆素算例
+输入表至少包含 `SMILES` 列，也可提供 `id`。输出文件需使用新名称。返回码 2 表示批量结果中存在不支持或无效的结构。`in_training` 表示训练集中存在相同连接键。指纹相同并不能确认分子相同。ChEMBL 近邻的活动记录和测定编号见 `nearest_activity_ids` 和 `nearest_assays`。`parent_logS` 是精细 1.2 同时计算的 1.1 对照值。
 
-![香豆素预测为 −1.841 logS，目标 90% 区间为 −3.294 至 −0.388。](coumarin-zh.png)
+### 桌面程序
 
-香豆素 `O=c1ccc2ccccc2o1` 在参考库中有相同骨架，但没有相同的分子连接结构。可对照[保存的推理输出](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI/blob/c2c478ba80786e6db2f58e948cabc28afb2074fc/results/example.json)逐项复算。
+安装 `PySide6-Essentials==6.12.1` 后运行 `python -m molsol.desktop`。Windows 可使用[固定依赖清单](requirements-win.txt)，在本地创建 `.venv` 后可双击启动脚本。[Apple Silicon 指南](docs/APPLE.zh-CN.md)介绍 macOS 启动包和 Metal 选项。显式选择 MPS 时，两套 TabICL 上下文仍在 CPU 上运行。1.2 的数值验证在 Windows CPU 和 CUDA 上完成，本次没有在 Mac 真机上构建复测。
 
-| 分支 | 预测 logS | 乘以组合系数 |
-|---|---:|---:|
-| 混合特征树 | −2.224083 | −0.392315 |
-| 三维多核回归 | −1.583517 | −0.401471 |
-| 融合网络 | −1.309369 | −0.316091 |
-| TabICLv2 | −2.224866 | −0.731241 |
-| **加权项总和** | | **−1.841118** |
+在解压后的应用包或源码目录中安装 Windows 依赖。若使用源码目录，还需要在该虚拟环境中运行权重下载器。
 
-先在 logS 空间加权求和，等价于对浓度取加权几何平均。$10^{-1.841118}$ mol/L 约为 **14.4 mmol/L**。按平均摩尔质量 146.145 g/mol 换算，约为 **2,107 mg/L**。以上是预测值。
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-win.txt
+```
 
-<details>
-<summary><b>跟踪两个种子的 16 个成员与门控校正</b></summary>
+![香豆素预测示例，包含设备选择、版本对照、区间和三个近邻](docs/figures/desktop-1.2.png)
 
-下表来自独立的[逐层复算](docs/parameters/coumarin.json)。这里暂时关闭的是已续训网络中的校正项，主干仍然使用 1.1 的参数。因此这项比较与上文 1.0 的原版预测含义不同。
+## 架构与参数
 
-| 种子 | 续训主干均值 | 共享校正 | 8 成员校正后均值 |
-|---:|---:|---:|---:|
-| 97 | −1.610832 | +0.453158 | −1.157674 |
-| 347 | −1.527673 | +0.066610 | −1.461063 |
+同一规范结构生成 121 维 RDKit 描述符、2,048 位 Morgan 指纹、2,048 维 CheMeleon 图向量和 720 维 Monroe 三维向量。精细模式在 logS 空间内加权四个分支。
 
-两个校正后均值再取平均，得到融合分支的 −1.309369。固定其他计算后，这个分子的校正项让最终点预测增加约 0.062738 logS。这个数值是模型内部的算术差，不能解释为因果效应或准确率提升。
+| 分支 | 1.2 实际计算 | 外层权重 |
+|---|---|---:|
+| CatBoost | 两组续训树分别有 5,140 和 4,910 棵，输入 121 个描述符和 414 个指纹位，取两组输出均值 | 0.176394 |
+| 空间核 | 保留物理趋势，更新 15,724 个对偶系数，结合 Tanimoto、线性项和有理二次项 | 0.253531 |
+| 门控融合网络 | 两组网络，每组 8 个共享权重的成员。输入宽度 2,889，隐藏层宽度 256 → 192 → 128 | 0.241408 |
+| TabICLv2 | 37 个描述符和两组各 24 个主成分，使用 15,724 个带标签参考分子及 8 次集成推理 | 0.328668 |
 
-运行 `python tools/trace_prediction.py` 可检查逐成员输出、投影前后的形状、两组树预测、核展开和区间计算。不同设备上的浮点归约可能影响末几位。
+开发集选择了完整转移，`transfer_weight` 固定为 1。结构分类器只决定预测区间使用哪组校准系数，其输出不能解释为预测正确的概率。轻量模式把前三项权重按比例归一化，并单独校准区间。1.0 快速模式未改变。
 
-</details>
+### 参数清单
 
-### 为什么区间这么宽
+两个续训融合网络共有 **1,866,402 个可训练参数**。两个预训练图编码器与 TabICLv2 权重保持冻结。精细模式的 1.2 点预测涉及 97,766,990 个神经参数，若计入同步执行的两组 1.1 对照网络，一次调用共使用 99,633,392 个不同的神经参数。树、缓冲区、核系数和上下文数据另计。
 
-[误差尺度模型](molsol/stack.py)输入 15 个化学特征、最高 Tanimoto 相似度、组合预测值，以及四个分支未经加权的总体标准差和极差。将其输出 $g$ 与原精细模式的折外 MAE 加权得到误差尺度。
+[逐层张量](docs/parameters/tensors.csv) · [数组](docs/parameters/arrays.csv) · [树清单](docs/parameters/trees.csv) · [描述符](docs/parameters/features.csv) · [指纹选位](docs/parameters/morgan.csv) · [更新量](results/network_change.csv) · [精确配置](docs/parameters/inventory.json)
 
-$$
-s = \operatorname{clip}(0.7g + 0.3\times0.6204340843, 0.25, 1.8), \qquad I_{90}=[\hat y-qs,\hat y+qs].
-$$
+### 逐步示例
 
-219 个校准分子分属 106 组。按分子和按骨架分别计算分位数，取较大者 $q=\max(2.218964,2.436738)$。香豆素的 $s=0.596191$，因此半宽为 1.452763 logS。换算后区间约为 **0.51 至 409 mmol/L**，可见仅凭点值的小数位数无法判断预测是否精确。
+香豆素四个分支的预测分别为 −2.043、−1.521、−1.415 和 −2.152 logS。按上表权重得到 **−1.795**，约合 16.0 mmol/L。目标区间从 −3.319 到 −0.271 logS，精确浓度仍需实测。查看[逐层追踪](docs/parameters/coumarin-1.2.json)，或运行 `python tools/trace_prediction.py`。
 
-## 训练与续训
+## 训练与评估
 
-![开发集上的两组 36 轮训练曲线。普通续训选第 20 轮，门控续训选第 34 轮。](docs/figures/continuation-zh.png)
+9,851 条新增实验记录经筛选和聚合，得到 9,628 个新增拟合分子。与 4,923 个 AqSolDBc 分子和 1,173 个 EPA S1 分子合计 15,724 个连接结构。新增结构与旧分区按连接键、去立体互变异构体规范串去重，并保护原有的未见骨架。
 
-1. **基础训练。** 8,047 条 AqSolDBc 记录筛得 5,942 个结构。4,923 个用于拟合，536 个用于校准，483 个用于内部测试。1,652 个分子的五折折外预测用于学习外层组合权重，另有 3,271 个常见骨架或无环结构始终留在各折的训练背景中。
-2. **新增标签。** EPA 原表 10,207 行经筛选和去重后保留 2,478 个连通性键。S2 的 605 个结构全部留作测试。S1 中 1,173 个可用于训练，260 个用于开发，219 个用于校准，另有 220 个保护记录和 1 个力场参数缺失的结构。
-3. **延续原网络。** 载入原融合网络和归一化缓冲区，重新初始化 AdamW。每轮 12 次更新，每步使用一批新数据和 128 条旧数据。目标由新增样本 SmoothL1、系数 0.62 的回放损失和系数 0.28 的原模型保持项组成。按开发集 MAE + 0.2 × RMSE 最小原则选择第 34 轮门控模型。
-4. **锁定评估。** 先固定点预测模型，再校准区间，最后读取正式测试标签评分。开发集分数已参与选择，正式结论使用同一批 S2 分子的配对对照。
+续训严格载入两套 1.1 网络，重建 AdamW 优化器，联合学习旧数据和新增实验。所选训练运行了 62 轮，使用第 36 轮的检查点。外层权重保持不变。260 个 EPA 分子和 1,428 个 ChEMBL 分子用于开发选择。另外 219 个和 1,429 个分子用于区间校准。开发集分数包含选择偏差，正式比较见下表。
 
-[训练方法附录](docs/TRAINING.zh-CN.md)列出数据分组算法、归一化、学习率曲线、分支超参数、核回归增量方程、组合目标函数和校准规则。仓库交付推理实现。完整重训还需要原始训练程序、数据和分折材料。
+| 面板 | 分子数 | 1.1 MAE | 1.2 MAE | 轻量 MAE | 1.2 区间覆盖率 |
+|---|---:|---:|---:|---:|---:|
+| 近年文献 | 1,718 | 0.8741 | 0.6850 | 0.6921 | 89.6% |
+| 阿斯利康 | 1,582 | 0.8200 | 0.6470 | 0.6482 | 90.3% |
+| 新增纯水 | 53 | 0.9911 | 0.8829 | 0.9024 | 79.2% |
+| EPA S2 | 605 | 0.7650 | 0.7697 | 0.7758 | 87.3% |
+| AqSolDBc | 483 | 0.5973 | 0.5976 | 0.5952 | 93.8% |
+| OChem | 968 | 0.8355 | 0.8319 | 0.8494 | 85.6% |
+| BigSolDB 2.1 | 373 | 0.8924 | 0.8619 | 0.8755 | 83.4% |
+| SolCbio3 | 874 | 0.7318 | 0.8049 | 0.8155 | 82.3% |
 
-## 评估结果
+近年文献面板中有 1,674 个训练未见骨架分子，MAE 从 0.873 降到 0.686。全部 1,718 个分子上，MAE 变化按骨架重采样的 95% 区间为 [−0.231, −0.149]，按文献分组为 [−0.254, −0.126]。误差超过 2 logS 的分子从 116 个降至 56 个。1.2 的 R² 仍只有 0.116。若固定预测新增训练标签中位数，MAE 为 0.760。
 
-| 同一批 605 个 EPA S2 分子 | 1.0 精细 | 1.1 精细 |
-|---|---:|---:|
-| 平均绝对误差 MAE | 0.819 | **0.765** |
-| 均方根误差 RMSE | 1.170 | **1.119** |
-| 决定系数 R² | 0.701 | **0.727** |
-| 250 个训练未见骨架分子的 MAE | 0.923 | **0.875** |
-| 浓度误差在 10 倍以内 | 430 | 452 |
-| 目标 90% 区间覆盖率 | 88.9% | 88.9% |
-| 浓度误差超过 100 倍 | 46 | 47 |
+**适用边界**　事后按实测值分组，80 个 logS ≤ −6 的极难溶分子均被 1.2 高估，MAE 从 1.286 升至 1.774。纯水补充面板只有 53 个分子，目标 90% 的区间覆盖了 42 个。EPA S2 的整体改善没有得到确认。SolCbio3 的本征溶解度比较中，1.1 误差更低。
 
-![六个可重叠子集的配对 MAE 变化及按骨架重采样得到的 95% 区间。](docs/figures/paired-zh.png)
+近年文献、阿斯利康和新增纯水是此次新增的留出面板。时间划分依据文献年份。上游预训练可能见过部分结构。各面板之间或有重叠，未合并计算总分。15,859 个候选结构中有 21 个三维处理失败，包括近年文献测试集的 2 个分子。两版使用完全相同的合格结构进行评估，按骨架配对重采样 10,000 次。
 
-**改善有多大？** 605 个分子里有 344 个误差减小。整体 MAE 降低 6.59%，配对差值为 −0.054 logS，95% 区间为 [−0.076, −0.024]。训练未见骨架子集的覆盖率为 87.6%。少数分子仍会出现极大误差。
+[方法与评估](docs/CONTINUATION-1.2.zh-CN.md) · [汇总指标](results/metrics.csv) · [配对统计](results/paired.json) · [轻量模式](results/compact.csv) · [区间校准](results/calibration.json) · [训练源码](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/tree/main/research) · [参数复核](results/parameters.json)
 
-**门控分支贡献了多少？** 只更新融合分支时，普通续训与门控续训的 MAE 分别为 0.80087 和 0.79581。另外三个分支也更新后，两者分别为 **0.76514 和 0.76495**。差距很小，不能将全部提升归功于新增门控结构。
+## 数据来源与范围
 
-[数据筛选、分组结果与误差案例](docs/EVALUATION.zh-CN.md) · [完整配对指标](results/comparison.json) · [旧数据复测](results/retention.json)
+仅接受单个净电荷为零、含碳且有 3–70 个重原子的分子。元素范围为 H、B、C、N、O、F、Si、P、S、Cl、Br、I。不接受盐、混合物、同位素和自由基。轻量与精细模式都需要收敛的三维构象。单条 SMILES 不能指定实验 pH、晶型或温度。新增训练分子中 7,696 个来自缓冲液或注明 pH 的测量，另有 1,932 个提供水相描述但没有上述标注。
 
-## 适用范围
+推理快照包含 **15,724 个带标签参考分子**。ChEMBL 衍生表采用 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)，使用前请查阅[来源、修改说明与许可](ATTRIBUTION.md)。不含原始工作簿、逐分子留出表或私人缓存。
 
-- 支持含碳、净电荷为零、3–70 个重原子的单组分分子。元素限 H、B、C、N、O、F、Si、P、S、Cl、Br、I。不支持盐、混合物、同位素标记和自由基。
-- 模型不能指定某次实验的 pH、温度、晶型或电离平衡。原始 EPA 汇编中超过 75% 的记录缺少温度信息。连通性不同也不能保证所有实验来源或预训练数据完全独立。
-- `in_training` 检查连通性，`known_scaffold` 检查不含手性的 Murcko 骨架，`max_tanimoto` 表示指纹重合程度。不同分子的指纹相似度也可能为 1。近邻实测值提供参照，不直接替代预测。
-- 预测区间的目标覆盖率是群体统计量，个别分子可能远超区间。需要精确浓度时应按实际条件测量。
-
-[Hugging Face 快照](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI)包含 6,096 条带标签的参考结构及拟合数组。GitHub 存放推理代码、校验值和汇总证据。再分发前请查看[来源与上游条款](ATTRIBUTION.md)。
+**历史技术文档**　[1.1 编码器](docs/ENCODERS.zh-CN.md) · [1.1 训练](docs/TRAINING.zh-CN.md) · [1.1 评估](docs/EVALUATION.zh-CN.md) · [1.1 权重](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI/tree/v1.1)

@@ -1,0 +1,14 @@
+# Releases · 发行记录
+
+## 1.2.0 · 2026-12-26
+
+- Continue the 1.1 fusion networks, tree ensembles, joint kernel and labeled TabICL context to 15,724 fitting structures. The public [model release](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI/tree/v1.2.0) preserves the original 34 assets and adds nine under `v12/`.
+- Add a separately calibrated three-branch compact mode and retain 1.1, 1.0 and the 2D fast path. Bound CPU memory use in TabICL while preserving the complete reference context. Explicit MPS keeps TabICL on CPU.
+- Provide bilingual [methods](docs/CONTINUATION-1.2.md), a [parameter atlas](docs/parameters/README.md), the [training recipe](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/tree/main/research) and [eight-panel comparisons](results/metrics.csv).
+- The 1,718-molecule temporal panel improved by 21.6% in MAE. There was no clear EPA S2 improvement. Intrinsic-solubility error increased. Read the [limits](docs/CONTINUATION-1.2.md) before using the model on very insoluble compounds.
+
+从 1.1 原检查点续训，保留旧版对照和 Apple Silicon 路由。新增轻量模式、CPU 分块处理、两组区间校准和中英双语技术说明。新增时间留出集的 MAE 下降 21.6%。旧 EPA S2 未确认改善，本征溶解度误差上升，极难溶分子存在高估风险。
+
+## 1.1
+
+The [parent weights](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI/tree/v1.1) remain available. The [previous source](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/tree/45cfeec7303743886e94e1557b7dd765d96987c3) includes the original Apple Silicon adaptation.

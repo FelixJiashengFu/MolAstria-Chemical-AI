@@ -1,0 +1,26 @@
+{
+  "counts": {
+    "total": 62193,
+    "buffer_or_pH": 14172,
+    "aqueous": 3632,
+    "AZ_buffer": 1742
+  },
+  "reasons": {
+    "not_physicochemical_standard": 2240,
+    "not_parent": 3275,
+    "not_exact": 12821,
+    "ambiguous_solvent": 2274,
+    "flagged": 1575,
+    "incompatible_protocol": 17236,
+    "pH": 2211,
+    "temperature": 187,
+    "unknown_pH_statement": 64,
+    "missing_or_range": 43,
+    "unknown_buffer": 95,
+    "pH_range": 108,
+    "undated": 471,
+    "AZ_boundary": 20,
+    "ambiguous": 3,
+    "qualifier": 24
+  }
+}

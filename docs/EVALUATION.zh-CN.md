@@ -1,5 +1,7 @@
 # MolAstria 1.1 评估
 
+> 此页保留 1.1 的技术记录。请看 [1.2 的更新方法和评估](CONTINUATION-1.2.zh-CN.md)。
+
 [简体中文指南](../README.zh-CN.md) · [English guide](../README.md) · [English evaluation](EVALUATION.md) · [数据与模型来源](../ATTRIBUTION.md)
 
 **对拟合时没见过的分子，续训能改善多少？** 在 605 个 EPA 留出结构上，精细模式的平均绝对误差（MAE）下降了 **6.59%**。其中 344 个分子的误差减小，但浓度相差超过 100 倍的分子从 46 个增至 47 个。整体初筛表现有所改善，单个分子仍可能出现很大偏差。

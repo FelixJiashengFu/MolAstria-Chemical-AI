@@ -1,5 +1,17 @@
 # Data and model credits · 数据与模型来源
 
+## 1.2 continuation · 续训版
+
+Parent model [MolAstria Chemical AI 1.1](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI/tree/v1.1) and [original inference code](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/tree/c9b49529183911dd0b6fa6193ae457a3fc1badce). The 34 parent files are unchanged. New inference files reside in `v12/` on the Hub and `.models/v12/` in a GitHub checkout. See the 1.1 section for the original sources.
+
+**ChEMBL 37** · Data from [ChEMBL, EMBL-EBI](https://www.ebi.ac.uk/chembl/) · [Release 37](https://doi.org/10.6019/CHEMBL.database.37) · [CC BY-SA 3.0 Unported](https://creativecommons.org/licenses/by-sa/3.0/) · [database paper](https://doi.org/10.1093/nar/gkad1004). ChEMBL-derived tables include v12/records.csv and the corresponding numeric references in v12/extension.npz. Database version returned by the public API on 26 December 2026. The ChEMBL-derived data tables in this project are provided under the same CC BY-SA 3.0 terms. Changes include measurement filtering, molecular standardization and deduplication, log unit conversion, aggregation by molecular structure and partitioning. ChEMBL activity IDs, assay IDs and document IDs trace each retained fit record. The AstraZeneca solid-starting-material assay [CHEMBL3301364](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL3301364) was reserved for a separate evaluation. No single license is asserted over the whole model, upstream code and data.
+
+**External validation only** · [BigSolDB 2.2](https://doi.org/10.5281/zenodo.22648301), L. Krasnov, D. Malikov, M. Kiseleva, S. Tatarin, S. Sosnin & S. Bezzubov, [paper](https://doi.org/10.1038/s41597-025-05559-8). [MixtureSolDB v3](https://doi.org/10.5281/zenodo.18660057), D. Malikov, L. Krasnov, M. Kiseleva, E. Meshcheriakova, F. Kuznetsov, V. Elistratov, M. Vasiyarov, S. Tatarin & S. Bezzubov, [paper](https://doi.org/10.1038/s41597-026-07047-z). Both datasets use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Only pure-water data at 293.15–303.15 K were considered. See PROTOCOL.md for conversion, selection and aggregation.
+
+**Software guidance** · Kassis, T., Agarwal, V., He, Y., Patel, D., & Brueckner, A. M. (2026). [Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents](https://doi.org/10.48550/arXiv.2609.00065). RDKit identity checks and scientific figure review.
+
+## 1.1 parent · 上一版来源
+
 MolAstria 1.1 is a continuation of a locally fitted aqueous-solubility ensemble. The project uses several upstream components with different terms. No single license is asserted over all code, data and weights. The authors and providers listed below do not endorse this project.
 
 MolAstria 1.1 延续了本地训练的水溶解度模型。各项上游材料分别适用其来源条款。本页列出数据版本、处理方式和适用范围。所列作者及机构并未为本项目背书。
