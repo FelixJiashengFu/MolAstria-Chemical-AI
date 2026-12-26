@@ -110,8 +110,8 @@ if [[ ! -x "$PY" ]]; then
   exit 1
 fi
 
-if [[ ! -f "$MODEL_DIR/v12/model.json" ]]; then
-  alert "未找到模型权重：$MODEL_DIR。请先运行 python download_model.py。"
+if [[ ! -f "$MODEL_DIR/v13/model.json" ]]; then
+  alert "未找到 1.3 模型权重。请完整解压应用和模型包。"
   exit 1
 fi
 

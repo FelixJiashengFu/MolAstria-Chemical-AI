@@ -170,5 +170,121 @@
   "v12/structure.cbm": {
     "size": 142024,
     "sha256": "5589b3036a506315c83965ab7fcf07623399391921d87f8c351a55cb34079a3e"
+  },
+  "v13/assisted.cbm": {
+    "size": 670936,
+    "sha256": "24bcae253bc1b402b9994d9ea9af593e423fdcf5a18cf3f2db7b3916e253cd21"
+  },
+  "v13/assisted.json": {
+    "size": 2457,
+    "sha256": "603a81ee940c4912ff6f5493aed6118eabe1cc9ccc10674f513f27681cd3ef52"
+  },
+  "v13/balance-137.pt": {
+    "size": 3014308,
+    "sha256": "516681761a18ed722033a66f99459d3f71763f031ade30d7e8e5e17108265a6d"
+  },
+  "v13/balance-471.pt": {
+    "size": 3014308,
+    "sha256": "96f577deed5b09f688f91d2bfc3b2f63b4c36f45dab2ee5134776b97caece4ce"
+  },
+  "v13/balance-923.pt": {
+    "size": 3014308,
+    "sha256": "3a7d7398436b2db0974e2141a1fe5bd43c198c744164995a200aaf9b3ad615c3"
+  },
+  "v13/bank.npz": {
+    "size": 10826247,
+    "sha256": "350b3a2620b871e4fa99ed5c0b594c76888851ddc869757deb117ac657e7415e"
+  },
+  "v13/calibration-exclusions.txt": {
+    "size": 3210220,
+    "sha256": "1789a298c80c7164d34c39e9847695ef1567d51b08535d8ee15a33ee8a0d4ab9"
+  },
+  "v13/dual.npy": {
+    "size": 729768,
+    "sha256": "d6444597d1a4172d62f193c7f2b807fe0b5bb1abc0ef898973f84ae0eba9ebad"
+  },
+  "v13/exact-137.pt": {
+    "size": 2715852,
+    "sha256": "ba24987775d42328e26824b33edc8acd50e3eb955bec58414716492f121f77e8"
+  },
+  "v13/exact-471.pt": {
+    "size": 2715852,
+    "sha256": "e11eeee0aeadd3dc240528d73cdaf3dbad9eb20759325d5b24a09e1e22ea4380"
+  },
+  "v13/exact-923.pt": {
+    "size": 2715852,
+    "sha256": "efbb2d12bec8e941caaad57d734204d5606ffd1a0cb6375fe66ea898ff6c29e0"
+  },
+  "v13/finger-137.pt": {
+    "size": 3014261,
+    "sha256": "14644370876966da5a581339bd67a46a96977ae8b547bd2219b4ea184a5afba3"
+  },
+  "v13/finger-471.pt": {
+    "size": 3014261,
+    "sha256": "103a3501bf72ca56c88856026518985860150da0f1b30f28a74ca167a7e81cca"
+  },
+  "v13/finger-923.pt": {
+    "size": 3014261,
+    "sha256": "9294f9af0e41dc2bf72cce285479aaccdab4e747aa850ec07730869d23b9f453"
+  },
+  "v13/limit-keys.csv": {
+    "size": 68760,
+    "sha256": "5640771c6e81b182eab53c3102cad80624c6565b422dc9ceca776e4baa35e043"
+  },
+  "v13/limits-137.pt": {
+    "size": 2715893,
+    "sha256": "fe23c86cb50c5e8565e30271ec0836ba853deebcd20de9985f0e17e68bd74d44"
+  },
+  "v13/limits-471.pt": {
+    "size": 2715893,
+    "sha256": "cd06b91abc9850731174492b2734bd211c4a27d7de4ac1815f9aa1a304437137"
+  },
+  "v13/limits-923.pt": {
+    "size": 2715893,
+    "sha256": "b65afe271537e00f9c3d2ebe27a306b31a4755aeed10c1badf56585f3d050b67"
+  },
+  "v13/model.json": {
+    "size": 12426,
+    "sha256": "ceb0cb51969fe19691ba5be87f10b71c8989070511326d4d3806fc340b7f87d5"
+  },
+  "v13/norm.npz": {
+    "size": 18878,
+    "sha256": "c6b8470aa4b7d2a9527baa721cfe39e1d4a98635cfa43fddfed09111d8100d14"
+  },
+  "v13/pca.npz": {
+    "size": 2623482,
+    "sha256": "bad7ad1a3d6be7f39c15e5f9caec726f3ff2c0ecbe1ca585020988281b0739a0"
+  },
+  "v13/polar-137.pt": {
+    "size": 2715852,
+    "sha256": "570693f687ab74f705444eb52ce5d14d3af58b4a91057358d39a86ca8778b950"
+  },
+  "v13/polar-471.pt": {
+    "size": 2715852,
+    "sha256": "3b7004bf3490c1fc7ec3e65fd8979ed8faa1977fbdbdeaa058f352e2ee989168"
+  },
+  "v13/polar-923.pt": {
+    "size": 2715852,
+    "sha256": "9b70bb30332d6c0c73f68d051a1e74e117e799d2e12ca325f3a4540349ad96e8"
+  },
+  "v13/references.csv": {
+    "size": 2628671,
+    "sha256": "14e4afc7681e62f0902d0840ecfbbc22e0dec0ddaac89a44231e0440d3688516"
+  },
+  "v13/selected.npy": {
+    "size": 2176,
+    "sha256": "e93e72fb351d344927e40dfceaa0cf8fdb7addc86587ab0c7f724d5648b2d63c"
+  },
+  "v13/support.json": {
+    "size": 15477,
+    "sha256": "73de222405fcdb5ada53576c752acd0a20b9cb4001cf03207a233c5937f90cbd"
+  },
+  "v13/tree6x.cbm": {
+    "size": 8087456,
+    "sha256": "287d0f4d67525150848f9e00121eb941520323ce4049b9d50f465d6cf4e07499"
+  },
+  "v13/tree7x.cbm": {
+    "size": 15303432,
+    "sha256": "ba0caddbdbd8c3b799a2c0e61b50d1d1157bd18ee573a5f2b2adbe3495f25f82"
   }
 }

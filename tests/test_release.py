@@ -11,9 +11,21 @@ from molsol.predict import Predictor
 from download_model import inspect_files
 
 class ReleaseTest(unittest.TestCase):
+    def test_public_revision_and_graph_inventory(self):
+        from download_model import REVISION
+        self.assertEqual(REVISION,'v1.3.0')
+        inv=json.loads((ROOT/'docs/parameters/inventory.json').read_text('utf8'))
+        self.assertEqual(inv['revision'],REVISION)
+        route=inv['neural_modules']['graph_1.3_call']
+        self.assertEqual(len(route['files']),16)
+        self.assertEqual(route['parameters'],19276355)
+        self.assertEqual(sum(inv['checkpoints'][f]['parameter'] for f in route['files'] if f.startswith('v13/')),10562115)
+        self.assertEqual(inv['tree_files']['v13/assisted.cbm']['trees'],923)
+
     def test_reference_sets_and_statistics(self):
         files=json.loads((ROOT/'model-files.json').read_text('utf-8'))
-        self.assertEqual(len(files),43)
+        self.assertEqual(len(files),72)
+        self.assertEqual(sum(k.startswith('v13/') for k in files),29)
         self.assertEqual(sum(k.startswith('v12/') for k in files),9)
         s=json.loads((ROOT/'results/paired.json').read_text('utf-8'))
         self.assertEqual([s[k]['n'] for k in ('recent','recent_novel','az','water','epa_test')],[1718,1674,1582,53,605])

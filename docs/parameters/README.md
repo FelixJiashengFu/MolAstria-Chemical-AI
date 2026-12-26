@@ -1,15 +1,21 @@
 # Parameter atlas · 参数文件导航
 
-[English guide](../../README.md#parameter-inventory) · [中文指南](../../README.zh-CN.md#参数清单) · [Exact 43-file manifest](../../model-files.json) · [Pinned snapshot](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI/tree/v1.2.0)
+[English guide](../../README.md) · [中文指南](../../README.zh-CN.md) · [Exact 72-file manifest](../../model-files.json) · [Pinned snapshot](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI/tree/v1.3.0)
 
 All paths below are relative to the local `.models/` directory. Indices start at zero. Each checksum identifies the binary containing the exact weight values. The tables record layout and model metadata without duplicating the arrays of measured labels.
 
 下表均使用本地 `.models/` 内的相对路径，列号、位号和树编号从 0 开始。各权重的实际数值保存在清单对应的二进制文件内。此处公开布局及模型元数据，便于定位任意一层和核对参数量。
 
 
+## Graph 1.3 · 多终点分子图
+
+The [architecture](../../results/v13/architecture.json) and [15 readouts](../../results/v13/networks.csv) account for 10,562,115 trainable head parameters. Including the frozen graph encoder, the deployed graph model loads 19,276,355 neural parameters. Separate tree models contain 7,048 and 7,019 trees, with 923 additional trees used only by the optional physical-input model. The kernel has an 18,241 × 5 matrix of dual coefficients.
+
+1.3 新增 29 个推理文件。完整版本保留了前代 43 个文件。详见[训练与分区审计](../METHODS-1.3.zh-CN.md)、[模型清单](inventory.json)、[张量](tensors.csv)、[数组](arrays.csv)和[决策树](trees.csv)。参数数量区分冻结的编码器、读出网络、树和核系数。
+
 ## 1.2 point estimates and controls · 点预测与对照
 
-The [1.2 manifest](../../model-files.json) adds nine assets to the 34 parent files. Paths are relative to the repository root for a full Hub snapshot. The table below counts each named parameter once, including shared modules.
+The [1.2 manifest](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/blob/v1.2.0/model-files.json) adds nine assets to the 34 parent files. Paths are relative to the repository root for a full Hub snapshot. The table below counts each named parameter once, including shared modules.
 
 | Route | Parameters for the estimate | Unique parameters executed including the parent comparison |
 |---|---:|---:|

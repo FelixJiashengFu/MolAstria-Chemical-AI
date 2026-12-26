@@ -1,5 +1,7 @@
 # Apple platform guide
 
+> For 1.3, use the graph mode first. The desktop and CLI default to this mode. Existing Apple Silicon routing is preserved. No new physical Mac benchmark was run.
+
 > The 1.2 release retains macOS routing and the launcher builder. Hardware numbers below describe 1.1. Only routing and bundle metadata were checked for 1.2 on the Windows build host. For CPU, try `python -m molsol.cli --mode compact --smiles "CCO"` first.
 
 [Project overview](../README.md) · [简体中文](APPLE.zh-CN.md) · [Pinned macOS arm64 lockfile](../requirements-macos-arm64.txt)

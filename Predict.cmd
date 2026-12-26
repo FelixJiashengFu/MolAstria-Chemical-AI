@@ -2,6 +2,7 @@
 setlocal
 cd /d "%~dp0"
 set "VENV=%~dp0.venv\Scripts\python.exe"
+if not exist "%VENV%" if defined MOLASTRIA_ENV set "VENV=%MOLASTRIA_ENV%\Scripts\python.exe"
 if not exist "%VENV%" goto setup
 set HF_HUB_OFFLINE=1
 set OPENBLAS_NUM_THREADS=5

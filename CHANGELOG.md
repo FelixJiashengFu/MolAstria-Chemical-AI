@@ -1,5 +1,14 @@
 # Releases · 发行记录
 
+## 1.3.0 · 2026-12-26
+
+- Trained 15 graph readouts, five cross-task kernels and two continued tree ensembles on 20,013 distinct training connectivities. Five selectable views include intrinsic, kinetic and near-neutral measurements.
+- Added same-endpoint neighbors, an explicit paired correction for S₀, optional melting point and neutral logP input, ideal pH scenarios, concentration screening and local calibration from a separate assay table.
+- On 2,105 new Biogen measurements, MAE changed from 0.711 to 0.557 logS. Water and intrinsic panels remain mixed. See [full validation](results/report-1.3.html) for retrospective versus newly held-out results.
+- The desktop and CLI default to graph inference. The Python constructor retains its legacy default. Select `continuation="1.3"` for the new graph model. The original 43 model files remain intact in the full package.
+
+1.3.0 新增 Windows x64 免安装版和多终点分子图模型，1.2 仍可单独下载。1.3 的推理包、训练方法及验证结果见[使用说明](README.zh-CN.md)。
+
 ## 1.2.0 · 2026-12-26
 
 - Continue the 1.1 fusion networks, tree ensembles, joint kernel and labeled TabICL context to 15,724 fitting structures. The public [model release](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI/tree/v1.2.0) preserves the original 34 assets and adds nine under `v12/`.

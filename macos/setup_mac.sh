@@ -42,8 +42,9 @@ else
   .venv/bin/python -m pip install -r requirements-macos-arm64.txt
 fi
 
-echo "==> Downloading and verifying pinned model weights (595.15 MiB)"
+echo "==> Checking pinned model files and fetching any missing weights"
 .venv/bin/python download_model.py
+.venv/bin/python verify.py
 
 echo "==> Running local numerical parity check"
 .venv/bin/python smoke_test.py

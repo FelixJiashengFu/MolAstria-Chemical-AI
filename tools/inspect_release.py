@@ -47,6 +47,8 @@ def export(key, dest):
     elif key.endswith((".pt", ".ckpt")):
         tensors, _ = load_tensors(key)
         np.savez(dest / "weights.npz", **{k: t.detach().cpu().numpy() for k, t in tensors.items()})
+    elif key.endswith(".npy"):
+        np.save(dest / "array.npy", np.load(DEST / key, allow_pickle=False), allow_pickle=False)
     elif key.endswith(".npz"):
         with np.load(DEST / key, allow_pickle=False) as z:
             np.savez(dest / "arrays.npz", **z)
@@ -94,8 +96,13 @@ def scan():
     from molsol.transfer import Transfer
     from second.continue_train import Continued
     from tabicl._model.tabicl import TabICL
+    from molsol.endpoint_nets import Head
+    v13 = read_json("v13/model.json")
+    continuation_start = {"v13/tree6x.cbm": 2349, "v13/tree7x.cbm": 2341}
 
     def module_for(key, cfg):
+        if key.startswith("v13/"):
+            return Head(**v13["networks"][Path(key).stem])
         if key.endswith("weights.pt"):
             return load_model("cpu")
         if key.endswith(".ckpt"):
@@ -150,6 +157,10 @@ def scan():
                 raise AssertionError(str(set(par) - matched))
             checkpoints[key] = dict(sorted(sums.items()))
             del model, state, par, buf
+        elif path.suffix == ".npy":
+            a = np.load(path, allow_pickle=False)
+            arrays.append(dict(file=key,name=path.stem,shape=str(list(a.shape)),dtype=str(a.dtype),
+                               elements=int(a.size),bytes=a.nbytes,coefficients=""))
         elif path.suffix == ".npz":
             with np.load(path, allow_pickle=False) as z:
                 for name in z.files:
@@ -169,7 +180,11 @@ def scan():
                 split_levels=int(depths.sum()), scale=scale, bias=bias, model_metadata=m.get_all_params())
             for i,(d,n) in enumerate(zip(depths,counts)):
                 stage="base"
-                if key=="v12/structure.cbm":
+                if key in continuation_start:
+                    stage = "1.3 initial" if i < continuation_start[key] else "1.3 continuation"
+                elif key == "v13/assisted.cbm":
+                    stage = "1.3 optional physical inputs"
+                elif key=="v12/structure.cbm":
                     stage="1.2 calibration grouping"
                 elif key.startswith(("tuned/","v12/")):
                     if i >= (950 if key.endswith("_7.cbm") else 720):
@@ -197,11 +212,15 @@ def scan():
     paths["compact_1.2_point"] = paths["precision_1.1"][:2]+heads
     paths["precision_1.2_call"] = paths["precision_1.1"]+heads
     paths["compact_1.2_call"] = [p for p in paths["precision_1.2_call"] if not p.endswith(".ckpt")]
+    paths["graph_1.3_call"] = ["pretrained/chemeleon_mp.pt"]+[f"v13/{s}.pt" for s in v13["networks"]]
+    if sum(checkpoints[k]["parameter"] for k in paths["graph_1.3_call"][1:])!=10562115:
+        raise ValueError("Unexpected 1.3 readout parameter count")
     summary = dict(revision=REVISION, asset_bytes=sum(v["size"] for v in FILES.values()),
         counts=dict(tensor_rows=len(tensors), array_rows=len(arrays), tree_rows=len(trees), descriptor_rows=len(features), selected_bits=len(bits)),
         neural_modules={k:dict(files=files,parameters=sum(checkpoints[f]["parameter"] for f in files)) for k,files in paths.items()},
         checkpoints=checkpoints, configs=configs, tree_files=tree_files, base_modes=meta["models"],
-        trend_beta=read_json("artifacts/trend.json")["coef"], continuation=delta, continuation_1_2=delta12)
+        trend_beta=read_json("artifacts/trend.json")["coef"], continuation=delta, continuation_1_2=delta12,
+        graph_1_3=v13)
     if summary["neural_modules"]["precision_1.1"]["parameters"]!=97766990:
         raise ValueError("Unexpected active parameter count")
     return {"inventory.json":json.dumps(summary,indent=2,ensure_ascii=False,allow_nan=False)+"\n",

@@ -1,0 +1,7 @@
+# Python 3.12, graph-only runtime. Select the PyTorch build for your device.
+torch==2.13.0
+numpy==2.5.4
+rdkit==2026.9.1
+catboost==1.2.10
+threadpoolctl==3.8.0
+# PySide6-Essentials==6.12.1 is optional for the desktop.

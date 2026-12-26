@@ -2,6 +2,7 @@
 setlocal
 cd /d "%~dp0"
 set "VENV=%~dp0.venv\Scripts\pythonw.exe"
+if not exist "%VENV%" if defined MOLASTRIA_ENV set "VENV=%MOLASTRIA_ENV%\Scripts\pythonw.exe"
 if not exist "%VENV%" goto setup
 start "" "%VENV%" "%~dp0start_desktop.py"
 exit /b 0

@@ -44,8 +44,19 @@ def limitations(x,sim,key_in_fit,seen_scaffold,half,mode):
 class Predictor:
     def __init__(self,device='auto',continuation=True):
         import torch
+        self.endpoint_model=None
+        if continuation=='1.3' or (continuation is True and not (ART/'model.json').is_file()
+                                   and (MODEL_DIR/'v13/model.json').is_file()):
+            from .adaptive import EndpointPredictor
+            self.endpoint_model=EndpointPredictor(device)
+            self.device=self.endpoint_model.device
+            self.tabicl_device=self.endpoint_model.tabicl_device
+            self.version='1.3'
+            self.continuation=True
+            self.meta=self.endpoint_model.model.meta
+            return
         if not (ART/'model.json').is_file():
-            raise FileNotFoundError('Run python download_model.py from the project directory first.')
+            raise FileNotFoundError('Legacy modes require the full application archive with 1.0–1.2 weights.')
         self.meta=load(ART/'model.json')
         if self.meta['features']!=NAMES or self.meta['rdkit']!=rdBase.rdkitVersion:
             raise RuntimeError('RDKit feature version mismatch. Use the pinned environment.')
@@ -61,7 +72,7 @@ class Predictor:
         self.ref=(ref['x'],np.unpackbits(ref['b'],axis=1),ref['h'])
         assert len(self.ref[0])==len(self.index)
         if continuation not in (True,False,'1.0','1.1','1.2'):
-            raise ValueError('Model version must be 1.0, 1.1, or 1.2.')
+            raise ValueError('Model version must be 1.0, 1.1, 1.2, or 1.3.')
         self.version=('1.2' if continuation else '1.0') if isinstance(continuation,bool) else continuation
         self.continuation=self.version!='1.0'
         self.ext=None
@@ -165,7 +176,12 @@ class Predictor:
             vals['tab3d']=model.predict(np.column_stack(proj))
         return np.column_stack([vals[k] for k in keys])
 
-    def predict_many(self,smiles,mode='precision'):
+    def predict_many(self,smiles,mode=None,*,endpoint='auto'):
+        if self.endpoint_model is not None:
+            if mode not in (None,'graph'):raise ValueError('Version 1.3 uses graph mode.')
+            return self.endpoint_model.predict_many(smiles,endpoint)
+        if endpoint!='auto':raise ValueError('Selectable endpoints require version 1.3.')
+        if mode is None:mode='precision'
         from .graphs import graph
         from threadpoolctl import threadpool_limits
         compact=mode=='compact'
@@ -261,5 +277,13 @@ class Predictor:
                     alerts.append('近邻表含需复核单位的极高浓度值。')
         return result
 
-    def predict(self,smiles,mode='precision'):
-        return self.predict_many([smiles],mode)[0]
+    def predict(self,smiles,mode=None,*,endpoint='auto'):
+        return self.predict_many([smiles],mode,endpoint=endpoint)[0]
+
+    def profile(self,smiles):
+        if self.endpoint_model is None:raise ValueError('Profiles require version 1.3.')
+        return self.endpoint_model.profile(smiles)
+
+    def predict_profiles(self,smiles):
+        if self.endpoint_model is None:raise ValueError('Profiles require version 1.3.')
+        return self.endpoint_model.predict_profiles(smiles)

@@ -1,0 +1,403 @@
+{
+  "auto": {
+    "input": "O=c1ccc2ccccc2o1",
+    "canonical": "O=c1ccc2ccccc2o1",
+    "model_version": "1.3",
+    "device": "cpu",
+    "mode": "graph",
+    "endpoint": "auto",
+    "endpoint_label": "综合水相",
+    "logS": -1.7333559863301733,
+    "molar_mass": 146.14500427246094,
+    "lower90": -2.9544606542599796,
+    "upper90": -0.5122513184003668,
+    "mol_L": 0.018477534152537764,
+    "mg_L": 2700.3993076671745,
+    "max_tanimoto": 0.4516128897666931,
+    "in_training": false,
+    "in_endpoint_fit": false,
+    "scaffold": "O=c1ccc2ccccc2o1",
+    "known_scaffold": true,
+    "calibration_group": "auto/legacy",
+    "calibration_n": 718,
+    "forcefield": null,
+    "conformer_seed": null,
+    "neighbors": [
+      {
+        "smiles": "O=c1ccc2cc3ccoc3cc2o1",
+        "logS": -3.74,
+        "source": "AqSolDBc",
+        "tanimoto": 0.4516128897666931,
+        "line": 6860,
+        "reference_ids": "6860",
+        "endpoint": "water",
+        "measurement": "water"
+      },
+      {
+        "smiles": "O=c1cc(Br)c2ccccc2o1",
+        "logS": -1.6533,
+        "source": "AqSolDBc",
+        "tanimoto": 0.4193548262119293,
+        "line": 3174,
+        "reference_ids": "3174",
+        "endpoint": "water",
+        "measurement": "water"
+      },
+      {
+        "smiles": "CC(=O)c1cc2ccccc2o1",
+        "logS": -2.5484883965,
+        "source": "AqSolDBc",
+        "tanimoto": 0.40625,
+        "line": 248,
+        "reference_ids": "248",
+        "endpoint": "water",
+        "measurement": "water"
+      }
+    ],
+    "warnings": [
+      "综合水相合并多种测量条件。已知实验类型时请查看对应终点。"
+    ],
+    "error_scale": 0.4439572884596128,
+    "model_spread": 0.11069327438141413,
+    "components": {
+      "exact": -1.8753099986271538,
+      "limits": -1.835056605580633,
+      "balance": -1.7993219147184072,
+      "polar": -1.745906678855972,
+      "finger": -1.9448096662441448,
+      "krr": -1.5909540925544812,
+      "tree": -1.9133089612746297
+    },
+    "task_weights": {
+      "water": 0.9999064207077026,
+      "solution": 9.359208888781723e-06,
+      "buffer": 8.423287363257259e-05
+    }
+  },
+  "water": {
+    "input": "O=c1ccc2ccccc2o1",
+    "canonical": "O=c1ccc2ccccc2o1",
+    "model_version": "1.3",
+    "device": "cpu",
+    "mode": "graph",
+    "endpoint": "water",
+    "endpoint_label": "常规水相",
+    "logS": -1.7331806929474858,
+    "molar_mass": 146.14500427246094,
+    "lower90": -2.866207139686537,
+    "upper90": -0.6001542462084346,
+    "mol_L": 0.018484993706737916,
+    "mg_L": 2701.4894842476265,
+    "max_tanimoto": 0.4516128897666931,
+    "in_training": false,
+    "in_endpoint_fit": false,
+    "scaffold": "O=c1ccc2ccccc2o1",
+    "known_scaffold": true,
+    "calibration_group": "water/supported",
+    "calibration_n": 128,
+    "forcefield": null,
+    "conformer_seed": null,
+    "neighbors": [
+      {
+        "smiles": "O=c1ccc2cc3ccoc3cc2o1",
+        "logS": -3.74,
+        "source": "AqSolDBc",
+        "tanimoto": 0.4516128897666931,
+        "line": 6860,
+        "reference_ids": "6860",
+        "endpoint": "water",
+        "measurement": "water"
+      },
+      {
+        "smiles": "O=c1cc(Br)c2ccccc2o1",
+        "logS": -1.6533,
+        "source": "AqSolDBc",
+        "tanimoto": 0.4193548262119293,
+        "line": 3174,
+        "reference_ids": "3174",
+        "endpoint": "water",
+        "measurement": "water"
+      },
+      {
+        "smiles": "CC(=O)c1cc2ccccc2o1",
+        "logS": -2.5484883965,
+        "source": "AqSolDBc",
+        "tanimoto": 0.40625,
+        "line": 248,
+        "reference_ids": "248",
+        "endpoint": "water",
+        "measurement": "water"
+      }
+    ],
+    "warnings": [
+      "常规水相参考数据的实验条件不完全一致。"
+    ],
+    "error_scale": 0.47282822510544265,
+    "model_spread": 0.11069133118724513,
+    "components": {
+      "exact": -1.8751219511032104,
+      "limits": -1.8348857164382935,
+      "balance": -1.7991126775741577,
+      "polar": -1.7457243204116821,
+      "finger": -1.9446324110031128,
+      "krr": -1.5908105310839604,
+      "tree": -1.9131897618198375
+    },
+    "task_weights": {
+      "water": 1.0
+    }
+  },
+  "buffer": {
+    "input": "O=c1ccc2ccccc2o1",
+    "canonical": "O=c1ccc2ccccc2o1",
+    "model_version": "1.3",
+    "device": "cpu",
+    "mode": "graph",
+    "endpoint": "buffer",
+    "endpoint_label": "近中性缓冲液",
+    "logS": -3.6086586684018394,
+    "molar_mass": 146.14500427246094,
+    "lower90": -4.988119843253287,
+    "upper90": -2.229197493550392,
+    "mol_L": 0.00024623020779820194,
+    "mg_L": 35.985314770677164,
+    "max_tanimoto": 0.3076923191547394,
+    "in_training": false,
+    "in_endpoint_fit": false,
+    "scaffold": "O=c1ccc2ccccc2o1",
+    "known_scaffold": true,
+    "calibration_group": "buffer/sparse",
+    "calibration_n": 1117,
+    "forcefield": null,
+    "conformer_seed": null,
+    "neighbors": [
+      {
+        "smiles": "O=c1cc(-c2ccccc2)oc2c1ccc1ccccc12",
+        "logS": -4.59936185456,
+        "source": "ChEMBL 37",
+        "tanimoto": 0.3076923191547394,
+        "line": 18039818,
+        "reference_ids": "18039818",
+        "endpoint": "buffer",
+        "measurement": "buffer",
+        "activity_ids": "18039818",
+        "assays": "CHEMBL4009457",
+        "pH": "7.4"
+      },
+      {
+        "smiles": "O=c1cc(-c2ccc(C(F)(F)F)cc2)oc2ccccc12",
+        "logS": -5.46852108296,
+        "source": "ChEMBL 37",
+        "tanimoto": 0.261904776096344,
+        "line": 24729625,
+        "reference_ids": "24729625",
+        "endpoint": "buffer",
+        "measurement": "buffer",
+        "activity_ids": "24729625",
+        "assays": "CHEMBL5115444",
+        "pH": "7.4"
+      },
+      {
+        "smiles": "O=C(Nc1ccccc1)c1cc2cc(CO)ccc2oc1=O",
+        "logS": -3.75425127911,
+        "source": "ChEMBL 37",
+        "tanimoto": 0.25,
+        "line": 16478322,
+        "reference_ids": "16478322",
+        "endpoint": "buffer",
+        "measurement": "buffer",
+        "activity_ids": "16478322",
+        "assays": "CHEMBL3767530",
+        "pH": "6.5"
+      }
+    ],
+    "warnings": [
+      "参考条件接近中性，未指定具体缓冲液或精确 pH。",
+      "误差尺度高于同类开发样本的第 80 百分位。"
+    ],
+    "error_scale": 0.6023190319005165,
+    "model_spread": 0.3203113692709979,
+    "components": {
+      "exact": -3.9020233154296875,
+      "limits": -3.652498245239258,
+      "balance": -4.047667026519775,
+      "polar": -3.7283401489257812,
+      "finger": -3.849428415298462,
+      "krr": -3.1580401936685383,
+      "tree": -3.1932159663429944
+    },
+    "task_weights": {
+      "buffer": 1.0
+    }
+  },
+  "intrinsic": {
+    "input": "O=c1ccc2ccccc2o1",
+    "canonical": "O=c1ccc2ccccc2o1",
+    "model_version": "1.3",
+    "device": "cpu",
+    "mode": "graph",
+    "endpoint": "intrinsic",
+    "endpoint_label": "本征溶解度",
+    "logS": -1.8952817378900824,
+    "molar_mass": 146.14500427246094,
+    "lower90": -2.6097306211515057,
+    "upper90": -1.180832854628659,
+    "mol_L": 0.01272677195052779,
+    "mg_L": 1859.95414108452,
+    "max_tanimoto": 0.4516128897666931,
+    "in_training": false,
+    "in_endpoint_fit": false,
+    "scaffold": "O=c1ccc2ccccc2o1",
+    "known_scaffold": true,
+    "calibration_group": "intrinsic/paired",
+    "calibration_n": 112,
+    "forcefield": null,
+    "conformer_seed": null,
+    "neighbors": [
+      {
+        "smiles": "O=c1ccc2cc3ccoc3cc2o1",
+        "logS": -3.74,
+        "source": "SolCbio3",
+        "tanimoto": 0.4516128897666931,
+        "line": "SolCbio3-1330",
+        "reference_ids": "SolCbio3-1330",
+        "endpoint": "intrinsic",
+        "measurement": "intrinsic"
+      },
+      {
+        "smiles": "c1ccc2c(c1)oc1ccccc12",
+        "logS": -4.6,
+        "source": "SolCbio3",
+        "tanimoto": 0.36000001430511475,
+        "line": "SolCbio3-202",
+        "reference_ids": "SolCbio3-202|SolCbio3-871",
+        "endpoint": "intrinsic",
+        "measurement": "intrinsic"
+      },
+      {
+        "smiles": "O=c1ccc2ccccc2[nH]1",
+        "logS": -2.14,
+        "source": "SolCbio3",
+        "tanimoto": 0.3333333432674408,
+        "line": "SolCbio3-2296",
+        "reference_ids": "SolCbio3-2296",
+        "endpoint": "intrinsic",
+        "measurement": "intrinsic"
+      }
+    ],
+    "warnings": [
+      "本征估计结合专用模型与配对水相校正。"
+    ],
+    "error_scale": 0.3398618636469001,
+    "model_spread": 0.13961063484935082,
+    "task_weights": {
+      "intrinsic_direct": 0.9858487033306026,
+      "paired_transfer": 0.014151296669397406
+    },
+    "intrinsic_direct_logS": -1.8976151529882985,
+    "intrinsic_direct_lower90": -2.5955906262098782,
+    "intrinsic_direct_upper90": -1.199639679766719,
+    "intrinsic_support": 0.9858487033306026,
+    "intrinsic_transfer_logS": -1.7327246024804994,
+    "paired_offset": 0.000631383849673968,
+    "intrinsic_method": "support_blend",
+    "direct_components": {
+      "exact": -2.0548300743103027,
+      "limits": -2.0266947746276855,
+      "balance": -1.8762798309326172,
+      "polar": -1.885410189628601,
+      "finger": -2.0847971439361572,
+      "krr": -1.6486081729355608,
+      "tree": -1.8656292915541535
+    },
+    "components": {
+      "intrinsic_direct": -1.8976151529882985,
+      "paired_transfer": -1.7327246024804994
+    }
+  },
+  "kinetic": {
+    "input": "O=c1ccc2ccccc2o1",
+    "canonical": "O=c1ccc2ccccc2o1",
+    "model_version": "1.3",
+    "device": "cpu",
+    "mode": "graph",
+    "endpoint": "kinetic",
+    "endpoint_label": "动力学溶解度",
+    "logS": -3.457355611020587,
+    "molar_mass": 146.14500427246094,
+    "lower90": -4.848763338211032,
+    "upper90": -2.065947883830143,
+    "mol_L": 0.00034885454780000675,
+    "mg_L": 50.983349378699415,
+    "max_tanimoto": 0.25,
+    "in_training": false,
+    "in_endpoint_fit": false,
+    "scaffold": "O=c1ccc2ccccc2o1",
+    "known_scaffold": false,
+    "calibration_group": "kinetic/sparse",
+    "calibration_n": 307,
+    "forcefield": null,
+    "conformer_seed": null,
+    "neighbors": [
+      {
+        "smiles": "CCS(=O)(=O)c1ccc2oc(-c3ccc4ccccc4c3)nc2c1",
+        "logS": -6.0,
+        "source": "ChEMBL 37",
+        "tanimoto": 0.25,
+        "line": 19146420,
+        "reference_ids": "19146420",
+        "endpoint": "kinetic",
+        "measurement": "kinetic",
+        "activity_ids": "19146420",
+        "assays": "CHEMBL4378670",
+        "pH": null
+      },
+      {
+        "smiles": "O=C(Nc1ccc2ccccc2c1)c1ccc([N+](=O)[O-])o1",
+        "logS": -5.82390874094,
+        "source": "ChEMBL 37",
+        "tanimoto": 0.23404255509376526,
+        "line": 18955648,
+        "reference_ids": "18955648",
+        "endpoint": "kinetic",
+        "measurement": "kinetic",
+        "activity_ids": "18955648",
+        "assays": "CHEMBL4332343",
+        "pH": "7.4"
+      },
+      {
+        "smiles": "O=C1c2ccccc2-c2nccc3ccnc1c23",
+        "logS": -4.26557021774,
+        "source": "ChEMBL 37",
+        "tanimoto": 0.21052631735801697,
+        "line": 15044008,
+        "reference_ids": "15044008",
+        "endpoint": "kinetic",
+        "measurement": "kinetic",
+        "activity_ids": "15044008",
+        "assays": "CHEMBL3370488",
+        "pH": "7.4"
+      }
+    ],
+    "warnings": [
+      "训练集中缺少近似结构，请优先做实验验证。",
+      "训练集没有该环骨架。",
+      "动力学结果受测量时间和方法影响，不能直接代替平衡溶解度。",
+      "误差尺度高于同类开发样本的第 80 百分位。"
+    ],
+    "error_scale": 0.6068115936211083,
+    "model_spread": 0.28075932405588583,
+    "components": {
+      "exact": -3.868379592895508,
+      "limits": -3.773221015930176,
+      "balance": -4.031279563903809,
+      "polar": -3.850207567214966,
+      "finger": -3.8666603565216064,
+      "krr": -3.141555516423079,
+      "tree": -3.4810767365087947
+    },
+    "task_weights": {
+      "kinetic": 1.0
+    }
+  }
+}
