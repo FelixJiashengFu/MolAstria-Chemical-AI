@@ -1,0 +1,22 @@
+{
+  "BigSolDBv2.2.csv": {
+    "raw": 125752,
+    "pure_water": 7577,
+    "in_temp": 2274,
+    "structure_skip": 322,
+    "missing_molar_from_x": 3
+  },
+  "MixtureSolDB.csv": {
+    "raw": 175166,
+    "pure_water": 7355,
+    "in_temp": 2445,
+    "structure_skip": 371
+  },
+  "kept": 53,
+  "sources": {
+    "BigSolDB 2.2": 34,
+    "MixtureSolDB v3": 11,
+    "BigSolDB 2.2+MixtureSolDB v3": 8
+  },
+  "old_keys": 13151
+}

@@ -1,5 +1,7 @@
 # Apple 平台适配指南
 
+> 1.2 保留了该平台的设备路由和启动包构建脚本。下文实测数字属于 1.1。本次验证了路由和启动包元数据，没有在 macOS 上重测 1.2。CPU 推荐先运行 `python -m molsol.cli --mode compact --smiles "CCO"`。
+
 [项目总览](../README.zh-CN.md) · [English](APPLE.md) · [macOS arm64 锁定依赖](../requirements-macos-arm64.txt)
 
 MolAstria Chemical AI 支持在 **Apple Silicon Mac（macOS 14.0+，arm64，Python 3.12）** 上完整离线运行。由于官方 `torch==2.13.0` 仅提供 `macosx_14_0_arm64` 轮子，macOS 13 及 Intel Mac 无法直接安装当前锁定版本。
@@ -9,11 +11,11 @@ MolAstria Chemical AI 支持在 **Apple Silicon Mac（macOS 14.0+，arm64，Pyth
 在仓库根目录执行一键脚本即可完成安装、校验与 `.app` 启动包构建：
 
 ```bash
-./macos/setup_mac.sh
+bash macos/setup_mac.sh
 open dist/MolAstria.app
 ```
 
-脚本会检查 macOS 14+ / arm64，创建 Python 3.12 `.venv`（有 `uv` 时优先使用），安装 [requirements-macos-arm64.txt](../requirements-macos-arm64.txt)，匿名下载并校验 34 个固定权重文件（530.43 MiB），运行 `smoke_test.py`，最后使用系统内置 `sips` / `iconutil` / `codesign` 生成带多尺寸 Retina `.icns` 图标的 `dist/MolAstria.app`（引用当前仓库的 `.venv` 与 `.models`，不额外复制 1+ GiB 依赖）。
+脚本会检查 macOS 14+ / arm64，创建 Python 3.12 `.venv`（有 `uv` 时优先使用），安装 [requirements-macos-arm64.txt](../requirements-macos-arm64.txt)，匿名下载并校验 43 个固定权重文件（595.15 MiB），运行 `smoke_test.py`，最后使用系统内置 `sips` / `iconutil` / `codesign` 生成带多尺寸 Retina `.icns` 图标的 `dist/MolAstria.app`（引用当前仓库的 `.venv` 与 `.models`，不额外复制 1+ GiB 依赖）。
 
 如需单独重建或安装到 `/Applications`：
 
@@ -24,7 +26,7 @@ open dist/MolAstria.app
 
 可通过环境变量 `MOLASTRIA_MODEL_DIR` 将模型目录放在仓库外部（对下载脚本、CLI 和桌面端均生效）。
 
-## Apple M2 实测数据
+## 1.1 的历史 Apple M2 实测数据
 
 测试平台：**Apple M2**（16 GiB 统一内存，4 性能核 + 4 能效核，macOS 27.3，Python 3.12.16，PyTorch 2.13.0，RDKit 2026.09.1）。
 
@@ -55,7 +57,7 @@ open dist/MolAstria.app
 
 - 字体栈切换为 `PingFang SC` / `Hiragino Sans GB` / `.AppleSystemUIFont` / `Helvetica Neue`，避免 Windows 字体路径检索和缺失字体别名扫描耗时。
 - 品牌图标与 RDKit Cairo 分子结构图按屏幕 DPR 进行 **2× Retina** 高清渲染。
-- 原生 macOS 顶部菜单栏：`Cmd+O` 批量导入、`Cmd+S` 导出、`Cmd+R` 对照报告、`Cmd+Return` 预测、`Cmd+1/2/3` 切换模式，以及包含系统与 MPS 状态的「关于」弹窗。
+- 原生 macOS 顶部菜单栏：`Cmd+O` 批量导入、`Cmd+S` 导出、`Cmd+R` 对照报告、`Cmd+Return` 预测、`Cmd+1/2/3/4/5` 切换模式，以及包含系统与 MPS 状态的「关于」弹窗。
 - 窗口尺寸收紧至 `1080×790` pt，MacBook 屏幕上完整显示、零右侧滚动条，修复“拟合结构”跨行断开问题。
 - 新增计算设备下拉框（`自动 (推荐 CPU)` / `CPU` / `MPS (Metal 混合)`），切换模式或设备时调用 `torch.mps.empty_cache()` 释放缓存。
 - 保存对话框在 macOS 上默认打开 `~/Downloads`；锁定浅色外观以兼容深色模式弹窗对比度。
@@ -64,4 +66,4 @@ open dist/MolAstria.app
 ## 其他 Apple 平台的客观边界
 
 - **Intel Mac（x86_64）/ macOS 13 及更早版本**：官方不再发布对应 `torch==2.13.0` 预编译轮子，建议改用 conda-forge 或远端推理主机。
-- **iPadOS / iOS**：暂不支持离线端侧直跑。精细模式依赖 RDKit C++（含 ETKDGv3 三维构象）、CatBoost、PyG GRIT（Monroe）与 TabICLv2 及 530 MiB 权重；若需在 iPad/iPhone 使用，更适合通过局域网访问本地 Mac 运行的推理服务。
+- **iPadOS / iOS**：暂不支持离线端侧直跑。精细模式依赖 RDKit C++（含 ETKDGv3 三维构象）、CatBoost、PyG GRIT（Monroe）与 TabICLv2 及 595 MiB 权重；若需在 iPad/iPhone 使用，更适合通过局域网访问本地 Mac 运行的推理服务。

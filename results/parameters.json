@@ -1,0 +1,40 @@
+{
+  "fusion_parameters": 1866402,
+  "changed_parameters": 1866402,
+  "neural": {
+    "long/97": {
+      "parameters": 933201,
+      "changed": 933201,
+      "before": "507db8671708db5df0f0859cb3a26fcb2e1d97f95af44be37e7f52a7371a120c",
+      "after": "d1c82d0370efdc638455dc3b3c729beb769c3871a98c399c1ab9e6a60745e21e"
+    },
+    "long/347": {
+      "parameters": 933201,
+      "changed": 933201,
+      "before": "8da6e7c32babebad6da9a6b8e703eecbb098685e651fdcf42ab43c0d02d7fd0b",
+      "after": "8677cbbb3cdbcf91ebe820fd5a980cab1882b5938bf369ed9eae2999f5be1a56"
+    }
+  },
+  "trees": {
+    "7": {
+      "before": 1190,
+      "after": 5140,
+      "max_difference_old_prefix": 0.0,
+      "n_checked": 6096
+    },
+    "71": {
+      "before": 960,
+      "after": 4910,
+      "max_difference_old_prefix": 0.0,
+      "n_checked": 6096
+    }
+  },
+  "dual_size": 15724,
+  "context_count": 15724,
+  "weights_unchanged": true,
+  "constant_tensors": [
+    "parent.mean",
+    "parent.scale",
+    "parent.trend"
+  ]
+}

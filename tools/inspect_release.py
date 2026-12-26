@@ -156,7 +156,7 @@ def scan():
                     a = z[name]
                     arrays.append(dict(file=key, name=name, shape=str(list(a.shape)),
                                        dtype=str(a.dtype), elements=int(a.size), bytes=a.nbytes,
-                                       coefficients=json.dumps(a.tolist()) if name in {"beta","reg","cols"} else ""))
+                                       coefficients=json.dumps(a.tolist()) if name in {"beta","reg","cols"} and a.size<256 else ""))
         elif path.suffix == ".cbm":
             m = catboost(key)
             counts = m.get_tree_leaf_counts().astype(np.int64)
@@ -168,9 +168,16 @@ def scan():
                 leaves=int(counts.sum()), depth_histogram=dict(sorted(Counter(depths.tolist()).items())),
                 split_levels=int(depths.sum()), scale=scale, bias=bias, model_metadata=m.get_all_params())
             for i,(d,n) in enumerate(zip(depths,counts)):
+                stage="base"
+                if key=="v12/structure.cbm":
+                    stage="1.2 calibration grouping"
+                elif key.startswith(("tuned/","v12/")):
+                    if i >= (950 if key.endswith("_7.cbm") else 720):
+                        stage="1.1 continuation"
+                    if i >= (1190 if key.endswith("_7.cbm") else 960):
+                        stage="1.2 continuation"
                 trees.append(dict(file=key, tree_index=i, depth=d, leaf_slots=n,
-                                  stage="continuation" if key.startswith("tuned/") and
-                                  i >= (950 if key.endswith("_7.cbm") else 720) else "base"))
+                                  stage=stage))
     configs["Monroe"] = read_json("vendor/monroe_src/checkpoints/default/config.json")["encoder"]
     meta = read_json("artifacts/model.json")
     delta = read_json("tuned/delta.json")
@@ -182,11 +189,19 @@ def scan():
                           "pretrained/tabicl-regressor-v2-20260212.ckpt","artifacts/fusion_97.pt","artifacts/fusion_347.pt"],
         "fast_1.0": ["pretrained/chemeleon_mp.pt","artifacts/residual_29.pt"]+
                     [f"artifacts/head_{s}.pt" for s in (19,37,89,173)]}
+    delta12 = read_json("v12/model.json")
+    heads = [f"v12/{tag}/gated_{seed}.pt" for tag in delta12["config"]["networks"] for seed in (97,347)]
+    # The client also evaluates the 1.1 checkpoint for comparison. Count unique
+    # files used by a complete call separately from those driving its point estimate.
+    paths["precision_1.2_point"] = paths["precision_1.1"][:3]+heads
+    paths["compact_1.2_point"] = paths["precision_1.1"][:2]+heads
+    paths["precision_1.2_call"] = paths["precision_1.1"]+heads
+    paths["compact_1.2_call"] = [p for p in paths["precision_1.2_call"] if not p.endswith(".ckpt")]
     summary = dict(revision=REVISION, asset_bytes=sum(v["size"] for v in FILES.values()),
         counts=dict(tensor_rows=len(tensors), array_rows=len(arrays), tree_rows=len(trees), descriptor_rows=len(features), selected_bits=len(bits)),
         neural_modules={k:dict(files=files,parameters=sum(checkpoints[f]["parameter"] for f in files)) for k,files in paths.items()},
         checkpoints=checkpoints, configs=configs, tree_files=tree_files, base_modes=meta["models"],
-        trend_beta=read_json("artifacts/trend.json")["coef"], continuation=delta)
+        trend_beta=read_json("artifacts/trend.json")["coef"], continuation=delta, continuation_1_2=delta12)
     if summary["neural_modules"]["precision_1.1"]["parameters"]!=97766990:
         raise ValueError("Unexpected active parameter count")
     return {"inventory.json":json.dumps(summary,indent=2,ensure_ascii=False,allow_nan=False)+"\n",

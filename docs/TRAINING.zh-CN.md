@@ -1,5 +1,7 @@
 # MolAstria 1.1 训练方法
 
+> 此页保留 1.1 的技术记录。请看 [1.2 的更新方法和评估](CONTINUATION-1.2.zh-CN.md)。
+
 [中文首页](../README.zh-CN.md) · [English](TRAINING.md) · [数据与权重来源](../ATTRIBUTION.md) · [配对评估](../results/comparison.json)
 
 预测目标为 $y=\log_{10}[S/(\mathrm{mol}\,\mathrm{L}^{-1})]$。相差 1 个对数单位，对应浓度相差 10 倍。**1.1 版延续精细模式原有的四个分支，保持外层组合系数不变。** 快速模式沿用 1.0 版。

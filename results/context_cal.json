@@ -1,0 +1,6 @@
+{
+  "inputs": 15724,
+  "estimators": 8,
+  "device": "cuda",
+  "peak_mib": 5138.12158203125
+}

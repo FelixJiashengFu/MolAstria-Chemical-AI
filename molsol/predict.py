@@ -4,6 +4,8 @@ os.environ.setdefault('HF_HUB_OFFLINE','1')
 os.environ.setdefault('HF_HUB_DISABLE_TELEMETRY','1')
 import csv, functools
 import numpy as np
+from rdkit import Chem
+from rdkit.Chem import Descriptors
 from .common import *
 from .chemistry import NAMES,parse,bits,descriptors,rdBase
 from .kernel import tanimoto,prior,predict_krr
@@ -58,15 +60,26 @@ class Predictor:
         ref=archive('references')
         self.ref=(ref['x'],np.unpackbits(ref['b'],axis=1),ref['h'])
         assert len(self.ref[0])==len(self.index)
-        self.continuation=continuation
+        if continuation not in (True,False,'1.0','1.1','1.2'):
+            raise ValueError('Model version must be 1.0, 1.1, or 1.2.')
+        self.version=('1.2' if continuation else '1.0') if isinstance(continuation,bool) else continuation
+        self.continuation=self.version!='1.0'
         self.ext=None
-        if continuation:
+        if self.version=='1.2':
+            if not (MODEL_DIR/'v12/model.json').is_file():
+                raise FileNotFoundError('Missing 1.2 assets. Run python download_model.py, or select --version 1.1.')
+            from enhanced.engine import State
+            self.ext=State(self)
+        elif self.version=='1.1':
             from second.engine import State
             self.ext=State(self)
 
     def cached(self,name,fn):
         if name not in self._resources:
             self._resources[name]=fn()
+            if self.tabicl_device=='cpu' and name in ('context','enhanced_tabicl','v12_tabicl'):
+                from bounded import bound_cpu
+                bound_cpu(self._resources[name][0])
         return self._resources[name]
 
     def cat(self,name):
@@ -99,13 +112,15 @@ class Predictor:
             return model,state
         return self.cached('context',build)
 
-    def components(self,x,b,graphs,r,mode):
+    def components(self,x,b,graphs,r,mode,with_info=False,compact=False):
         import torch
         from .graphs import collate,DMPNN
         if self.ext and mode=='precision':
             enc=self.cached('chemeleon',lambda:DMPNN.foundation().to(self.device).eval())
             with torch.inference_mode():
                 h=enc(collate(graphs,self.device)).cpu().numpy()
+            if with_info and self.version=='1.2':
+                return self.ext.evaluate_with_info(x,b,h,r,compact=compact)
             return self.ext.evaluate(x,b,h,r)
         from .neural import FrozenReadout,dummy
         keys=self.meta['models'][mode]['weights']
@@ -153,10 +168,13 @@ class Predictor:
     def predict_many(self,smiles,mode='precision'):
         from .graphs import graph
         from threadpoolctl import threadpool_limits
-        if mode not in self.meta['models']:raise ValueError('Unknown mode')
+        compact=mode=='compact'
+        if compact and self.version!='1.2':raise ValueError('Compact mode requires 1.2')
+        if not compact and mode not in self.meta['models']:raise ValueError('Unknown mode')
         smiles=list(smiles)
         if len(smiles)>48:
             return [v for i in range(0,len(smiles),48) for v in self.predict_many(smiles[i:i+48],mode)]
+        if compact:mode='precision'
         result=[None]*len(smiles)
         valid=[]
         for j,s in enumerate(smiles):
@@ -186,14 +204,22 @@ class Predictor:
                 from .spatial import encode,load_model
                 r=encode(self.cached('encoder3d',lambda:load_model(self.device)),xyz,self.device)
                 if not np.isfinite(r).all():raise RuntimeError('Non-finite 3D embedding')
-            values=self.components(x,b,gs,r,mode)
+            latest=self.version=='1.2' and mode=='precision'
+            output=self.components(x,b,gs,r,mode,with_info=latest,compact=compact)
+            values=output['values'] if latest else output
             updated=self.ext if mode=='precision' else None
             bank=updated.index if updated else self.index
             sim=tanimoto(b.astype('f'),(updated.all_bits if updated else self.ref[1]).astype('f'))
             mx=sim.max(axis=1)
             meta=self.meta['models'][mode]
-            mean,scale=predict_stack(x,mx,values,meta,self.cat('scale_'+mode))
-            half=scale*meta['scale_quantile']['selected']
+            if compact:
+                from enhanced.engine import compact_meta
+                meta=compact_meta(meta)
+            if latest:
+                mean,scale,half=output['mu'],output['sigma'],output['half']
+            else:
+                mean,scale=predict_stack(x,mx,values,meta,self.cat('scale_'+mode))
+                half=scale*meta['scale_quantile']['selected']
             if not np.isfinite(mean).all() or not np.isfinite(half).all():
                 raise RuntimeError('Non-finite prediction')
         for i,j in enumerate(ids):
@@ -205,19 +231,34 @@ class Predictor:
             lo=float(mean[i]-half[i])
             hi=float(mean[i]+half[i])
             alerts=limitations(x[i],mx[i],in_fit,known,half[i],mode)
-            if updated and scale[i]>updated.meta['risk_cut']:
+            if updated and scale[i]>updated.meta['compact_risk_cut' if compact else 'risk_cut']:
                 alerts.append('误差尺度高于开发集第 75 百分位，建议优先实测。')
             if hi>np.log10(1500/molwt):
                 alerts.append('区间上界对应极高浓度，勿将其直接用于配液。')
-            result[j]=dict(input=str(smiles[j]),canonical=smis[i],mode=mode,device=self.device,
+            result[j]=dict(input=str(smiles[j]),canonical=smis[i],mode='compact' if compact else mode,device=self.device,
                   logS=center,lower90=lo,upper90=hi,molar_mass=molwt,mol_L=10.**center,
                   mg_L=10.**center*molwt*1000,max_tanimoto=float(mx[i]),in_training=in_fit,
                   known_scaffold=known,scaffold=scafs[i],forcefield=fields[i],conformer_seed=seeds[i],
                   warnings=alerts,components={k:float(v) for k,v in zip(meta['weights'],values[i])},
-                  model_version='1.1' if updated else '1.0',
+                  model_version=self.version if updated else '1.0',
                   neighbors=[dict(smiles=bank[t]['smiles'],logS=float(bank[t]['logS']),
                                   source=bank[t].get('source','AqSolDBc'),
                                   tanimoto=float(sim[i,t]),line=int(bank[t]['lines'].split('|')[0])) for t in top])
+            if latest:
+                result[j]['transfer_weight']=float(output['gate'][i])
+                if not compact:
+                    result[j]['parent_logS']=float(output['old'][i]@np.asarray(list(meta['weights'].values())))
+                result[j]['calibration_group']='transfer' if output['source_margin'][i]>=0 else 'legacy'
+                if result[j]['calibration_group']=='transfer':
+                    alerts.append('该结构较接近新增药物化学样本，部分参考值来自近中性缓冲液。')
+                for item,idx in zip(result[j]['neighbors'],top):
+                    ref=bank[idx]
+                    if ref.get('source')=='ChEMBL 37':
+                        item.update(activity_ids=ref['lines'],assays=ref['assays'],pH=ref['ph'] or None,channel=ref['channel'])
+                    if item['logS']>np.log10(1500/Descriptors.MolWt(Chem.MolFromSmiles(item['smiles']))):
+                        item['unit_review']=True
+                if any(nb.get('unit_review') for nb in result[j]['neighbors']):
+                    alerts.append('近邻表含需复核单位的极高浓度值。')
         return result
 
     def predict(self,smiles,mode='precision'):

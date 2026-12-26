@@ -1,0 +1,25 @@
+{
+  "engine": "Python 3.12.10 UTF-8 SVG",
+  "data": {
+    "paired.csv": "028f06d7d62802c6384be1bee8b469901395ba890fb4d8a0457f741b2f819a44",
+    "paired.json": "7c0f7fb9e664f405364ecf267a3d67e6e8c1fdac50a725657c5b6c17f5b2c4ec"
+  },
+  "figures": {
+    "comparison": "5062049105466ed5815f51036b1f08bbefc275d33ad2693268bb37b7bd864ee7",
+    "recent": "b59f82a23be6fede725d0e21985be14c86f497c129f6746e3442f2d85c8a5e84"
+  },
+  "paired": "Complete recent panel, n=1718, matched limits, identity line, no data smoothing",
+  "comparison": "1.2 MAE minus 1.1 MAE, scaffold-paired percentile interval, B=10000, seed 20261226. No pooling.",
+  "units": "log10 mol/L",
+  "selection": "Same accepted structures for both checkpoints. 3D failures in geometry.csv.",
+  "panels": {
+    "recent": "ChEMBL 新论文",
+    "az": "AZ 缓冲液",
+    "water": "新增纯水",
+    "epa_test": "EPA S2",
+    "aq_test": "AqSolDBc",
+    "aq_ochem": "OChem",
+    "aq_bigsol": "BigSolDB 2.1",
+    "aq_cbio": "SolCbio3"
+  }
+}

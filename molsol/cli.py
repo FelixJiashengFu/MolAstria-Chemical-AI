@@ -18,7 +18,8 @@ def sheet_safe(v):
 
 FIELDS=['id','input','canonical','model_version','mode','device','logS','lower90','upper90','mol_L','mg_L',
         'molar_mass','max_tanimoto','in_training','known_scaffold','scaffold','forcefield',
-        'conformer_seed','nearest_smiles','nearest_logS','nearest_source','nearest_line','warnings','error','message']
+        'conformer_seed','parent_logS','transfer_weight','calibration_group','nearest_smiles','nearest_logS','nearest_source','nearest_line',
+        'nearest_activity_ids','nearest_assays','nearest_pH','nearest_unit_review','warnings','error','message']
 
 def write_csv(path,ids,rows):
     with Path(path).open('x',encoding='utf-8-sig',newline='') as f:
@@ -28,7 +29,9 @@ def write_csv(path,ids,rows):
             nearest=r.get('neighbors',[{}])[0]
             row={k:r.get(k,'') for k in FIELDS}
             row.update(id=i,warnings=' '.join(r.get('warnings',[])),nearest_smiles=nearest.get('smiles',''),
-                       nearest_source=nearest.get('source',''),nearest_line=nearest.get('line',''),
+                       nearest_source=nearest.get('source',''),nearest_line='' if 'activity_ids' in nearest else nearest.get('line',''),
+                       nearest_activity_ids=nearest.get('activity_ids',''),nearest_assays=nearest.get('assays',''),
+                       nearest_pH=nearest.get('pH',''),nearest_unit_review=nearest.get('unit_review',''),
                        nearest_logS=nearest.get('logS',''))
             writer.writerow({k:sheet_safe(val) for k,val in row.items()})
 
@@ -40,14 +43,17 @@ def main():
     grp.add_argument('--csv',type=Path)
     p.add_argument('--out',type=Path,help='Create a new CSV, never overwrite an existing file')
     p.add_argument('--device',choices=['auto','cpu','cuda','mps'],default='auto')
-    p.add_argument('--mode',choices=['fast','precision'],default='precision')
-    p.add_argument('--original',action='store_true',help='Use the v1.0 checkpoint before continuation')
+    p.add_argument('--mode',choices=['fast','compact','precision'],default='precision')
+    revisions=p.add_mutually_exclusive_group()
+    revisions.add_argument('--original',action='store_true',help='Use the v1.0 checkpoint before continuation')
+    revisions.add_argument('--version',choices=['1.0','1.1','1.2'],default='1.2',help='Precision checkpoint. Fast mode always uses 1.0.')
     args=p.parse_args()
+    if args.mode=='compact' and (args.version!='1.2' or args.original):p.error('轻量模式仅适用于 1.2。')
     if args.out and args.out.exists():p.error('输出文件已存在，请另选名称。')
     try:
         pairs=read_csv(args.csv) if args.csv else list(enumerate(args.smiles,1))
         from .predict import Predictor
-        model=Predictor(args.device,continuation=not args.original)
+        model=Predictor(args.device,continuation='1.0' if args.original or args.mode=='fast' else args.version)
         ids,smi=zip(*pairs)
         rows=model.predict_many(smi,args.mode)
         errors=sum('error' in r for r in rows)

@@ -1,233 +1,125 @@
-# MolAstria Chemical AI
+# MolAstria Chemical AI · 1.2
 
-**[简体中文](README.zh-CN.md)** · [Apple Silicon guide](docs/APPLE.md) · [Model on Hugging Face](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI) · [Parameters](docs/parameters/inventory.json) · [Training](docs/TRAINING.md) · [Evaluation](docs/EVALUATION.md) · [Attribution](ATTRIBUTION.md)
+[简体中文](README.zh-CN.md) · [GitHub release](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/tag/v1.2.0) · [Model weights](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI/tree/v1.2.0) · [Parameter atlas](docs/parameters/README.md) · [Apple Silicon](docs/APPLE.md) · [Credits](ATTRIBUTION.md)
 
-MolAstria estimates **aqueous solubility near room temperature** from a single SMILES string. It returns the predicted concentration, a calibrated prediction interval, the three closest measured references and a breakdown of the ensemble. Run it locally through Python, the CLI or a Chinese desktop app.
+Estimate near-room-temperature **aqueous solubility** from a SMILES string, locally. Each prediction includes log₁₀(S / (mol·L⁻¹)), mol/L, mg/L, a nominal 90% prediction interval and experimental measurements for similar structures. The Python API and JSON return three neighbors. The CSV export includes the closest neighbor.
 
-**Release 1.1** continues the 1.0 precision checkpoint. On 605 held-out EPA structures, mean absolute error fell from **0.819 to 0.765 logS**. For the 250 molecules with scaffolds absent from fitting, MAE was **0.875**. A one-unit error in logS means a tenfold concentration error.
+**Version 1.2** continues the 1.1 checkpoints on 9,628 additional molecules from ChEMBL 37. On 1,718 held-out structures from publications dated 2023 onward, mean absolute error fell from 0.874 to **0.685 logS**. The gain varies by endpoint. On SolCbio3, an intrinsic-solubility panel, error increased from 0.732 to 0.805. The 1.1 model remains selectable.
 
-[Run locally](#run-locally) · [Architecture](#architecture) · [Fusion layers](#fusion-layers) · [Parameter inventory](#parameter-inventory) · [Worked prediction](#worked-prediction) · [Training](#training-and-continuation) · [Evaluation](#evaluation) · [Limits](#scope-and-limitations)
+![Paired MAE changes on eight panels with 95% scaffold bootstrap intervals. Error decreased on three new panels, increased on SolCbio3 and showed no clear change on the other four.](docs/figures/validation-1.2-en.png)
 
 ## Run locally
 
-Use a fresh **Python 3.12** environment. The download takes **530.43 MiB** across 34 assets, plus the Python dependencies. The script downloads from a [fixed revision](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI/tree/c2c478ba80786e6db2f58e948cabc28afb2074fc) without a token and checks every byte count and SHA-256 against [model-files.json](model-files.json). Predictions run offline after setup.
+Use a clean Python 3.12 environment with a PyTorch build matching your system. For a source checkout run
 
 ```bash
-git clone https://github.com/FelixJiashengFu/MolAstria-Chemical-AI.git
+git clone --branch v1.2.0 https://github.com/FelixJiashengFu/MolAstria-Chemical-AI.git
 cd MolAstria-Chemical-AI
 python -m pip install -r requirements.txt
 python download_model.py
+python verify.py
 python smoke_test.py
-python -m molsol.cli --smiles "O=c1ccc2ccccc2o1"
+python -m molsol.cli --mode compact --smiles "O=c1ccc2ccccc2o1"
 ```
 
-The tested system used Windows x64, an RTX 2080, PyTorch 2.13.0 with CUDA 12.6 and RDKit 2026.09.1. For that setup substitute [requirements-win.txt](requirements-win.txt). On **Apple Silicon Macs (macOS 14+, arm64)**, use [requirements-macos-arm64.txt](requirements-macos-arm64.txt) or run `./macos/setup_mac.sh` to set up `.venv`, verify the models and build `dist/MolAstria.app`; see [Apple platform guide](docs/APPLE.md) for verified M2 benchmarks, Metal/MPS routing and limitations. Linux remains unverified. Startup checks the exact RDKit version and feature order. The smoke test covers the precision and fast results for coumarin and rejection of a salt.
+The GitHub release ZIP already includes the model files. Extract it into a fresh folder, install the Python dependencies and skip the download step. To check an existing installation without accessing the network, run `python download_model.py --check`.
 
-| Route | How to select | Use case | Coumarin logS |
-|---|---|---|---:|
-| Precision 1.1 | Default | Four branches with one 3D conformer | −1.841 |
-| Fast 1.0 | `--mode fast --device cpu` | Batches without conformer generation | −2.001 |
-| Precision 1.0 | `--original` | Comparison with the parent model | −1.903 |
+The 43 model files occupy about 595 MiB. The SHA-256 manifest checks all checkpoints, the labeled reference tables and calibration files. Set `MOLASTRIA_MODEL_DIR` to use a custom location. The default is `.models/` for GitHub and the repository root for a full Hugging Face snapshot. No account is needed to download the public model.
 
 ```python
 from molsol.predict import Predictor
 
-model = Predictor(device="auto")
-result = model.predict("O=c1ccc2ccccc2o1", mode="precision")
-if "error" in result:
-    raise ValueError(result["message"])
-print(result["logS"], result["lower90"], result["upper90"])
-print(result["mg_L"], result["components"], result["warnings"])
+model = Predictor(device="auto", continuation="1.2")
+row = model.predict("O=c1ccc2ccccc2o1", mode="compact")
+if "error" in row:
+    raise ValueError(row["message"])
+print(row["logS"], row["lower90"], row["upper90"])
+print(row["neighbors"][0], row["warnings"])
 ```
 
-<details>
-<summary><b>CSV, desktop app, device selection and common errors</b></summary>
+| Mode | What runs | Coumarin logS |
+|---|---|---:|
+| `--mode compact` | 1.2 trees, spatial kernel and fusion networks, separately calibrated | −1.620 |
+| `--mode precision` | All four 1.2 branches, with the 1.1 prediction for comparison | −1.795 |
+| `--version 1.1` | Original 1.1 precision path | −1.841 |
+| `--version 1.0` or `--original` | Original 1.0 precision path | See the parent record |
+| `--mode fast` | 1.0 2D model, without conformer generation | −2.001 |
+
+Start with **compact** on CPU. The default precision path evaluates both reference contexts and may take minutes. Its CPU implementation splits independent feature groups, rows and attention queries while retaining every training key and value. GPU and bounded CPU predictions agreed to within 0.00001 logS on 11 checked inputs. In a local RTX 2080 run, a repeated compact batch of six took about 0.47 s. Performance depends on hardware, input and warm-up.
 
 ```bash
-python -m molsol.cli --mode fast --device cpu --csv examples.csv --out estimates.csv
-python -m molsol.cli --original --smiles "O=c1ccc2ccccc2o1"
-python download_model.py --check
+python -m molsol.cli --mode compact --csv examples.csv --out estimates.csv
+python -m molsol.cli --version 1.1 --smiles "O=c1ccc2ccccc2o1"
+python smoke_test.py --full
 ```
 
-- Use the [example CSV](examples.csv) as a template. UTF-8 input needs `SMILES` and may include `id`. Results keep input order and add estimates, units, interval endpoints, domain flags and nearest-reference information. Existing output files are protected. Exit 2 indicates at least one invalid record. See [CLI schema](molsol/cli.py).
-- Install `PySide6-Essentials==6.12.1` for the optional desktop app. Run `python -m molsol.desktop` in a graphical session. This dependency is already in the Windows list.
-- Reuse a predictor with `model.predict_many(smiles, mode="fast")`. Set `continuation=False` on initialization to compare original precision outputs. Queries are chunked at 48, with Monroe sub-batches up to 24. Auto selects CUDA only above 4 GiB of reported free VRAM, with PyTorch's allocator limited to 64% of total VRAM. On Apple Silicon, `auto` defaults to CPU (tuned thread count) for latency and numerical parity; explicit `--device mps` runs CheMeleon, Monroe, fusion and fast-mode neural layers on Metal while keeping TabICLv2 on CPU (see [docs/APPLE.md](docs/APPLE.md)). If you run out of memory, retry explicitly on CPU or reduce the number of queries. CPU precision inference can be slow.
-- A `3d_failed` result means geometry preparation failed or did not converge. Fast mode is a separate 2D estimate. A `multiple_fragments` or `net_charge` error calls for checking the intended chemical form. Removing counterions or changing charge can change the measured endpoint.
+Use a CSV with a `SMILES` column and optional `id`. Choose a new output filename. Status 2 indicates a partial batch with at least one rejected row. `in_training` reports a connectivity match. A matching fingerprint alone does not establish identity. For ChEMBL references use `nearest_activity_ids` and `nearest_assays`. `parent_logS` is the precision 1.1 result returned alongside precision 1.2.
 
-</details>
+### Desktop
+
+For the Chinese desktop interface, install `PySide6-Essentials==6.12.1` and run `python -m molsol.desktop`. Windows users can use the [pinned environment](requirements-win.txt) and the bundled launchers after creating a local `.venv`. The [Apple Silicon setup](docs/APPLE.md) retains the macOS launcher and explicit Metal option. In MPS mode both TabICL contexts stay on CPU. The 1.2 numerics were tested on Windows CPU and CUDA. The native Mac build was not retested for 1.2.
+
+For the Windows CUDA environment, run the following in the extracted app folder or source checkout. In a source checkout, also run the downloader from that environment.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-win.txt
+```
+
+![Chinese desktop interface showing a saved coumarin example, interval, device selector and three similar measured structures.](docs/figures/desktop-1.2.png)
 
 ## Architecture
 
-Each branch receives the same canonical molecule. The branches differ in **what they compare**. The tree path tests descriptor and substructure thresholds, the kernel path compares the molecule with fitted structures, the neural path learns corrections to a property trend, and TabICLv2 conditions on labeled examples. All four predict logS.
+One canonical molecule supplies 121 RDKit descriptors, 2,048 Morgan bits, a 2,048-dimensional CheMeleon graph vector and a 720-dimensional Monroe conformer embedding. The point estimate combines four outputs in log space.
 
-![Four-branch architecture with feature widths, weights, separate calibration and nearest-neighbor lookup](docs/figures/architecture-en.png)
-
-| Branch and source | Input for one molecule | How it produces one estimate | Outer weight |
-|---|---|---|---:|
-| [Hybrid trees](second/engine.py) | 121 descriptors + 414 Morgan bits | Average two continued CatBoost regressors, 1,190 and 960 trees | 0.1763940513 |
-| [Spatial kernel](molsol/kernel.py) | 121 descriptors, 2,048 Morgan bits, 720 Monroe channels | Linear mean plus a kernel expansion over 6,096 references | 0.2535309256 |
-| [Fusion](molsol/fusion.py) + [gate](second/continue_train.py) | 121 + 2,048 + 720 = 2,889 | Mean of eight shared-weight members for each of two seeds | 0.2414075127 |
-| [TabICLv2](second/engine.py) | 37 descriptors + 24 + 24 principal components = 85 | Mean prediction across 16 transformed inference views of one checkpoint | 0.3286675104 |
-
-**What changed in 1.1.** The four coefficients stayed fixed. The two networks, trained with different seeds, resumed from 1.0 with a zero-initialized correction. The trees retained their original prefixes, the kernel system absorbed new rows, and TabICLv2 received a larger context. This makes it possible to compare the effects of each update while holding the outer mixture constant.
-
-### Two graph encoders
-
-![Coumarin through the 2D directed-bond network and the 3D GRIT encoder](docs/figures/encoders-en.png)
-
-| Symbol | Representation | Construction |
-|---|---|---|
-| D | 121 floats | 94 RDKit descriptors, 15 SMARTS counts and 12 derived features |
-| B | 2,048 bits | Binary radius-2 Morgan fingerprint without chirality, packed in 256 bytes |
-| H | 2,048 floats | CheMeleon. Project 72 atom + 14 bond features, apply five shared updates excluding the reverse edge, then mean-pool atom states |
-| R | 720 floats | Monroe. Explicit hydrogens, one force-field conformer, 16-step random walks, 32 radial bases, ten 10-head GRIT layers and graph pooling |
-
-The atom counts differ because Monroe adds explicit hydrogens. Geometry uses ETKDGv3 seeds 2026 and 2027, then distance-geometry retries 2028 and 2029 if needed. The force field is MMFF94s, with UFF when parameters are unavailable. [Encoder internals and tensor shapes](docs/ENCODERS.md) · [Ordered feature dictionary](docs/parameters/features.csv)
-
-### Trees, kernels and context
-
-- **Trees.** A bit must occur in at least 50 original fit structures to enter the 535-column matrix. The two seeds are 7 and 71, with maximum depths 6 and 8. Each regressor gained 240 trees. Actual depths vary. The 2,150 prediction trees have 320,808 leaf slots in total. The independent error-scale model adds 160 depth-4 trees.
-- **Kernel.** The mean uses an intercept, MolLogP, MolWt, rotatable bonds and aromatic fraction. The kernel adds a constant, Morgan Tanimoto similarity and linear plus rational-quadratic terms on standardized descriptors, the graph embedding and ten selected physical features. The original 4,923 rows use a diagonal penalty of 0.15 and the 1,173 additions use 0.23. A Schur complement updates the coefficients while holding the fitted transforms and mean fixed. [Full equations](docs/TRAINING.md)
-- **Context.** A separate 24-component PCA projection compresses each graph representation. TabICLv2 operates on a 6,096 × 85 reference matrix, its labels and the query. It has three column blocks, three row blocks and twelve in-context blocks, all with eight heads. Four 128-dimensional row tokens form a 512-dimensional vector. The checkpoint's 999 quantiles support the branch prediction. The published interval comes from a separate calibration step.
-
-## Fusion layers
-
-![Two parallel paths inside the neural fusion branch, showing parameter counts, gating and member pooling](docs/figures/fusion-en.png)
-
-A single seed model shares three weight matrices among eight members. For member $j$, each layer takes the form
-
-$$
-z'_j = r_j \odot W(\ell_j \odot z_j) + b_j .
-$$
-
-The input and output multipliers and bias vary by member. The shared matrix carries most of the parameters. With input width $i$ and output width $o$, this gives $io + 8(i + 2o)$ scalars for one layer. SiLU and dropout follow each projection. Dropout is off at inference.
-
-| One seed | Dimensions | Parameters |
+| Branch | 1.2 computation | Outer weight |
 |---|---|---:|
-| Shared layer 1 | 2,889 → 256, dropout 0.18 | 766,792 |
-| Shared layer 2 | 256 → 192, dropout 0.15 | 54,272 |
-| Shared layer 3 | 192 → 128, dropout 0.10 | 28,160 |
-| Member readouts | 8 × (128 weights + bias) | 1,032 |
-| **Parent network** | 8 scalar outputs, plus a fixed linear trend | **850,256** |
-| Descriptor and geometry projections | 121 → 80 and 720 → 80 | 9,760 + 57,680 |
-| Gate | 160 → 80, sigmoid | 12,880 |
-| Correction | 80 → 32 → 1, dropout 0.15 | 2,592 + 33 |
-| **Added parameters** | One correction broadcast to eight outputs | **82,945** |
-| **Continued network** | One per seed, 97 and 347 | **933,201** |
+| CatBoost | Mean of two continued ensembles with 5,140 and 4,910 trees. Each takes 121 descriptors and 414 fingerprint bits. | 0.176394 |
+| Spatial kernel | Fixed physical trend and 15,724 updated dual coefficients. The joint kernel uses Tanimoto similarity plus linear and rational-quadratic terms. | 0.253531 |
+| Gated fusion | Two continued networks with eight shared-weight members each. Input width 2,889, then 256 → 192 → 128. | 0.241408 |
+| TabICLv2 | 37 descriptors plus two sets of 24 principal components. Eight inference views over 15,724 labeled rows. | 0.328668 |
 
-The trunk consumes standardized, clipped D, H and R with block gains 2.5, 0.58 and 1. The adapter uses D and R before those gains. For projected vectors $a,b$ the gate computes $g=\sigma(W_g[a,b]+b_g)$ and mixes $a\odot g + b\odot(1-g)$. A scalar readout $u$ supplies $3\tanh(u/3)$ to every member. Its output layer starts at zero, preserving the parent function at initialization. The bound applies to the correction alone. The trunk can still change during fine-tuning.
+The development search selected full transfer, so `transfer_weight` is 1. The structural classifier selects the interval calibration group only. It does not predict confidence. Compact mode renormalizes the first three coefficients and has its own calibration. The 1.0 fast model is unchanged.
 
-## Parameter inventory
+### Parameter inventory
 
-**97,766,990 neural parameters** participate in the 1.1 precision path. Of these, **1,866,402** belong to the two fusion networks optimized during continuation. The other 95,900,588 belong to fixed pretrained networks. This count excludes buffers, unused upstream heads, tree splits and leaves, kernel coefficients, projection matrices and reference rows.
+The two updated fusion networks account for **1,866,402** trainable parameters. The graph encoders and TabICLv2 weights remained frozen. Precision uses 97,766,990 neural parameters for its 1.2 point estimate. Counting the two additional 1.1 networks evaluated for comparison raises the unique total per call to 99,633,392. This excludes buffers, trees, kernel coefficients and labeled context data.
 
-| Neural module | Precision 1.1 | Precision 1.0 | Fast 1.0 |
-|---|---:|---:|---:|
-| Frozen CheMeleon | 8,714,240 | 8,714,240 | 8,714,240 |
-| Monroe encoder | 58,641,357 | 58,641,357 | — |
-| TabICLv2 | 28,544,991 | 28,544,991 | — |
-| Two fusion networks | 1,866,402 | 1,700,512 | — |
-| Four frozen-feature readouts | — | — | 1,772,780 |
-| Separately fine-tuned residual network | — | — | 9,157,435 |
-| **Total per route** | **97,766,990** | **97,601,100** | **19,644,455** |
+[Tensor shapes](docs/parameters/tensors.csv) · [Array dimensions](docs/parameters/arrays.csv) · [Tree inventory](docs/parameters/trees.csv) · [Features](docs/parameters/features.csv) · [Morgan bits](docs/parameters/morgan.csv) · [Per-layer updates](results/network_change.csv) · [Exact configuration](docs/parameters/inventory.json)
 
-Fast mode keeps five 1.0 branches. Their weights are 0.293610 for hybrid trees, 0.111390 for residual trees, 0.401917 for the 2D kernel, 0.060491 for the frozen-feature readouts and 0.132592 for the fine-tuned residual graph model. It skips 3D geometry, Monroe and TabICLv2.
+### Worked prediction
 
-| Inspect the actual release | Contents |
-|---|---|
-| [Inventory JSON](docs/parameters/inventory.json) | Checkpoint configs, per-route totals, CatBoost metadata, full-precision weights and interval constants |
-| [987 tensor entries](docs/parameters/tensors.csv) | File, key, shape, dtype, scalar count and role, including buffers and unused heads |
-| [40 array entries](docs/parameters/arrays.csv) | Kernel, PCA, normalization and reference matrix shapes with small coefficient vectors |
-| [5,810 trees](docs/parameters/trees.csv) | Per-tree depth, leaf slots and training stage across **all** stored ensembles |
-| [121 features](docs/parameters/features.csv) · [414 fingerprint bits](docs/parameters/morgan.csv) | Zero-based feature ordering, SMARTS, branch membership and bit indices |
-| [36 epochs × 2 runs](docs/parameters/continuation.csv) | Original development traces and selected checkpoints |
+For coumarin, the four estimates are −2.043, −1.521, −1.415 and −2.152 logS. Their weighted sum is **−1.795**, about 16.0 mmol/L. The interval spans **−3.319 to −0.271** logS. Its width illustrates why a screening estimate needs experimental confirmation. Inspect the [forward trace](docs/parameters/coumarin-1.2.json) or run `python tools/trace_prediction.py`.
 
-The [inventory guide](docs/parameters/README.md) maps every checkpoint to its role. Verify the inventories locally after downloading the assets. Use a new directory outside the checkout to export all scalar values of a checkpoint. The same tool can export a CatBoost file as JSON with thresholds and leaf values or unpack a NumPy archive.
+## Training and evaluation
 
-```bash
-python tools/inspect_release.py
-python tools/inspect_release.py --export tuned/gated_97.pt ../gated-97-values
-python tools/inspect_release.py --export tuned/hybrid_7.cbm ../hybrid-7-values
-```
+After structure and protocol checks, 9,851 additional measurements yielded 9,628 new fitting structures. They joined 4,923 AqSolDBc and 1,173 EPA S1 records. No historical holdout gained a new training match by connectivity. The fresh panels were also checked against stereo-stripped canonical tautomers. Prior unseen scaffolds were protected.
 
-## Worked prediction
+The fusion training loaded both 1.1 checkpoints exactly, reset AdamW and replayed the historical labels alongside new observations. The selected run used epoch 36 of 62. The outer weights stayed fixed. Selection used 260 EPA and 1,428 ChEMBL development structures. A further 219 and 1,429, respectively, calibrated intervals. Development data were used for model selection and should not be read as blind performance.
 
-![Coumarin with a predicted logS of −1.841 and nominal interval from −3.294 to −0.388](coumarin-en.png)
+| Panel | n | 1.1 MAE | 1.2 MAE | Compact MAE | 1.2 coverage |
+|---|---:|---:|---:|---:|---:|
+| Recent papers | 1,718 | 0.8741 | 0.6850 | 0.6921 | 89.6% |
+| AstraZeneca | 1,582 | 0.8200 | 0.6470 | 0.6482 | 90.3% |
+| New pure water | 53 | 0.9911 | 0.8829 | 0.9024 | 79.2% |
+| EPA S2 | 605 | 0.7650 | 0.7697 | 0.7758 | 87.3% |
+| AqSolDBc | 483 | 0.5973 | 0.5976 | 0.5952 | 93.8% |
+| OChem | 968 | 0.8355 | 0.8319 | 0.8494 | 85.6% |
+| BigSolDB 2.1 | 373 | 0.8924 | 0.8619 | 0.8755 | 83.4% |
+| SolCbio3 | 874 | 0.7318 | 0.8049 | 0.8155 | 82.3% |
 
-For coumarin, `O=c1ccc2ccccc2o1`, the reference bank contains the scaffold but no identical connectivity. The saved [example output](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI/blob/c2c478ba80786e6db2f58e948cabc28afb2074fc/results/example.json) lets you trace the point prediction.
+The primary panel has 1,674 unseen-scaffold molecules. On this subset MAE changed from 0.873 to 0.686. Across all 1,718, the paired 95% interval for the MAE change was [−0.231, −0.149] by scaffold and [−0.254, −0.126] by document. Errors above two log units fell from 116 to 56. The final R² was only 0.116. A predictor fixed at the new training median scored 0.760 MAE.
 
-| Branch | Estimate in logS | Weighted term |
-|---|---:|---:|
-| Hybrid trees | −2.224083 | −0.392315 |
-| Spatial kernel | −1.583517 | −0.401471 |
-| Fusion | −1.309369 | −0.316091 |
-| TabICLv2 | −2.224866 | −0.731241 |
-| **Sum of weighted terms** | | **−1.841118** |
+**Important limitations.** In a post-hoc group of 80 molecules with measured logS ≤ −6, 1.2 overestimated all 80. MAE increased from 1.286 to 1.774. The pure-water check included only 53 molecules, with 42 covered by the nominal 90% interval. No clear overall improvement was demonstrated on EPA S2. For intrinsic solubility, 1.1 performed better on the SolCbio3 comparison. Do not infer a uniform improvement across chemical space.
 
-Combining in log space gives a weighted geometric mean of the concentrations. Here $10^{-1.841118}$ mol/L is about **14.4 mmol/L** or **2,107 mg/L** at 146.145 g/mol. These are model estimates.
+Only the recent literature, AstraZeneca and new pure-water panels are new holdouts for this update. Dates are publication years. The upstream encoders may have seen some structures. Panels may overlap, so results are reported separately. Twenty-one of 15,859 candidate structures failed 3D processing, including two recent holdouts. Both versions were scored on the same eligible molecules. Bootstrap intervals use 10,000 paired scaffold resamples.
 
-<details>
-<summary><b>Trace the gate and all 16 member outputs</b></summary>
+[Methods and evaluation](docs/CONTINUATION-1.2.md) · [Results](results/metrics.csv) · [Paired statistics](results/paired.json) · [Compact scores](results/compact.csv) · [Calibration](results/calibration.json) · [Training source](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/tree/main/research) · [Parameter checks](results/parameters.json)
 
-These values come from a [separate forward trace](docs/parameters/coumarin.json). The first column of predictions uses the updated 1.1 trunk with its correction removed. That trunk has changed since the 1.0 checkpoint.
+## Scope and data
 
-| Seed | Updated trunk mean | Shared correction | Mean over 8 corrected outputs |
-|---:|---:|---:|---:|
-| 97 | −1.610832 | +0.453158 | −1.157674 |
-| 347 | −1.527673 | +0.066610 | −1.461063 |
+Supply one net-neutral carbon-containing molecule with 3–70 heavy atoms. Supported elements are H, B, C, N, O, F, Si, P, S, Cl, Br and I. Isotopes, radicals, salts and mixtures are excluded. Compact and precision require a converged 3D conformer. A SMILES string cannot specify experimental pH, solid form or temperature. Of the new fit structures, 7,696 had buffer or pH annotations and 1,932 had an aqueous description without those annotations.
 
-Averaging the last column gives −1.309369 for the fusion branch. With all other computations fixed, the correction shifts this molecule's final estimate by about +0.062738 logS. This arithmetic difference measures neither causal importance nor accuracy gain.
+The distribution includes **15,724 labeled inference references**. ChEMBL-derived tables use [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Review [data and model credits](ATTRIBUTION.md) before reuse. Raw source workbooks, per-molecule holdout tables and private caches are excluded.
 
-Run `python tools/trace_prediction.py` to inspect tensor shapes, all member outputs, both tree estimates, the kernel expansion and the interval calculation. Floating-point reductions can change the last digits across devices.
-
-</details>
-
-### Why the interval is wide
-
-The [scale model](molsol/stack.py) uses 15 chemical descriptors, maximum Tanimoto similarity, the combined estimate, and the unweighted population standard deviation and range of the four predictions. It blends its output $g$ with the original precision stack's out-of-fold MAE.
-
-$$
-s = \operatorname{clip}(0.7g + 0.3\times0.6204340843, 0.25, 1.8), \qquad I_{90}=[\hat y-qs,\hat y+qs].
-$$
-
-The 219 calibration structures span 106 groups. The larger of the molecule-level and scaffold-weighted multipliers is $q=\max(2.218964,2.436738)$. For coumarin, $s=0.596191$ and the half-width is 1.452763 log units. The implied concentration range is roughly **0.51 to 409 mmol/L**. That is why reporting a single concentration to several decimal places would be misleading.
-
-## Training and continuation
-
-![Two 36-epoch runs with selected checkpoints at 20 and 34. The other three branches remained fixed during this comparison.](docs/figures/continuation-en.png)
-
-1. **Parent fit.** Of 8,047 AqSolDBc entries, 5,942 passed the structure rules. Allocate 4,923 to fitting, 536 to calibration and 483 to the internal test. Fit the outer weights using five-fold predictions on 1,652 molecules, keeping 3,271 common-scaffold or acyclic examples as training background.
-2. **New labels.** Filter 10,207 EPA entries to 2,478 unique eligible connectivity keys. Reserve 605 S2 structures for testing. S1 contributes 1,173 usable learning cases, 260 development cases and 219 calibration cases. Set aside 220 protected structures and one case lacking force-field parameters.
-3. **Continue.** Warm-start both fusion networks with a fresh AdamW optimizer. Each of 12 steps per epoch uses new cases and 128 replay cases. The loss combines new-case SmoothL1, replay SmoothL1 weighted by 0.62, and a parent-retention penalty weighted by 0.28. Choose the checkpoint minimizing development MAE + 0.2 × RMSE. The gated run selected epoch 34 of 36.
-4. **Lock.** Freeze the point predictor before interval calibration and S2 scoring. Development results influence selection. The paired test gives the release comparison.
-
-The [training appendix](docs/TRAINING.md) specifies the split algorithm, optimization schedules, normalization, residual penalties, kernel update equations, model-selection objective and quantile rules. This repository ships an inference implementation. Exact end-to-end retraining also needs the original training pipeline, data and fold-level artifacts.
-
-## Evaluation
-
-| Same 605 EPA S2 molecules | 1.0 precision | 1.1 precision |
-|---|---:|---:|
-| MAE in logS | 0.819 | **0.765** |
-| RMSE in logS | 1.170 | **1.119** |
-| R² | 0.701 | **0.727** |
-| MAE on 250 molecules with unseen scaffolds | 0.923 | **0.875** |
-| Within a factor of 10 | 430 | 452 |
-| Covered by the nominal 90% interval | 88.9% | 88.9% |
-| Errors above a factor of 100 | 46 | 47 |
-
-![Paired MAE changes across six overlapping subsets, with 95 percent scaffold bootstrap intervals](docs/figures/paired-en.png)
-
-**What improved.** 344 of 605 errors fell. Overall MAE dropped 6.59%, with a paired difference of −0.054 logS and a 95% interval of [−0.076, −0.024]. Coverage on unseen scaffolds was 87.6%. Extreme errors persisted.
-
-**What the ablation supports.** Updating only the original fusion branch gave 0.80087 MAE with plain fine-tuning and 0.79581 with the gate. After updating the other three branches, the same comparison was **0.76514 versus 0.76495**. That small gap does not justify attributing the full improvement to gating.
-
-[Split audit and worked failure case](docs/EVALUATION.md) · [All paired metrics](results/comparison.json) · [Legacy-panel checks](results/retention.json)
-
-## Scope and limitations
-
-- Supply one carbon-containing molecule with net charge zero, 3–70 heavy atoms and elements from H, B, C, N, O, F, Si, P, S, Cl, Br and I. Salts, mixtures, isotope labels and radicals fall outside scope.
-- The model cannot resolve pH, temperature, crystal form or the ionization equilibrium for a particular experiment. More than 75% of the original EPA compilation lacks temperature metadata. Distinct connectivity does not guarantee independent laboratory provenance or absence from pretraining.
-- `in_training` uses connectivity, `known_scaffold` uses the nonchiral Murcko scaffold, and `max_tanimoto` uses fingerprint overlap. A fingerprint match of 1 can occur for different molecules. Neighbor labels provide context. The nearest label is never substituted for the prediction.
-- Use experimental measurements to confirm decisions that depend on exact concentrations. The nominal interval is a population calibration target. A single molecule can fall far outside it.
-
-The [Hugging Face snapshot](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI) includes the 6,096 labeled references and fitted arrays. GitHub contains the inference code, checksums and aggregate evidence. Consult [credits and upstream terms](ATTRIBUTION.md) before redistribution.
+**Earlier technical material** · [1.1 encoders](docs/ENCODERS.md) · [1.1 training](docs/TRAINING.md) · [1.1 evaluation](docs/EVALUATION.md) · [1.1 model](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI/tree/v1.1)

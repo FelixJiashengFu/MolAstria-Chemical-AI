@@ -1,10 +1,10 @@
 {
-  "revision": "c2c478ba80786e6db2f58e948cabc28afb2074fc",
-  "asset_bytes": 556194671,
+  "revision": "v1.2.0",
+  "asset_bytes": 624055234,
   "counts": {
-    "tensor_rows": 987,
-    "array_rows": 40,
-    "tree_rows": 5810,
+    "tensor_rows": 1041,
+    "array_rows": 48,
+    "tree_rows": 16080,
     "descriptor_rows": 121,
     "selected_bits": 414
   },
@@ -39,6 +39,48 @@
         "artifacts/head_173.pt"
       ],
       "parameters": 19644455
+    },
+    "precision_1.2_point": {
+      "files": [
+        "pretrained/chemeleon_mp.pt",
+        "vendor/monroe_src/checkpoints/default/weights.pt",
+        "pretrained/tabicl-regressor-v2-20260212.ckpt",
+        "v12/long/gated_97.pt",
+        "v12/long/gated_347.pt"
+      ],
+      "parameters": 97766990
+    },
+    "compact_1.2_point": {
+      "files": [
+        "pretrained/chemeleon_mp.pt",
+        "vendor/monroe_src/checkpoints/default/weights.pt",
+        "v12/long/gated_97.pt",
+        "v12/long/gated_347.pt"
+      ],
+      "parameters": 69221999
+    },
+    "precision_1.2_call": {
+      "files": [
+        "pretrained/chemeleon_mp.pt",
+        "vendor/monroe_src/checkpoints/default/weights.pt",
+        "pretrained/tabicl-regressor-v2-20260212.ckpt",
+        "tuned/gated_97.pt",
+        "tuned/gated_347.pt",
+        "v12/long/gated_97.pt",
+        "v12/long/gated_347.pt"
+      ],
+      "parameters": 99633392
+    },
+    "compact_1.2_call": {
+      "files": [
+        "pretrained/chemeleon_mp.pt",
+        "vendor/monroe_src/checkpoints/default/weights.pt",
+        "tuned/gated_97.pt",
+        "tuned/gated_347.pt",
+        "v12/long/gated_97.pt",
+        "v12/long/gated_347.pt"
+      ],
+      "parameters": 71088401
     }
   },
   "checkpoints": {
@@ -81,6 +123,14 @@
       "parameter": 933201
     },
     "tuned/gated_97.pt": {
+      "buffer": 5783,
+      "parameter": 933201
+    },
+    "v12/long/gated_347.pt": {
+      "buffer": 5783,
+      "parameter": 933201
+    },
+    "v12/long/gated_97.pt": {
       "buffer": 5783,
       "parameter": 933201
     },
@@ -593,6 +643,186 @@
         "bootstrap_type": "MVS",
         "max_leaves": 256
       }
+    },
+    "v12/hybrid_7.cbm": {
+      "features": 535,
+      "trees": 5140,
+      "leaves": 328736,
+      "depth_histogram": {
+        "3": 2,
+        "4": 1,
+        "5": 2,
+        "6": 5135
+      },
+      "split_levels": 30830,
+      "scale": 1.0,
+      "bias": -3.1230111122131348,
+      "model_metadata": {
+        "nan_mode": "Min",
+        "eval_metric": "RMSE",
+        "iterations": 3000,
+        "sampling_frequency": "PerTree",
+        "leaf_estimation_method": "Newton",
+        "random_score_type": "NormalWithModelSizeDecrease",
+        "grow_policy": "SymmetricTree",
+        "penalties_coefficient": 1,
+        "boosting_type": "Plain",
+        "model_shrink_mode": "Constant",
+        "feature_border_type": "GreedyLogSum",
+        "bayesian_matrix_reg": 0.1000000015,
+        "eval_fraction": 0,
+        "force_unit_auto_pair_weights": false,
+        "l2_leaf_reg": 7,
+        "random_strength": 1,
+        "rsm": 0.6499999762,
+        "boost_from_average": false,
+        "model_size_reg": 0.5,
+        "pool_metainfo_options": {
+          "tags": {}
+        },
+        "subsample": 0.8000000119,
+        "use_best_model": false,
+        "random_seed": 12007,
+        "depth": 6,
+        "posterior_sampling": false,
+        "border_count": 254,
+        "classes_count": 0,
+        "auto_class_weights": "None",
+        "sparse_features_conflict_fraction": 0,
+        "leaf_estimation_backtracking": "AnyImprovement",
+        "best_model_min_trees": 1,
+        "model_shrink_rate": 0,
+        "min_data_in_leaf": 1,
+        "loss_function": "RMSE",
+        "learning_rate": 0.03999999911,
+        "score_function": "Cosine",
+        "task_type": "CPU",
+        "leaf_estimation_iterations": 1,
+        "bootstrap_type": "MVS",
+        "max_leaves": 64
+      }
+    },
+    "v12/hybrid_71.cbm": {
+      "features": 535,
+      "trees": 4910,
+      "leaves": 1254992,
+      "depth_histogram": {
+        "4": 3,
+        "5": 3,
+        "6": 1,
+        "7": 3,
+        "8": 4900
+      },
+      "split_levels": 39254,
+      "scale": 1.0,
+      "bias": -3.1230111122131348,
+      "model_metadata": {
+        "nan_mode": "Min",
+        "eval_metric": "RMSE",
+        "iterations": 3000,
+        "sampling_frequency": "PerTree",
+        "leaf_estimation_method": "Newton",
+        "random_score_type": "NormalWithModelSizeDecrease",
+        "grow_policy": "SymmetricTree",
+        "penalties_coefficient": 1,
+        "boosting_type": "Plain",
+        "model_shrink_mode": "Constant",
+        "feature_border_type": "GreedyLogSum",
+        "bayesian_matrix_reg": 0.1000000015,
+        "eval_fraction": 0,
+        "force_unit_auto_pair_weights": false,
+        "l2_leaf_reg": 7,
+        "random_strength": 1,
+        "rsm": 0.6499999762,
+        "boost_from_average": false,
+        "model_size_reg": 0.5,
+        "pool_metainfo_options": {
+          "tags": {}
+        },
+        "subsample": 0.8000000119,
+        "use_best_model": false,
+        "random_seed": 12071,
+        "depth": 8,
+        "posterior_sampling": false,
+        "border_count": 254,
+        "classes_count": 0,
+        "auto_class_weights": "None",
+        "sparse_features_conflict_fraction": 0,
+        "leaf_estimation_backtracking": "AnyImprovement",
+        "best_model_min_trees": 1,
+        "model_shrink_rate": 0,
+        "min_data_in_leaf": 1,
+        "loss_function": "RMSE",
+        "learning_rate": 0.03999999911,
+        "score_function": "Cosine",
+        "task_type": "CPU",
+        "leaf_estimation_iterations": 1,
+        "bootstrap_type": "MVS",
+        "max_leaves": 256
+      }
+    },
+    "v12/structure.cbm": {
+      "features": 85,
+      "trees": 220,
+      "leaves": 7040,
+      "depth_histogram": {
+        "5": 220
+      },
+      "split_levels": 1100,
+      "scale": 1.0,
+      "bias": 0.0,
+      "model_metadata": {
+        "nan_mode": "Min",
+        "eval_metric": "Logloss",
+        "iterations": 220,
+        "sampling_frequency": "PerTree",
+        "leaf_estimation_method": "Newton",
+        "random_score_type": "NormalWithModelSizeDecrease",
+        "grow_policy": "SymmetricTree",
+        "penalties_coefficient": 1,
+        "boosting_type": "Plain",
+        "model_shrink_mode": "Constant",
+        "feature_border_type": "GreedyLogSum",
+        "bayesian_matrix_reg": 0.1000000015,
+        "eval_fraction": 0,
+        "force_unit_auto_pair_weights": false,
+        "l2_leaf_reg": 7,
+        "random_strength": 1,
+        "rsm": 1,
+        "boost_from_average": false,
+        "model_size_reg": 0.5,
+        "pool_metainfo_options": {
+          "tags": {}
+        },
+        "subsample": 0.8000000119,
+        "use_best_model": false,
+        "class_names": [
+          0,
+          1
+        ],
+        "random_seed": 1226,
+        "depth": 5,
+        "posterior_sampling": false,
+        "border_count": 254,
+        "class_weights": [
+          1.579396367,
+          1
+        ],
+        "classes_count": 0,
+        "auto_class_weights": "Balanced",
+        "sparse_features_conflict_fraction": 0,
+        "leaf_estimation_backtracking": "AnyImprovement",
+        "best_model_min_trees": 1,
+        "model_shrink_rate": 0,
+        "min_data_in_leaf": 1,
+        "loss_function": "Logloss",
+        "learning_rate": 0.06599999964,
+        "score_function": "Cosine",
+        "task_type": "CPU",
+        "leaf_estimation_iterations": 10,
+        "bootstrap_type": "MVS",
+        "max_leaves": 32
+      }
     }
   },
   "base_modes": {
@@ -746,5 +976,85 @@
     },
     "selected_epoch": 34,
     "effective_training_count": 6096
+  },
+  "continuation_1_2": {
+    "version": "1.2",
+    "target": "log10(mol/L)",
+    "parent": "8594b8ec7ed593d5043a0052ba1a0e2391aed3852e84de31802bb02858198f9e",
+    "config": {
+      "original_kernel": "original",
+      "extended_kernel": "joint",
+      "networks": [
+        "long"
+      ],
+      "gate": {
+        "slope": 0.0,
+        "analog": 0.0,
+        "offset": 0.0,
+        "floor": 1.0
+      },
+      "estimators": 8
+    },
+    "weights": {
+      "hybrid": 0.17639405126122673,
+      "spatial": 0.2535309256349393,
+      "fusion": 0.24140751269708474,
+      "tab3d": 0.32866751040674924
+    },
+    "risk_cut": 0.6677516014695195,
+    "quantiles": {
+      "legacy": {
+        "n": 253,
+        "scaffolds": 105,
+        "molecular": 2.6744168143342972,
+        "scaffold": 2.649629266551949,
+        "selected": 2.6744168143342972,
+        "source_counts": {
+          "epa_cal": 191,
+          "cal": 62
+        }
+      },
+      "transfer": {
+        "n": 1395,
+        "scaffolds": 835,
+        "molecular": 1.9405869230508348,
+        "scaffold": 1.9151438406009231,
+        "selected": 1.9405869230508348,
+        "source_counts": {
+          "epa_cal": 28,
+          "cal": 1367
+        }
+      }
+    },
+    "sha256": {
+      "extension.npz": "311e7642d032ac29dacb3c1310427fd251548fb13876306d40f0c15421eb48d5",
+      "hybrid_7.cbm": "d4e7d86c1515ccdf0b3715dc72f6e36ecd0f960b718e0fb290c2adbcd5e59738",
+      "hybrid_71.cbm": "16158080f69e39d02617144ff0a951b1290a333d3b4711339b0d7a1409df14c2",
+      "kernel_joint.npz": "8b507b8a90c9147d9f2eb306582a51e72bdbfe35598f7c082748501905fc8170",
+      "long/gated_347.pt": "8677cbbb3cdbcf91ebe820fd5a980cab1882b5938bf369ed9eae2999f5be1a56",
+      "long/gated_97.pt": "d1c82d0370efdc638455dc3b3c729beb769c3871a98c399c1ab9e6a60745e21e",
+      "records.csv": "7c959779117e1cf78e7a80c8b29981001b00d687691ce38fd3b83e558a0a11e6",
+      "structure.cbm": "5589b3036a506315c83965ab7fcf07623399391921d87f8c351a55cb34079a3e"
+    },
+    "compact_quantiles": {
+      "legacy": {
+        "n": 253,
+        "scaffolds": 105,
+        "molecular": 2.85939493744715,
+        "scaffold": 2.81020694045835,
+        "selected": 2.85939493744715
+      },
+      "transfer": {
+        "n": 1395,
+        "scaffolds": 835,
+        "molecular": 1.9677134606430595,
+        "scaffold": 1.9259190090716067,
+        "selected": 1.9677134606430595
+      }
+    },
+    "compact_risk_cut": 0.6667397390462609,
+    "n_train": 15724,
+    "old_count": 6096,
+    "calibration_count": 1648
   }
 }

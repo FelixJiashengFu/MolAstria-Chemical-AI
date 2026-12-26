@@ -8,15 +8,17 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 _OVERRIDE = os.environ.get("MOLASTRIA_MODEL_DIR")
-DEST = Path(_OVERRIDE).expanduser().resolve() if _OVERRIDE else HERE / ".models"
+_HUB_LAYOUT = (HERE / "artifacts/model.json").is_file()
+DEST = Path(_OVERRIDE).expanduser().resolve() if _OVERRIDE else (HERE if _HUB_LAYOUT else HERE / ".models")
 REPO = "felixfufu723/MolAstria-Chemical-AI"
-REVISION = "c2c478ba80786e6db2f58e948cabc28afb2074fc"
+REVISION = "v1.2.0"
+PINNED_COMMIT = "561adccd4e93e15c5922af9166a3f1219ee9c8ea"
 
 
 def inspect_files():
     manifest = json.loads((HERE / "model-files.json").read_text(encoding="utf-8"))
     wrong = []
-    if not _OVERRIDE and (DEST.is_symlink() or DEST.resolve().parent != HERE):
+    if not (_OVERRIDE or _HUB_LAYOUT) and (DEST.is_symlink() or DEST.resolve().parent != HERE):
         raise ValueError("Expected a local .models directory")
     for name, record in manifest.items():
         path = DEST / name
@@ -39,7 +41,7 @@ def main():
     if missing and not args.check:
         from huggingface_hub import snapshot_download
         print(f"Downloading {len(missing)} pinned model files to {DEST}", flush=True)
-        snapshot_download(repo_id=REPO, repo_type="model", revision=REVISION,
+        snapshot_download(repo_id=REPO, repo_type="model", revision=PINNED_COMMIT,
                           endpoint="https://huggingface.co", token=False,
                           local_dir=DEST, allow_patterns=missing, max_workers=4,
                           force_download=True, etag_timeout=35)

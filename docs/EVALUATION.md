@@ -1,5 +1,7 @@
 # MolAstria 1.1 evaluation
 
+> This appendix documents the 1.1 parent. See [1.2 methods and validation](CONTINUATION-1.2.md) for the current version.
+
 [English guide](../README.md) · [简体中文指南](../README.zh-CN.md) · [中文评估](EVALUATION.zh-CN.md) · [Data and model credits](../ATTRIBUTION.md)
 
 **What changed for a molecule the model had never seen during fitting?** On 605 held-out EPA structures, precision mode reduced mean absolute error (MAE) by **6.59%**. The absolute error fell for 344 molecules. Errors exceeding a factor of 100 in concentration rose from 46 to 47. The update improves average screening performance, but large individual misses remain possible.

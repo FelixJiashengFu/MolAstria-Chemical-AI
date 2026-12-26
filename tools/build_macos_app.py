@@ -97,7 +97,9 @@ export HF_HUB_DISABLE_TELEMETRY=1
 
 REPO_ROOT={root_q}
 PY={py_q}
-MODEL_DIR="${{MOLASTRIA_MODEL_DIR:-$REPO_ROOT/.models}}"
+DEFAULT_DIR="$REPO_ROOT/.models"
+if [[ -f "$REPO_ROOT/artifacts/model.json" ]]; then DEFAULT_DIR="$REPO_ROOT"; fi
+MODEL_DIR="${{MOLASTRIA_MODEL_DIR:-$DEFAULT_DIR}}"
 
 alert() {{
   /usr/bin/osascript -e "display alert \\"MolAstria Chemical AI\\" message \\"$1\\" as critical" >/dev/null 2>&1 || true
@@ -108,7 +110,7 @@ if [[ ! -x "$PY" ]]; then
   exit 1
 fi
 
-if [[ ! -f "$MODEL_DIR/results/example.json" ]]; then
+if [[ ! -f "$MODEL_DIR/v12/model.json" ]]; then
   alert "未找到模型权重：$MODEL_DIR。请先运行 python download_model.py。"
   exit 1
 fi
