@@ -134,5 +134,41 @@
   "vendor/monroe_src/checkpoints/default/weights.pt": {
     "size": 300057823,
     "sha256": "df996e8e98b12a3cda5fe5acbef3e1e9a4ea31946d3736461cd07e53a5bf205a"
+  },
+  "v12/extension.npz": {
+    "size": 31436574,
+    "sha256": "311e7642d032ac29dacb3c1310427fd251548fb13876306d40f0c15421eb48d5"
+  },
+  "v12/hybrid_7.cbm": {
+    "size": 5770264,
+    "sha256": "d4e7d86c1515ccdf0b3715dc72f6e36ecd0f960b718e0fb290c2adbcd5e59738"
+  },
+  "v12/hybrid_71.cbm": {
+    "size": 20659744,
+    "sha256": "16158080f69e39d02617144ff0a951b1290a333d3b4711339b0d7a1409df14c2"
+  },
+  "v12/kernel_joint.npz": {
+    "size": 252338,
+    "sha256": "8b507b8a90c9147d9f2eb306582a51e72bdbfe35598f7c082748501905fc8170"
+  },
+  "v12/long/gated_347.pt": {
+    "size": 3764308,
+    "sha256": "8677cbbb3cdbcf91ebe820fd5a980cab1882b5938bf369ed9eae2999f5be1a56"
+  },
+  "v12/long/gated_97.pt": {
+    "size": 3764275,
+    "sha256": "d1c82d0370efdc638455dc3b3c729beb769c3871a98c399c1ab9e6a60745e21e"
+  },
+  "v12/model.json": {
+    "size": 2408,
+    "sha256": "979c3b8a7ea6b014a5bd905c5d13b281bd7f3bf2caa6f103a5729491be73cf12"
+  },
+  "v12/records.csv": {
+    "size": 2068628,
+    "sha256": "7c959779117e1cf78e7a80c8b29981001b00d687691ce38fd3b83e558a0a11e6"
+  },
+  "v12/structure.cbm": {
+    "size": 142024,
+    "sha256": "5589b3036a506315c83965ab7fcf07623399391921d87f8c351a55cb34079a3e"
   }
 }

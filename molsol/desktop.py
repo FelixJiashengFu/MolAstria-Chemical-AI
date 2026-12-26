@@ -18,7 +18,7 @@ MUTED='#4b6469'
 PAPER='#f2f5f4'
 EXAMPLES={'香豆素':'O=c1ccc2ccccc2o1','咖啡因':'Cn1c(=O)c2c(ncn2C)n(C)c1=O',
           '环辛烷':'C1CCCCCCC1','香草醛':'COc1cc(C=O)ccc1O'}
-NOTE='续训版的区间以 90% 为目标，EPA 留出集实测覆盖率为 88.9%。单个分子的误差可能更大。'
+NOTE='1.2 可能高估极难溶分子的溶解度。目标覆盖率为 90%。仅用 CPU 时推荐轻量模式。'
 STYLE="""
 QWidget {{color:#142f36; font-family:{fonts};font-size:14px;}}
 QWidget#page,QScrollArea{{background:#f2f5f4;border:none;}}
@@ -173,7 +173,9 @@ class Neighbor(QWidget):
         self.pic.setPixmap(draw(self.s,84,47,self.devicePixelRatioF()))
         self.smiles.setToolTip(self.s)
         self.elide()
-        self.origin.setText(f"{d.get('source','AqSolDBc')}  ·  第 {d['line']} 行")
+        ref=f"测量 ID {d['line']}" if 'activity_ids' in d else f"第 {d['line']} 行"
+        self.origin.setText(f"{d.get('source','AqSolDBc')}  ·  {ref}"+('  ·  需复核' if d.get('unit_review') else ''))
+        self.origin.setToolTip(d.get('assays','')+('   pH '+str(d['pH']) if d.get('pH') else ''))
         self.sim.setText(f"{d['tanimoto']:.3f}")
         self.measurement.setText(f"{d['logS']:.2f}")
 
@@ -203,7 +205,7 @@ class Window(QMainWindow):
         top.addWidget(text('Chemical AI',16,TEAL,True))
         top.addSpacing(10);top.addWidget(text('水溶解度预测',16,MUTED))
         top.addStretch()
-        top.addWidget(text('本地离线  ·  v1.1',13,TEAL,True))
+        top.addWidget(text('本地离线  ·  v1.2',13,TEAL,True))
         self.report=button('续训对照报告',self.show_report)
         top.addWidget(self.report)
         layout.addLayout(top)
@@ -239,9 +241,11 @@ class Window(QMainWindow):
         form.addWidget(text('计算模式',14,INK,True))
         self.mode=QComboBox()
         self.mode.setAccessibleName('计算模式')
-        self.mode.addItem('精细   ·   1.1 续训权重','precision')
+        self.mode.addItem('精细   ·   1.2 续训权重','precision')
+        self.mode.addItem('对照   ·   1.1 上一版精细权重','previous')
         self.mode.addItem('快速   ·   1.0 二维分子图','fast')
         self.mode.addItem('对照   ·   1.0 续训前权重','original')
+        self.mode.insertItem(1,'轻量   ·   1.2 三维，不运行上下文回归','compact')
         form.addWidget(self.mode)
         dev_row=box(True,8)
         dev_row.addWidget(text('计算设备',13,MUTED))
@@ -258,7 +262,7 @@ class Window(QMainWindow):
         self.save_button=button('导出本条结果',self.save)
         opts.addWidget(self.batch_button);opts.addWidget(self.save_button)
         form.addLayout(opts)
-        form.addWidget(text('批量文件需含 SMILES 列，可选 id 列。\n精细模式使用 6,096 个拟合结构。',12,MUTED,wrap=True))
+        form.addWidget(text('批量文件需含 SMILES 列，可选 id 列。\n1.2 使用 15,724 个拟合结构。',12,MUTED,wrap=True))
         rhs=box(gap=11)
         body.addLayout(rhs,6)
         banner,hero=card('banner',6,18)
@@ -315,9 +319,10 @@ class Window(QMainWindow):
         self.structure_timer.timeout.connect(self.redraw)
         self.input.textChanged.connect(self.invalidate)
         self.mode.currentIndexChanged.connect(self.invalidate)
+        self.device_box.currentIndexChanged.connect(self.invalidate)
         self._build_menus()
         self.redraw()
-        self.display(load(MODEL_DIR/'results/example.json'),True)
+        self.display(load(ROOT/'results/example-1.2.json'),True)
         self.status.setText('正在显示已保存的香豆素示例。输入结构后按回车即可预测。')
 
     def _build_menus(self):
@@ -343,7 +348,8 @@ class Window(QMainWindow):
         act_run.triggered.connect(self.estimate)
         pred_menu.addAction(act_run)
         pred_menu.addSeparator()
-        for idx,label in enumerate(['精细 · 1.1 续训权重','快速 · 1.0 二维分子图','对照 · 1.0 续训前权重']):
+        for idx in range(self.mode.count()):
+            label=self.mode.itemText(idx)
             act=QAction(label,self)
             act.setShortcut(QKeySequence(f'Ctrl+{idx+1}'))
             act.triggered.connect(lambda checked=False,i=idx:self.mode.setCurrentIndex(i))
@@ -362,7 +368,7 @@ class Window(QMainWindow):
         from . import __version__
         QMessageBox.about(self,'关于 MolAstria Chemical AI',
             f'MolAstria Chemical AI v{__version__}\n\n'
-            '近室温水溶解度本地离线预测（4 分支集成 + 校准预测区间 + 近邻参照）。\n\n'
+            '近室温水溶解度本地离线预测（精细或轻量模式、校准预测区间与近邻参照）。\n\n'
             f'运行环境：{platform_summary()}\n'
             f'模型目录：{MODEL_DIR}\n\n'
             '提示：Apple Silicon 上自动模式默认使用 CPU 以避免 TabICLv2 的 MPS 减速与 AMP 数值漂移；'
@@ -414,14 +420,16 @@ class Window(QMainWindow):
         self.molar.setText(f"{r['mol_L']:.3g} mol/L")
         mg=r['mg_L']
         self.mass.setText((f"{float(f'{mg:.3g}'):,.0f}" if 1000<=mg<1e7 else f"{mg:.3g}")+' mg/L')
-        tag=('精细 1.1' if r.get('model_version')=='1.1' else '对照 1.0') if r['mode']=='precision' else '快速 1.0'
+        tag=('精细 1.2' if r.get('model_version')=='1.2' else '对照 '+r['model_version']) if r['mode']=='precision' else '快速 1.0'
+        if r['mode']=='compact':tag='轻量 1.2'
         dev_tag='MPS 混合' if (r['device']=='mps' and r['mode']=='precision') else r['device'].upper()
         self.which.setText('示例  ·  '+tag if example else tag+'  ·  '+dev_tag)
         self.bounds.setText(f"目标 90% 预测区间      {r['lower90']:.2f}  至  {r['upper90']:.2f}    logS")
         self.interval.values=(r['lower90'],r['logS'],r['upper90']);self.interval.update()
         same='训练集有相同连接结构' if r['in_training'] else '训练集无相同连接结构'
         scaf='无环分子' if r['scaffold']=='<acyclic>' else ('已见骨架' if r['known_scaffold'] else '新骨架')
-        self.flags.setText(same+'   ·   '+scaf)
+        comparison=f"   ·   1.1 预测 {r['parent_logS']:.2f}" if 'parent_logS' in r else ''
+        self.flags.setText(same+'   ·   '+scaf+comparison)
         self.caveat.setText(' '.join(r['warnings']) or '结构在模型支持范围内。请结合下方近邻和预测区间判断，实验条件不同可能导致偏差。')
         for item,n in zip(self.neighbors,r['neighbors']):item.fill(n)
         self.save_button.setEnabled(True)
@@ -450,16 +458,16 @@ class Window(QMainWindow):
 
     def process(self,pairs,mode,device_req,path):
         from .predict import Predictor
-        continued=mode=='precision'
-        if self.model is None or self.model.continuation!=continued or self._loaded_device!=device_req:
+        version={'precision':'1.2','compact':'1.2','previous':'1.1','original':'1.0','fast':'1.0'}[mode]
+        if self.model is None or self.model.version!=version or self._loaded_device!=device_req:
             self.model=None
             import gc
             gc.collect()
             empty_accelerator_cache()
-            self.model=Predictor(device=device_req,continuation=continued)
+            self.model=Predictor(device=device_req,continuation=version)
             self._loaded_device=device_req
         ids,smiles=zip(*pairs)
-        results=self.model.predict_many(smiles,'precision' if mode=='original' else mode)
+        results=self.model.predict_many(smiles,mode if mode in ('fast','compact') else 'precision')
         if path:
             write_csv(path,ids,results)
             return f'批量完成   ·   {len(results)} 条中 {sum("error" in r for r in results)} 条未预测。已保存至 {path}'
@@ -469,7 +477,7 @@ class Window(QMainWindow):
         if self.job:return
         self.error_msg=''
         self.set_busy(True)
-        self.status.setText(f'正在本地处理 {len(pairs)} 个结构。首次加载模型需要一些时间。')
+        self.status.setText(f'正在本地处理 {len(pairs)} 个结构。精细模式在 CPU 上可能需要数分钟。')
         self.job=self.pool.submit(self.process,pairs,self.mode.currentData(),self.device_box.currentData(),path)
         self.timer.start()
 
@@ -519,7 +527,7 @@ def main():
         if hasattr(hints,'setColorScheme') and hasattr(Qt,'ColorScheme'):
             hints.setColorScheme(Qt.ColorScheme.Light)
     app.setWindowIcon(QIcon(brand(128,2)))
-    if not (MODEL_DIR/'results/example.json').is_file():
+    if not (MODEL_DIR/'v12/model.json').is_file() or not (ROOT/'results/example-1.2.json').is_file():
         QMessageBox.warning(None,'MolAstria','请先在项目目录运行 python download_model.py')
         return 1
     window=Window()
