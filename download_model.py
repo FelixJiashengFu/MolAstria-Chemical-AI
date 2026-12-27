@@ -12,7 +12,7 @@ _HUB_LAYOUT = (HERE / "artifacts/model.json").is_file()
 DEST = Path(_OVERRIDE).expanduser().resolve() if _OVERRIDE else (HERE if _HUB_LAYOUT else HERE / ".models")
 REPO = "felixfufu723/MolAstria-Chemical-AI"
 REVISION = "v1.4.0"
-PINNED_COMMIT = REVISION
+PINNED_COMMIT = "01a597adeb0e7054911765d0d4db3d326ae5f64d"
 
 
 def model_manifest():
