@@ -1,8 +1,10 @@
 # MolAstria Chemical AI 1.4.0
 
+[GitHub 发行页](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/tag/v1.4.0) · [Windows 免安装版](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/download/v1.4.0/MolAstria-Chemical-AI-1.4.0-Windows-x64.zip) · [Python 图模型包](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/download/v1.4.0/MolAstria-Chemical-AI-1.4.0-Graph.zip) · [Python 完整包](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/download/v1.4.0/MolAstria-Chemical-AI-1.4.0-Full.zip) · [Hugging Face 权重](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI/tree/v1.4.0) · [下载验证报告](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/download/v1.4.0/MolAstria-Chemical-AI-1.4.0-validation.zh-CN.html)
+
 [English](README.md) · [离线验证报告](results/report-1.4.html) · [方法与局限](docs/METHODS-1.4.zh-CN.md) · [训练复现](research/v14/README.md) · [数据与许可](ATTRIBUTION.md) · [1.3 说明](README-1.3.zh-CN.md)
 
-输入一个净电荷为零的有机分子 SMILES，在本地估计水溶解度。1.4 增加了 pH 7.4 筛选、纯水温度曲线和文献水相选项。1.3 可作为对照。本地版本附带模型文件，预测时无需联网。
+输入一个净电荷为零的有机分子 SMILES，在本地估计水溶解度。1.4 增加了 pH 7.4 筛选、纯水温度曲线和文献水相选项。1.3 可作为对照。下载整包后可直接在本机离线预测。
 
 ![中文版桌面与六个常规终点](docs/figures/desktop-1.4.png)
 
@@ -10,7 +12,7 @@
 
 **Windows x64 免安装版** 完整解压后双击 `Open MolAstria.cmd`。内置 Python 和 NumPy，在 CPU 上计算。双击 `Check.cmd` 检查文件和离线预测。此包没有额外的 Windows 数字签名。独立的动态库、许可和对应源码位置见 [Windows 运行库说明](tools/portable/README.md)。
 
-**Python 图模型包和完整包** 需要 Python 3.12。图模型包使用 `requirements-graph.txt` 中的依赖，完整包也包含旧版 1.0–1.2 所用的权重。1.4 需要随包附带的 `.models/v14`、`.models/v13` 和图编码器。下载脚本只连接已发布的 1.3 基线，请保留本地 1.4 压缩包。桌面需要 PySide6-Essentials 6.12.1。
+**Python 图模型包和完整包** 需要 Python 3.12。图模型包使用 `requirements-graph.txt` 中的依赖，完整包也包含旧版 1.0–1.2 所用的权重。1.4 需要随包附带的 `.models/v14`、`.models/v13` 和图编码器。如果仅克隆了源码，请先执行 `python -m pip install huggingface-hub==2.8.0` 和 `python download_model.py`，即可从 [Hugging Face 1.4](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI/tree/v1.4.0) 匿名下载并校验所需权重。完整包已含全部 91 个模型文件。桌面需要 PySide6-Essentials 6.12.1。
 
 ```powershell
 python -m pip install -r requirements-graph.txt

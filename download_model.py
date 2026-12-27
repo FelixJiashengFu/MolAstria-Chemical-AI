@@ -1,4 +1,4 @@
-"""Verify 1.4 locally. Only the released 1.3 base is available for anonymous download."""
+"""Fetch and verify the parent and 1.4 inference assets from one public model revision."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -11,18 +11,29 @@ _OVERRIDE = os.environ.get("MOLASTRIA_MODEL_DIR")
 _HUB_LAYOUT = (HERE / "artifacts/model.json").is_file()
 DEST = Path(_OVERRIDE).expanduser().resolve() if _OVERRIDE else (HERE if _HUB_LAYOUT else HERE / ".models")
 REPO = "felixfufu723/MolAstria-Chemical-AI"
-REVISION = "v1.3.0"
-PINNED_COMMIT = "1333cd0cfc54e166c422128eac494e13b9842922"
+REVISION = "v1.4.0"
+PINNED_COMMIT = REVISION
+
+
+def model_manifest():
+    parent = json.loads((HERE / "model-files.json").read_text(encoding="utf-8"))
+    extension = json.loads((HERE / "model-files-1.4.json").read_text(encoding="utf-8"))
+    if len(parent) not in (30, 72) or len(extension) != 19 or parent.keys() & extension.keys():
+        raise ValueError("Unexpected 1.4 model inventory")
+    if any(not k.startswith("v14/") for k in extension):
+        raise ValueError("Invalid extension path")
+    return {**parent, **extension}
 
 
 def inspect_files():
-    manifest = json.loads((HERE / "model-files.json").read_text(encoding="utf-8"))
+    manifest = model_manifest()
     wrong = []
     if not (_OVERRIDE or _HUB_LAYOUT) and (DEST.is_symlink() or DEST.resolve().parent != HERE):
         raise ValueError("Expected a local .models directory")
     for name, record in manifest.items():
         path = DEST / name
-        if not path.resolve().is_relative_to(DEST.resolve()) or path.is_symlink():
+        if (Path(name).is_absolute() or any(s in name for s in ("..", "\\", "*", "?", "[", "]"))
+                or not path.resolve().is_relative_to(DEST.resolve()) or path.is_symlink()):
             raise ValueError("Unexpected path in model directory")
         if not path.is_file() or path.stat().st_size != record["size"]:
             wrong.append(name)
@@ -47,15 +58,9 @@ def main():
                           force_download=True, etag_timeout=35)
         missing = inspect_files()
     if missing:
-        print("Missing or invalid parent files: " + ", ".join(missing), file=sys.stderr)
+        print("Missing or invalid model files: " + ", ".join(missing), file=sys.stderr)
         return 1
-    from verify import check
-    try:
-        check(DEST.resolve(), json.loads((HERE / 'model-files-1.4.json').read_text(encoding='utf8')))
-    except (OSError,ValueError) as exc:
-        print(f"{exc}. Extract the local 1.4 model bundle for this revision. The pinned download contains the 1.3 base.",file=sys.stderr)
-        return 1
-    print("Parent and 1.4 model manifests verified.")
+    print(f"Verified {len(model_manifest())} model files for {REVISION}.")
     return 0
 
 

@@ -12,10 +12,16 @@ from download_model import inspect_files
 
 class ReleaseTest(unittest.TestCase):
     def test_public_revision_and_graph_inventory(self):
-        from download_model import REVISION
-        self.assertEqual(REVISION,'v1.3.0')
+        from download_model import REVISION, model_manifest
+        self.assertEqual(REVISION,'v1.4.0')
+        files=model_manifest()
+        self.assertEqual(len(files),91)
+        self.assertEqual(sum(k.startswith('v14/') for k in files),19)
         inv=json.loads((ROOT/'docs/parameters/inventory.json').read_text('utf8'))
         self.assertEqual(inv['revision'],REVISION)
+        self.assertEqual(inv['asset_bytes'],sum(v['size'] for v in files.values()))
+        self.assertEqual(inv['graph_1_4']['screen_parameters'],8194140)
+        self.assertEqual(len(inv['neural_modules']['screen_1.4_point']['files']),13)
         route=inv['neural_modules']['graph_1.3_call']
         self.assertEqual(len(route['files']),16)
         self.assertEqual(route['parameters'],19276355)

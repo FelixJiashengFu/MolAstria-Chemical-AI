@@ -1,12 +1,14 @@
 # MolAstria Chemical AI 1.4.0
 
+[GitHub release](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/tag/v1.4.0) · [Windows x64](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/download/v1.4.0/MolAstria-Chemical-AI-1.4.0-Windows-x64.zip) · [Graph Python](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/download/v1.4.0/MolAstria-Chemical-AI-1.4.0-Graph.zip) · [Full Python](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/download/v1.4.0/MolAstria-Chemical-AI-1.4.0-Full.zip) · [Hugging Face weights](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI/tree/v1.4.0) · [Download report](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/download/v1.4.0/MolAstria-Chemical-AI-1.4.0-validation.zh-CN.html)
+
 [简体中文](README.zh-CN.md) · [Interactive report in Chinese](results/report-1.4.html) · [Training and audit](research/v14/README.md) · [Model inventory](results/v14/inventory.json) · [Attribution](ATTRIBUTION.md) · [1.3 guide](README-1.3.md)
 
 Estimate aqueous solubility from SMILES on your own computer. Version 1.4 adds a pH 7.4 assay screen, water temperature trends and a separate view for literature measurements with unspecified buffer conditions. The 1.3 graph model remains available for comparison.
 
 ![Local Chinese desktop showing the six conventional endpoints](docs/figures/desktop-1.4.png)
 
-## Open the local snapshot
+## Install 1.4.0
 
 **Windows x64.** Extract the complete portable archive and open `Open MolAstria.cmd`. The CPU build includes an isolated Python runtime. Use `Check.cmd` to verify the files and run the offline tests. The Windows distribution is unsigned. [Runtime notices and corresponding library sources](tools/portable/README.md) cover the replaceable Qt, PySide6, Shiboken6 and Cairo libraries.
 
@@ -20,7 +22,7 @@ python smoke_test.py --device cpu
 python start_desktop.py
 ```
 
-This is a local 1.4 snapshot. Keep the included `.models/v14` directory alongside `.models/v13` and the encoder. `download_model.py` can restore the [published 1.3 parent](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI/tree/v1.3.0) only. The two manifests are [parent](model-files.json) and [1.4 extension](model-files-1.4.json). The application uses no network services during prediction.
+The packaged downloads include the weights. Keep the supplied `.models/v14` directory alongside `.models/v13` and the encoder. For a source checkout, run `python -m pip install huggingface-hub==2.8.0` and `python download_model.py` before verification. It downloads missing or changed assets from the [1.4 model snapshot](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI/tree/v1.4.0) without requiring an account. Use `python download_model.py --check` for an offline check. The two manifests are [parent](model-files.json) and [1.4 extension](model-files-1.4.json). The application uses no network services during prediction.
 
 ## Choose the right output
 

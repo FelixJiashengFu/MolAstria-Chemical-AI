@@ -71,5 +71,5 @@ def install(root,cache):
         'Qt, PySide6 and Shiboken6 are separate dynamically loaded libraries, available under LGPL v3.\n'
         'Library files are unmodified and replaceable. See LGPL-3.0.txt and GPL-3.0.txt.\n'
         'Corresponding upstream source: https://code.qt.io/cgit/qt/qtbase.git/ and https://code.qt.io/cgit/pyside/pyside-setup.git/ .\n'
-        'Corresponding sources and licenses: https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/download/v1.3.0/MolAstria-Chemical-AI-1.3.0-Library-Sources.zip\n',encoding='utf8')
+        'Corresponding sources and licenses: https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/download/v1.4.0/MolAstria-Chemical-AI-1.4.0-Library-Sources.zip\n',encoding='utf8')
 if __name__=='__main__':install(Path(sys.argv[1]).resolve(),Path(sys.argv[2]).resolve())

@@ -6,7 +6,7 @@ The Python client and the array version have different model-file hashes. Both i
 
 ## Third-party library sources and replacement
 
-The Windows runtime uses separate, dynamically loaded Qt Base, Qt SVG, PySide6 and Shiboken6 libraries from 6.12.1. [Source archives, notices and build instructions](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/download/v1.3.0/MolAstria-Chemical-AI-1.3.0-Library-Sources.zip) are available alongside the Windows download. The runtime includes LGPL v3 and GPL v3 texts. Cairo 1.18.6 sources and notices are included in the same source archive.
+The Windows runtime uses separate, dynamically loaded Qt Base, Qt SVG, PySide6 and Shiboken6 libraries from 6.12.1. [Source archives, notices and build instructions](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/download/v1.4.0/MolAstria-Chemical-AI-1.4.0-Library-Sources.zip) are available alongside the Windows download. The runtime includes LGPL v3 and GPL v3 texts. Cairo 1.18.6 sources and notices are included in the same source archive.
 
 You may replace those libraries with modified, compatible builds, and debug modifications to them. Close MolAstria and replace the corresponding files under `runtime/packages/PySide6` or `runtime/packages/shiboken6` in a working copy, preserving the Python 3.12 x64 ABI and plugin layout. Launch with `Open MolAstria.cmd`. The archive integrity checker will report changed files. It does not control startup.
 
