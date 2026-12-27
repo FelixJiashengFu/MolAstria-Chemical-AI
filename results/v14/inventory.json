@@ -1,0 +1,189 @@
+{
+  "additional_files": 19,
+  "bytes": 40512667,
+  "networks": {
+    "law1-diverse-982": {
+      "group": "continued",
+      "lineage": [
+        "finger-471",
+        "diverse-982",
+        "law1-diverse-982"
+      ],
+      "original": "0006f5ca41d2ba5e1fe6bfa4c39884c6805aa311dc837f976eee4b31809009ff",
+      "other_head_values": 645,
+      "path": "v14/law1-diverse-982.npz",
+      "screen_parameters": 752621,
+      "selected_epoch": 2,
+      "sha256": "384abbc944a349888abc0718fb186e256f738677f7ab4c587a39d65b6ab072f4",
+      "training_epochs": 21
+    },
+    "law1-low-147": {
+      "group": "continued",
+      "lineage": [
+        "polar-923",
+        "low-147",
+        "law1-low-147"
+      ],
+      "original": "629228ad4362e5930d610f8d3df215fe1cb17477ded881ebf860594de1670041",
+      "other_head_values": 645,
+      "path": "v14/law1-low-147.npz",
+      "screen_parameters": 678701,
+      "selected_epoch": 1,
+      "sha256": "e9a675cfb80d8820e756a6e1a1b27f4de93a4e855062cbc4c813fbecf412cb0b",
+      "training_epochs": 21
+    },
+    "law2-diverse-421": {
+      "group": "continued",
+      "lineage": [
+        "finger-471",
+        "diverse-421",
+        "law2-diverse-421"
+      ],
+      "original": "43da371f48547388e8be654404ccff514a5643e94866f2e8ad628bed968bccb5",
+      "other_head_values": 645,
+      "path": "v14/law2-diverse-421.npz",
+      "screen_parameters": 752621,
+      "selected_epoch": 5,
+      "sha256": "9384974dc530d8585dee811ec98b5bdff5ab470ccd528b74733069f4ad1c4b88",
+      "training_epochs": 21
+    },
+    "law2-finger-147": {
+      "group": "continued",
+      "lineage": [
+        "balance-137",
+        "finger-147",
+        "law2-finger-147"
+      ],
+      "original": "58d1e947eb0be0599786c07c1691849cb2ea96d0d3210a237c975d4e56e07053",
+      "other_head_values": 645,
+      "path": "v14/law2-finger-147.npz",
+      "screen_parameters": 752621,
+      "selected_epoch": 1,
+      "sha256": "7d9f1d2aebd7714d4ca2f6e8344ac1fadb24e216d172fcb6209ae832d2029162",
+      "training_epochs": 21
+    },
+    "law3-finger-982": {
+      "group": "continued",
+      "lineage": [
+        "balance-137",
+        "finger-982",
+        "law3-finger-982"
+      ],
+      "original": "a995780ecaa1502cfee311d7231b79fbffc532018194f8e7a28860fcde041298",
+      "other_head_values": 645,
+      "path": "v14/law3-finger-982.npz",
+      "screen_parameters": 752621,
+      "selected_epoch": 1,
+      "sha256": "a68d88582d71a4e9f5dc00617cf3302ad6aa4ba1d19bbaed128e3c23d8502ee6",
+      "training_epochs": 21
+    },
+    "law3-low-421": {
+      "group": "continued",
+      "lineage": [
+        "polar-923",
+        "low-421",
+        "law3-low-421"
+      ],
+      "original": "39391c01a84ca52cf499a498dad8763f773e1081e76930a72083fe7a6b8e9424",
+      "other_head_values": 645,
+      "path": "v14/law3-low-421.npz",
+      "screen_parameters": 678701,
+      "selected_epoch": 1,
+      "sha256": "5f3d437769272132ed8d1aee25b122f5781df31c396823444dffed4fe7fa1339",
+      "training_epochs": 21
+    },
+    "only192fp0-812": {
+      "group": "assay_only",
+      "lineage": [
+        "only192fp0-812"
+      ],
+      "original": "233f5eb00af3f0d96bb1f33d1814ec546e81c2dc002769c37af602b82e0afc54",
+      "other_head_values": 645,
+      "path": "v14/only192fp0-812.npz",
+      "screen_parameters": 502253,
+      "selected_epoch": 29,
+      "sha256": "2e812fb0adbc3b7fda0afd33c27474e75b48ba379f0bd5388351680b3c7b582c",
+      "training_epochs": 41
+    },
+    "only192fp1-127": {
+      "group": "assay_only",
+      "lineage": [
+        "only192fp1-127"
+      ],
+      "original": "70d8f0cc730afbf0c1cbb049b4bb9ef269ecd5c874a0e57e7b6e83bc0b43db14",
+      "other_head_values": 645,
+      "path": "v14/only192fp1-127.npz",
+      "screen_parameters": 570029,
+      "selected_epoch": 19,
+      "sha256": "da627bcdb0f2d2807c920cc9cc77063d99470772eacc4314dba6a3ee9ce2f122",
+      "training_epochs": 31
+    },
+    "only192fp1-74": {
+      "group": "assay_only",
+      "lineage": [
+        "only192fp1-74"
+      ],
+      "original": "d9e7d0cf1db666a05507f89a0ec90f951e648aa7a94372c9a891cfaeb212bbdc",
+      "other_head_values": 645,
+      "path": "v14/only192fp1-74.npz",
+      "screen_parameters": 570029,
+      "selected_epoch": 22,
+      "sha256": "7445b13ae5b16d0d2be31ada8f0630588599a7dbbdb6b9ea67ca6a18ad814a87",
+      "training_epochs": 34
+    },
+    "only256fp0-276": {
+      "group": "assay_only",
+      "lineage": [
+        "only256fp0-276"
+      ],
+      "original": "628e9b4b8f84da94e59adaff6362d598408559d5961b138af744a3090a5626a3",
+      "other_head_values": 645,
+      "path": "v14/only256fp0-276.npz",
+      "screen_parameters": 678701,
+      "selected_epoch": 14,
+      "sha256": "056974407a95e308854327013fb1408dd9edfec05ccc1a35585b14acad52af41",
+      "training_epochs": 26
+    },
+    "only256fp1-325": {
+      "group": "assay_only",
+      "lineage": [
+        "only256fp1-325"
+      ],
+      "original": "519711876a5a5d3cd62d30956f361e529ba518d15a47ec3cc70db8fbaf595092",
+      "other_head_values": 645,
+      "path": "v14/only256fp1-325.npz",
+      "screen_parameters": 752621,
+      "selected_epoch": 18,
+      "sha256": "0a9416805faf88278b6a528072709ee980941db01f5b69b30e3f8e5d1b1fe9dd",
+      "training_epochs": 30
+    },
+    "only256fp1-935": {
+      "group": "assay_only",
+      "lineage": [
+        "only256fp1-935"
+      ],
+      "original": "df03b3e9deee6965247e1dc99a04cde8c28a43b47cad7ea1afd2f7c8a734432b",
+      "other_head_values": 645,
+      "path": "v14/only256fp1-935.npz",
+      "screen_parameters": 752621,
+      "selected_epoch": 9,
+      "sha256": "acc85014a64a16be3753a11645adf824b317384f4e882a42f27d8232fefa9bc9",
+      "training_epochs": 25
+    }
+  },
+  "notes": "Weights and biases used to produce the ordinal logits and the response law. Counts omit frozen shared CheMeleon, BN statistics, auxiliary parent targets and non-neural components.",
+  "screen_parameters": 8194140,
+  "trees": {
+    "boost-center": {
+      "leaf_values": 82240,
+      "splits": 7710,
+      "trees": 1285
+    },
+    "route": {
+      "leaf_values": 39968,
+      "splits": 6245,
+      "trees": 1249
+    }
+  },
+  "version": "1.4.0"
+}

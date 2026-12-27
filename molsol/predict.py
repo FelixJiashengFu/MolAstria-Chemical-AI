@@ -45,15 +45,20 @@ class Predictor:
     def __init__(self,device='auto',continuation=True):
         import torch
         self.endpoint_model=None
-        if continuation=='1.3' or (continuation is True and not (ART/'model.json').is_file()
+        if continuation is True and not (ART/'model.json').is_file() and (MODEL_DIR/'v14/model.json').is_file():
+            continuation='1.4'
+        if continuation in ('1.3','1.4') or (continuation is True and not (ART/'model.json').is_file()
                                    and (MODEL_DIR/'v13/model.json').is_file()):
-            from .adaptive import EndpointPredictor
+            if continuation=='1.4':
+                from .revision import EndpointPredictor
+            else:
+                from .adaptive import EndpointPredictor
             self.endpoint_model=EndpointPredictor(device)
             self.device=self.endpoint_model.device
             self.tabicl_device=self.endpoint_model.tabicl_device
-            self.version='1.3'
+            self.version=self.endpoint_model.version
             self.continuation=True
-            self.meta=self.endpoint_model.model.meta
+            self.meta=(self.endpoint_model.extension.meta if self.version=='1.4' else self.endpoint_model.model.meta)
             return
         if not (ART/'model.json').is_file():
             raise FileNotFoundError('Legacy modes require the full application archive with 1.0–1.2 weights.')
@@ -72,7 +77,7 @@ class Predictor:
         self.ref=(ref['x'],np.unpackbits(ref['b'],axis=1),ref['h'])
         assert len(self.ref[0])==len(self.index)
         if continuation not in (True,False,'1.0','1.1','1.2'):
-            raise ValueError('Model version must be 1.0, 1.1, 1.2, or 1.3.')
+            raise ValueError('Model version must be 1.0, 1.1, 1.2, 1.3, or 1.4.')
         self.version=('1.2' if continuation else '1.0') if isinstance(continuation,bool) else continuation
         self.continuation=self.version!='1.0'
         self.ext=None
@@ -178,9 +183,9 @@ class Predictor:
 
     def predict_many(self,smiles,mode=None,*,endpoint='auto'):
         if self.endpoint_model is not None:
-            if mode not in (None,'graph'):raise ValueError('Version 1.3 uses graph mode.')
+            if mode not in (None,'graph'):raise ValueError('Versions 1.3 and 1.4 use graph mode.')
             return self.endpoint_model.predict_many(smiles,endpoint)
-        if endpoint!='auto':raise ValueError('Selectable endpoints require version 1.3.')
+        if endpoint!='auto':raise ValueError('Selectable endpoints require version 1.3 or 1.4.')
         if mode is None:mode='precision'
         from .graphs import graph
         from threadpoolctl import threadpool_limits
@@ -281,9 +286,24 @@ class Predictor:
         return self.predict_many([smiles],mode,endpoint=endpoint)[0]
 
     def profile(self,smiles):
-        if self.endpoint_model is None:raise ValueError('Profiles require version 1.3.')
+        if self.endpoint_model is None:raise ValueError('Profiles require version 1.3 or 1.4.')
         return self.endpoint_model.profile(smiles)
 
-    def predict_profiles(self,smiles):
-        if self.endpoint_model is None:raise ValueError('Profiles require version 1.3.')
-        return self.endpoint_model.predict_profiles(smiles)
+    def predict_profiles(self,smiles,endpoints=None):
+        if self.endpoint_model is None:raise ValueError('Profiles require version 1.3 or 1.4.')
+        return self.endpoint_model.predict_profiles(smiles,endpoints)
+
+    @classmethod
+    def latest(cls,device='auto'):
+        """Load 1.4 explicitly. The full distribution retains the legacy boolean constructor."""
+        return cls(device=device,continuation='1.4')
+
+    def screen74(self,smiles):
+        return self.predict(smiles,endpoint='screen74')
+
+    def temperature_many(self,smiles,temperatures,**kwargs):
+        if self.version!='1.4':raise ValueError('Temperature curves require version 1.4.')
+        return self.endpoint_model.temperature_many(smiles,temperatures,**kwargs)
+
+    def temperature(self,smiles,temperatures,**kwargs):
+        return self.temperature_many([smiles],temperatures,**kwargs)[0]

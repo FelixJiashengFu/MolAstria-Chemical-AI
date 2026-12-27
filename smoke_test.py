@@ -6,6 +6,17 @@ from molsol.predict import Predictor
 
 def run(full=False,device='auto'):
     from molsol.common import MODEL_DIR
+    latest=Predictor.latest(device=device)
+    reference=json.loads((Path(__file__).resolve().parent/'results/example-1.4.json').read_text('utf-8'))
+    api=latest.predict_profiles([reference['auto']['input']],tuple(reference))[0]
+    for ep,row in api.items():
+        fields=('p_ge_10_mg_L','q','q_lower90','q_upper90') if ep=='screen74' else ('logS','lower90','upper90')
+        if any(abs(row[k]-reference[ep][k])>.001 for k in fields):
+            raise RuntimeError('Unexpected 1.4 result for '+ep)
+    curve=latest.temperature('CCO',[25.,35.],reference_logs=-2.)
+    assert curve['points'][0]['delta_logS']==0. and curve['points'][1]['delta_logS']>0.
+    print('Graph 1.4, six estimates, thresholds and temperature passed.',flush=True)
+    del latest
     graph=Predictor(device=device,continuation='1.3')
     sol=graph.profile('O=c1ccc2ccccc2o1')
     ref13=json.loads((Path(__file__).resolve().parent/'results/example-1.3.json').read_text('utf-8'))

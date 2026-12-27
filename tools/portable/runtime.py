@@ -64,7 +64,7 @@ def install(root,cache):
         shutil.copyfile(cache/name,rt/name)
     (rt/'versions.json').write_text(json.dumps(dict(python='3.12.10',archive=RUNTIME_SHA,wheels=manifest),indent=2),encoding='utf8')
     (rt/'NOTICE.txt').write_text(
-        'MolAstria 1.3.0 Windows x64 runtime. This build is unsigned.\n'
+        'MolAstria 1.4.0 Windows x64 runtime. This build is unsigned.\n'
         'CPython 3.12.10, https://www.python.org/downloads/release/python-31210/ . See LICENSE.txt.\n'
         'The runtime contains a subset of the installed NumPy, RDKit, Pillow, PySide6 Essentials, Shiboken6 and threadpoolctl wheels.\n'
         'Version information is in versions.json and included license notices are in packages/*.dist-info.\n'

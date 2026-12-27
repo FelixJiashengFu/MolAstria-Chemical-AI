@@ -28,9 +28,33 @@ FIELDS=['id','input','canonical','model_version','mode','device','logS','lower90
         'melting_point_C','neutral_logP','gse_logS','assisted_logS','assisted_lower90','assisted_upper90',
         'assisted_mg_L','assisted_calibration_n','input_model','assisted_notes',
         'local_status','local_logS','local_lower90','local_upper90','local_n_offset','local_n_interval',
-        'local_offset','local_width_factor','local_interval_vs_target']
+        'local_offset','local_width_factor','local_interval_vs_target','transfer_shift','transfer_estimate']
+
+SCREEN_FIELDS=['id','input','canonical','model_version','endpoint','assay_id','medium','nominal_dose_uM','molar_mass',
+    'p_ge_1_mg_L','p_ge_10_mg_L','p_ge_30_mg_L','protocol_ceiling_mg_L','probability_n','probability_disagreement',
+    'response_index','q','q_lower90','q_upper90','clipped_uM','clipped_lower90_uM','clipped_upper90_uM',
+    'calibration_n','max_tanimoto','nearest_pubchem_cid','in_training','in_endpoint_fit','known_scaffold',
+    'device','warnings','error','message']
+CURVE_FIELDS=['id','input','canonical','model_version','endpoint','temperature_C','method','delta_logS','logS',
+    'lower90','upper90','mol_L','mg_L','molar_mass','anchor_supplied','reference_kind','reference_C','reference_logS',
+    'second_C','second_logS','slope','population_slope','calibration_n','in_temperature_fit','extreme','exploratory',
+    'device','warnings','error','message']
+
+def write_experiment_csv(path,ids,rows,fields):
+    with Path(path).open('x',encoding='utf-8-sig',newline='') as f:
+        writer=csv.DictWriter(f,fieldnames=fields)
+        writer.writeheader()
+        for i,row in zip(ids,rows,strict=True):
+            item=dict(row,id=i,warnings=' '.join(row.get('warnings',())))
+            for point in item.get('points',[{}]):
+                writer.writerow({k:sheet_safe(point.get(k,item.get(k,''))) for k in fields})
 
 def write_csv(path,ids,rows):
+    rows=list(rows)
+    kinds={r.get('endpoint') for r in rows}
+    if kinds=={'screen74'}:return write_experiment_csv(path,ids,rows,SCREEN_FIELDS)
+    if kinds=={'temperature'}:return write_experiment_csv(path,ids,rows,CURVE_FIELDS)
+    if kinds.intersection({'screen74','temperature'}):raise ValueError('请将筛选和温度结果分开导出。')
     with Path(path).open('x',encoding='utf-8-sig',newline='') as f:
         writer=csv.DictWriter(f,fieldnames=FIELDS)
         writer.writeheader()
@@ -64,8 +88,14 @@ def main():
     p.add_argument('--out',type=Path,help='Create a new CSV, never overwrite an existing file')
     p.add_argument('--device',choices=['auto','cpu','cuda','mps'],default='auto')
     p.add_argument('--mode',choices=['graph','fast','compact','precision'])
-    p.add_argument('--endpoint',choices=['auto','water','buffer','intrinsic','kinetic','all'],default='auto',
-                   help='Choose a 1.3 endpoint. all returns five rows for each molecule.')
+    p.add_argument('--endpoint',choices=['auto','water','literature','buffer','intrinsic','kinetic','all','screen74'],default='auto',
+                   help='all returns the conventional logS endpoints. screen74 requests the separate pH 7.4 screen.')
+    p.add_argument('--screen-74',action='store_true',help='Alias for --endpoint screen74')
+    p.add_argument('--temperature-c',type=float,nargs='+',help='Exploratory water curve at one or more temperatures from 10 to 60 C')
+    p.add_argument('--reference-c',type=float,help='Temperature of a measured reference, default 25 C')
+    p.add_argument('--reference-logs',type=float,help='Measured log10(mol/L) for a single molecule at the reference temperature')
+    p.add_argument('--second-c',type=float,help='Optional second measurement, at least 10 C from the first')
+    p.add_argument('--second-logs',type=float,help='Second measured log10(mol/L) under the same conditions')
     p.add_argument('--target-mg-l',type=float,help='Compare an interval with this positive screening threshold')
     p.add_argument('--calibration',type=Path,help='Local measured SMILES,observed_logS table for the chosen endpoint')
     p.add_argument('--ionization',choices=['acid','base'],help='Ideal monoprotic pH scenario, single molecule only')
@@ -76,16 +106,36 @@ def main():
     p.add_argument('--logp',type=float,help='Neutral octanol/water logP, not logD. Requires --mp-c.')
     revisions=p.add_mutually_exclusive_group()
     revisions.add_argument('--original',action='store_true',help='Use the v1.0 checkpoint before continuation')
-    revisions.add_argument('--version',choices=['1.0','1.1','1.2','1.3'],help='Default graph 1.3. Legacy fast mode uses 1.0.')
+    revisions.add_argument('--version',choices=['1.0','1.1','1.2','1.3','1.4'],help='Default graph 1.4. Legacy fast mode uses 1.0.')
     args=p.parse_args()
     if args.original:args.version='1.0'
-    if not args.mode:args.mode='graph' if args.version in (None,'1.3') else 'precision'
-    if args.version is None:args.version={'graph':'1.3','fast':'1.0'}.get(args.mode,'1.2')
-    if (args.mode=='graph')!=(args.version=='1.3'):p.error('1.3 使用 graph 模式，其他模式请指定旧版。')
+    if not args.mode:args.mode='graph' if args.version in (None,'1.3','1.4') else 'precision'
+    if args.version is None:args.version={'graph':'1.4','fast':'1.0'}.get(args.mode,'1.2')
+    if (args.mode=='graph')!=(args.version in ('1.3','1.4')):p.error('1.3 和 1.4 使用 graph 模式，其他模式请指定旧版。')
+    if args.screen_74:
+        if args.endpoint not in ('auto','screen74'):p.error('筛选任务不支持同时指定其他终点。')
+        args.endpoint='screen74'
+    curve=args.temperature_c is not None
+    if args.version!='1.4' and (args.endpoint in ('screen74','literature') or curve):
+        p.error('该功能需要 1.4 模型。')
+    if args.endpoint=='screen74' or curve:
+        if args.calibration or args.target_mg_l is not None:p.error('筛选和温度任务使用独立的校准与输出。')
+    if curve and args.endpoint not in ('auto','water'):p.error('温度曲线只适用于纯水趋势。')
+    references=any(v is not None for v in (args.reference_c,args.reference_logs,args.second_c,args.second_logs))
+    if references and (not curve or args.csv or len(args.smiles)!=1 or args.reference_logs is None):
+        p.error('每组实测参考值需要一个 SMILES、--temperature-c 和 --reference-logs。')
+    conditions_t=dict(reference_c=25. if args.reference_c is None else args.reference_c,
+                      reference_logs=args.reference_logs,second_c=args.second_c,second_logs=args.second_logs)
+    if curve:
+        from .temperature import check_temperatures,check_pair
+        try:
+            _,ref,obs=check_temperatures(args.temperature_c,conditions_t['reference_c'],args.reference_logs)
+            check_pair(ref,obs,args.second_c,args.second_logs)
+        except ValueError as e:p.error(str(e))
     if args.mode=='compact' and args.version!='1.2':p.error('轻量模式仅适用于 1.2。')
-    if args.mode!='graph' and args.endpoint!='auto':p.error('指定测量终点需要 1.3 graph 模式。')
+    if args.mode!='graph' and args.endpoint!='auto':p.error('指定测量终点需要 graph 模式。')
     if args.calibration and (args.mode!='graph' or args.endpoint=='all'):
-        p.error('本地校准需要选择一个 1.3 测量类型。')
+        p.error('本地校准需要选择一个常规测量类型。')
     if args.target_mg_l is not None and not (math.isfinite(args.target_mg_l) and args.target_mg_l>0):
         p.error('目标浓度必须是大于零的有限数。')
     use_ph=any(v is not None for v in (args.ionization,args.pka,args.ph,args.pka_span))
@@ -114,7 +164,9 @@ def main():
             from .local_calibration import LocalCalibration
             adapter=LocalCalibration.from_csv(args.calibration,model,args.endpoint)
         ids,smi=zip(*pairs)
-        if args.endpoint=='all':
+        if curve:
+            rows=model.temperature_many(smi,args.temperature_c,**conditions_t)
+        elif args.endpoint=='all':
             profiles=model.predict_profiles(smi)
             ids,rows=zip(*[(i,row) for i,profile in zip(ids,profiles) for row in profile.values()])
         else:

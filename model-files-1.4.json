@@ -1,0 +1,78 @@
+{
+  "v14/boost-center.npz": {
+    "sha256": "9f9df6aa55b031d17172257681718a06f1a681ab2ec4faa40633471ee4114cec",
+    "size": 597802
+  },
+  "v14/bridge.npz": {
+    "sha256": "63326e65a32f0705e03735094c41aed2e31e838aaf936038f286386a4d972cf1",
+    "size": 433125
+  },
+  "v14/calibration-exclusions.txt": {
+    "sha256": "724106415a728be639f6a12e9c014796348486bb20fa02e3f53d3f760ca0a1b2",
+    "size": 5780450
+  },
+  "v14/law1-diverse-982.npz": {
+    "sha256": "384abbc944a349888abc0718fb186e256f738677f7ab4c587a39d65b6ab072f4",
+    "size": 2813888
+  },
+  "v14/law1-low-147.npz": {
+    "sha256": "e9a675cfb80d8820e756a6e1a1b27f4de93a4e855062cbc4c813fbecf412cb0b",
+    "size": 2539060
+  },
+  "v14/law2-diverse-421.npz": {
+    "sha256": "9384974dc530d8585dee811ec98b5bdff5ab470ccd528b74733069f4ad1c4b88",
+    "size": 2813863
+  },
+  "v14/law2-finger-147.npz": {
+    "sha256": "7d9f1d2aebd7714d4ca2f6e8344ac1fadb24e216d172fcb6209ae832d2029162",
+    "size": 2815104
+  },
+  "v14/law3-finger-982.npz": {
+    "sha256": "a68d88582d71a4e9f5dc00617cf3302ad6aa4ba1d19bbaed128e3c23d8502ee6",
+    "size": 2815064
+  },
+  "v14/law3-low-421.npz": {
+    "sha256": "5f3d437769272132ed8d1aee25b122f5781df31c396823444dffed4fe7fa1339",
+    "size": 2538683
+  },
+  "v14/model.json": {
+    "sha256": "447ff177f21343ee8b6e663728300ca383c4e997bf6f4c3907bd31a7a7ea4447",
+    "size": 12220
+  },
+  "v14/only192fp0-812.npz": {
+    "sha256": "2e812fb0adbc3b7fda0afd33c27474e75b48ba379f0bd5388351680b3c7b582c",
+    "size": 1879648
+  },
+  "v14/only192fp1-127.npz": {
+    "sha256": "da627bcdb0f2d2807c920cc9cc77063d99470772eacc4314dba6a3ee9ce2f122",
+    "size": 2131615
+  },
+  "v14/only192fp1-74.npz": {
+    "sha256": "7445b13ae5b16d0d2be31ada8f0630588599a7dbbdb6b9ea67ca6a18ad814a87",
+    "size": 2132372
+  },
+  "v14/only256fp0-276.npz": {
+    "sha256": "056974407a95e308854327013fb1408dd9edfec05ccc1a35585b14acad52af41",
+    "size": 2532900
+  },
+  "v14/only256fp1-325.npz": {
+    "sha256": "0a9416805faf88278b6a528072709ee980941db01f5b69b30e3f8e5d1b1fe9dd",
+    "size": 2810371
+  },
+  "v14/only256fp1-935.npz": {
+    "sha256": "acc85014a64a16be3753a11645adf824b317384f4e882a42f27d8232fefa9bc9",
+    "size": 2807571
+  },
+  "v14/route.npz": {
+    "sha256": "795773e74103d45bd701383569f65b34dc3223b467ebb2edd6f6d0bfc8c87108",
+    "size": 296711
+  },
+  "v14/screen-support.npz": {
+    "sha256": "7f869d39cf4a17fdf6d00bd3c4eb730557ac802c0b1051f737db16ef12ab1bb7",
+    "size": 2756428
+  },
+  "v14/thermal-fit.npz": {
+    "sha256": "703225258d177832484305dddf89eb3041b45ebf009d9739e2cc12e19067f5ce",
+    "size": 5792
+  }
+}

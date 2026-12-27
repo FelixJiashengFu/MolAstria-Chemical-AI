@@ -89,10 +89,19 @@ def prepare(out):
     save(v/'model.json',p)
     save(v/'support.json',dict(read(V/'support.json'),parent=sha(v/'model.json')))
     save(v/'assisted.json',dict(read(V/'assisted.json'),parent=sha(v/'support.json'),tree=sha(v/'assisted.npz')))
-    model_files={f.relative_to(out).as_posix():dict(size=f.stat().st_size,sha256=sha(f)) for f in sorted(out.rglob('*')) if f.is_file()}
+    model_files={f.relative_to(out).as_posix():dict(size=f.stat().st_size,sha256=sha(f))
+                 for f in sorted(out.rglob('*')) if f.is_file() and f.parent in (v,out/'pretrained')}
     assert len(model_files)==30,len(model_files)
     save(out.parent/'model-files.json',model_files)
-    print('Portable models',len(model_files),'bytes',sum(r['size'] for r in model_files.values()))
+    added=read(ROOT/'model-files-1.4.json')
+    (out/'v14').mkdir(exist_ok=True)
+    for k,entry in added.items():
+        if not k.startswith('v14/') or not (MODELS/k).resolve().is_relative_to((MODELS/'v14').resolve()):
+            raise ValueError('Invalid revision file '+k)
+        if sha(MODELS/k)!=entry['sha256']:raise ValueError('Invalid 1.4 weights '+k)
+        shutil.copyfile(MODELS/k,out/k)
+    shutil.copyfile(ROOT/'model-files-1.4.json',out.parent/'model-files-1.4.json')
+    print('Portable models',len(model_files)+len(added),'bytes',sum(r['size'] for r in {**model_files,**added}.values()))
 if __name__=='__main__':
     dest=Path(sys.argv[1]).resolve()
     if dest==MODELS.resolve():raise ValueError('Export must not modify the training snapshot')

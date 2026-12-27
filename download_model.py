@@ -1,4 +1,4 @@
-"""Anonymous download of non-code files from a pinned Hugging Face snapshot."""
+"""Verify 1.4 locally. Only the released 1.3 base is available for anonymous download."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -47,9 +47,15 @@ def main():
                           force_download=True, etag_timeout=35)
         missing = inspect_files()
     if missing:
-        print("Missing or invalid files: " + ", ".join(missing), file=sys.stderr)
+        print("Missing or invalid parent files: " + ", ".join(missing), file=sys.stderr)
         return 1
-    print("Model files verified against model-files.json")
+    from verify import check
+    try:
+        check(DEST.resolve(), json.loads((HERE / 'model-files-1.4.json').read_text(encoding='utf8')))
+    except (OSError,ValueError) as exc:
+        print(f"{exc}. Extract the local 1.4 model bundle for this revision. The pinned download contains the 1.3 base.",file=sys.stderr)
+        return 1
+    print("Parent and 1.4 model manifests verified.")
     return 0
 
 

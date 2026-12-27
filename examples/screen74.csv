@@ -1,0 +1,6 @@
+id,SMILES
+caffeine,Cn1c(=O)c2c(ncn2C)n(C)c1=O
+acetaminophen,CC(=O)Nc1ccc(O)cc1
+nicotinamide,NC(=O)c1cccnc1
+aniline,Nc1ccccc1
+triphenylamine,c1ccc(N(c2ccccc2)c2ccccc2)cc1

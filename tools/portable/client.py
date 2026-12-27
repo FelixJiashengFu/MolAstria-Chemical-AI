@@ -17,7 +17,8 @@ def build(dest):
     target.mkdir(exist_ok=True,parents=True)
     def write(name,s):save(target/(name+'.py'),s)
     for name in ['__init__','common','chemistry','endpoint_catalog','endpoint_math','endpoint_kernel',
-                 'adaptive','scenario','ph_dialog','local_calibration','lab_dialog']:
+                 'adaptive','scenario','ph_dialog','local_calibration','lab_dialog',
+                 'screen_math','temperature','transfer14','readouts14','revision','experiment_dialog']:
         write(name,read(name))
     shutil.copyfile(Path(__file__).with_name('arrays.py'),target/'arrays.py')
     z=read('graphs')
@@ -44,22 +45,26 @@ def build(dest):
     write('predict','from .chemistry import NAMES\nfrom .adaptive import EndpointPredictor\n'+z[z.index('ERRORS='):z.index('def archive')]+
         z[z.index('def limitations'):z.index('class Predictor')]+'''
 class Predictor:
-    def __init__(self,device='auto',continuation='1.3'):
-        if continuation not in ('1.3',True):raise ValueError('Portable builds support 1.3 only.')
-        self.version='1.3'
-        self.endpoint_model=EndpointPredictor(device)
-        self.device='cpu'
+    def __init__(self,device='auto',continuation='1.4'):
+        if continuation not in ('1.3','1.4',True):raise ValueError('Portable builds support 1.4 and the 1.3 comparison.')
+        if continuation=='1.3':
+            from .adaptive import EndpointPredictor as PredictorType
+        else:
+            from .revision import EndpointPredictor as PredictorType
+        self.endpoint_model=PredictorType(device)
+        self.version=self.endpoint_model.version
+        self.device=self.tabicl_device='cpu'
+        self.meta=self.endpoint_model.extension.meta if self.version=='1.4' else self.endpoint_model.model.meta
     def predict_many(self,smiles,mode=None,*,endpoint='auto'):
         if mode not in (None,'graph'):raise ValueError('Use graph mode with the portable CPU runtime.')
         return self.endpoint_model.predict_many(smiles,endpoint)
     def predict(self,smiles,mode=None,*,endpoint='auto'):
         return self.predict_many([smiles],mode,endpoint=endpoint)[0]
     def profile(self,smiles):return self.endpoint_model.profile(smiles)
-    def predict_profiles(self,smiles):return self.endpoint_model.predict_profiles(smiles)
-''')
+'''+z[z.index('    def predict_profiles(self,smiles,endpoints=None):'):])
     z=read('cli')
     z=z.replace("['auto','cpu','cuda','mps']","['auto','cpu']").replace("['graph','fast','compact','precision']","['graph']")
-    z=z.replace("['1.0','1.1','1.2','1.3']","['1.3']").replace('Default graph 1.3. Legacy fast mode uses 1.0.','Portable CPU graph 1.3.')
+    z=z.replace("['1.0','1.1','1.2','1.3','1.4']","['1.3','1.4']").replace('Default graph 1.4. Legacy fast mode uses 1.0.','Portable CPU graph 1.4 and comparison 1.3.')
     z=z.replace("revisions.add_argument('--original',action='store_true',help='Use the v1.0 checkpoint before continuation')","p.set_defaults(original=False)")
     write('cli',z)
     write('platform_utils','''from pathlib import Path
@@ -82,10 +87,20 @@ def resolve_device(device='auto'):
     z=z[:i]+"            'Windows x64 免安装版使用 CPU。旧版模型及 GPU 选项见完整 Python 包。')\n\n"+z[j:]
     z=z.replace("ROOT/('README.zh-CN.md' if (ROOT/'README.zh-CN.md').exists() else 'README.md')","ROOT/'使用说明.txt'")
     write('desktop',z)
-    for name in ['start_desktop.py','examples.csv','examples/measured-template.csv','ATTRIBUTION.md','licenses/CHEMELEON.txt',
+    for name in ['results/example-1.4.json','tools/check_desktop14.py','examples/screen74.csv','tools/portable/README.md','start_desktop.py','examples.csv','examples/measured-template.csv','ATTRIBUTION.md','licenses/CHEMELEON.txt','licenses/TABICL.txt','vendor/encoder/LICENSE',
                  'results/example-1.3.json','results/report-1.3.html','results/v13/metrics.csv','results/v13/overview.json',
                  'results/v13/comparison.zh-CN.png','results/v13/comparison.en.png','tests/test_endpoints.py']:
         p=dest/name;p.parent.mkdir(exist_ok=True,parents=True);shutil.copyfile(ROOT/name,p)
+    extras=['results/report-1.4.html','tests/test_revision14.py','docs/METHODS-1.4.zh-CN.md']
+    extras.extend(p.relative_to(ROOT).as_posix() for p in (ROOT/'results/v14').glob('*') if p.is_file())
+    for name in extras:
+        if (ROOT/name).is_file():
+            p=dest/name
+            p.parent.mkdir(exist_ok=True,parents=True)
+            shutil.copyfile(ROOT/name,p)
+    method=dest/'docs/METHODS-1.4.zh-CN.md'
+    if method.exists():
+        save(method,method.read_text(encoding='utf8').replace('[训练脚本](../research/v14/README.md)','Python 完整包中的训练脚本'))
     ver=(ROOT/'verify.py').read_text(encoding='utf8').replace('pretrained/chemeleon_mp.pt','pretrained/chemeleon_mp.npz').replace('v13/assisted.cbm','v13/assisted.npz')
     save(dest/'verify.py',ver)
     launcher='@echo off\nsetlocal\ncd /d "%~dp0"\nset "MOLASTRIA_MODEL_DIR=%~dp0.models"\nset "OMP_NUM_THREADS=4"\nset "OPENBLAS_NUM_THREADS=4"\nset "QT_PLUGIN_PATH=%~dp0runtime\\packages\\PySide6\\plugins"\n'

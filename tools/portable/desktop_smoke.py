@@ -25,12 +25,16 @@ def main():
             if time.monotonic()-now>100:raise TimeoutError('Desktop stalled')
         if w.error_msg:raise ValueError(w.error_msg)
         QTest.qWait(160)
-    assert w.device_box.count()==1 and w.mode.count()==1
+    assert w.device_box.count()==1 and w.mode.count()==2
     w.target.setText('10')
     click(w.run_button)
     done()
     assert not w.example
-    for ep,v in load(ROOT/'results/example-1.3.json').items():
+    assert w.screen_data and w.sample['model_version']=='1.4'
+    for ep,v in load(ROOT/'results/example-1.4.json').items():
+        if ep=='screen74':
+            assert abs(w.screen_data['p_ge_10_mg_L']-v['p_ge_10_mg_L'])<.0001
+            continue
         click(w.tabs[ep])
         assert abs(w.sample['logS']-v['logS'])<.001
     click(w.tabs['intrinsic'])
@@ -46,8 +50,8 @@ def main():
         out=Path(folder)/'结果.csv'
         w.submit([('one','CCO'),('two','CCO.O')],str(out));done()
         with out.open(encoding='utf-8-sig') as f:rows=list(csv.DictReader(f))
-        assert len(rows)==10 and sum(bool(r['error']) for r in rows)==5
+        assert len(rows)==12 and sum(bool(r['error']) for r in rows)==6
     if len(sys.argv)>1:w.grab().save(sys.argv[1])
     w.close()
-    print('Portable Qt smoke passed, five views, batch and optional measurements.')
+    print('Portable Qt smoke passed, six views, batch and optional measurements.')
 if __name__=='__main__':main()

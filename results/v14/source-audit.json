@@ -1,0 +1,18 @@
+{
+  "determinate_q": 50937,
+  "endpoint_mismatches": 0,
+  "fit_scaffolds_shared_with": {
+    "dev": 0,
+    "external": 34,
+    "interval": 0,
+    "prob": 0,
+    "test": 0
+  },
+  "identity_mismatches": 0,
+  "introduced_overlap_with_earlier_protected_families": 0,
+  "previous_keys": 0,
+  "previous_tautomers": 0,
+  "records": 51073,
+  "source_replay": "PubChem raw structures and original numerical fields",
+  "threshold_cells": 153219
+}
