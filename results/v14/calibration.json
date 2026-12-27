@@ -1,0 +1,247 @@
+{
+  "legacy": {
+    "auto": {
+      "legacy": {
+        "balanced": 2.506697125291669,
+        "molecular": 2.880504063871341,
+        "n": 718,
+        "q": 2.880504063871341,
+        "scaffolds": 291
+      },
+      "medicinal_close": {
+        "balanced": 2.072485339573351,
+        "molecular": 2.156367540316343,
+        "n": 1198,
+        "q": 2.156367540316343,
+        "scaffolds": 704
+      },
+      "medicinal_sparse": {
+        "balanced": 2.7832830629497955,
+        "molecular": 2.7832830629497955,
+        "n": 251,
+        "q": 2.7832830629497955,
+        "scaffolds": 181
+      },
+      "pooled": {
+        "balanced": 2.2831603727882457,
+        "molecular": 2.379723077757745,
+        "n": 2167,
+        "q": 2.379723077757745,
+        "scaffolds": 1140
+      }
+    },
+    "buffer": {
+      "pooled": {
+        "balanced": 2.2486859780905326,
+        "molecular": 2.3026110091612995,
+        "n": 1153,
+        "q": 2.3026110091612995,
+        "scaffolds": 675
+      },
+      "sparse": {
+        "balanced": 2.560506012441592,
+        "molecular": 2.560506012441592,
+        "n": 187,
+        "q": 2.560506012441592,
+        "scaffolds": 122
+      },
+      "supported": {
+        "balanced": 2.16168073901313,
+        "molecular": 2.2663867999282985,
+        "n": 966,
+        "q": 2.2663867999282985,
+        "scaffolds": 567
+      }
+    },
+    "kinetic": {
+      "pooled": {
+        "balanced": 2.27491518733673,
+        "molecular": 2.27491518733673,
+        "n": 325,
+        "q": 2.27491518733673,
+        "scaffolds": 189
+      },
+      "supported": {
+        "balanced": 2.209046725300137,
+        "molecular": 2.27491518733673,
+        "n": 288,
+        "q": 2.27491518733673,
+        "scaffolds": 169
+      }
+    },
+    "literature": {
+      "pooled": {
+        "balanced": 2.400927962186037,
+        "molecular": 2.502856220312015,
+        "n": 276,
+        "q": 2.502856220312015,
+        "scaffolds": 166
+      },
+      "sparse": {
+        "balanced": 3.073840836802703,
+        "molecular": 3.123235881309149,
+        "n": 77,
+        "q": 3.123235881309149,
+        "scaffolds": 48
+      },
+      "supported": {
+        "balanced": 2.25678069899008,
+        "molecular": 2.400927962186037,
+        "n": 199,
+        "q": 2.400927962186037,
+        "scaffolds": 122
+      }
+    }
+  },
+  "screen": {
+    "diagnostics": [
+      [
+        {
+          "n": 0,
+          "positives": 0
+        },
+        {
+          "n": 6,
+          "positives": 2
+        },
+        {
+          "n": 26,
+          "positives": 7
+        },
+        {
+          "n": 28,
+          "positives": 9
+        },
+        {
+          "n": 56,
+          "positives": 31
+        },
+        {
+          "n": 67,
+          "positives": 38
+        },
+        {
+          "n": 85,
+          "positives": 64
+        },
+        {
+          "n": 123,
+          "positives": 93
+        },
+        {
+          "n": 219,
+          "positives": 186
+        },
+        {
+          "n": 1984,
+          "positives": 1942
+        }
+      ],
+      [
+        {
+          "n": 238,
+          "positives": 19
+        },
+        {
+          "n": 161,
+          "positives": 40
+        },
+        {
+          "n": 119,
+          "positives": 38
+        },
+        {
+          "n": 103,
+          "positives": 47
+        },
+        {
+          "n": 107,
+          "positives": 48
+        },
+        {
+          "n": 103,
+          "positives": 60
+        },
+        {
+          "n": 123,
+          "positives": 82
+        },
+        {
+          "n": 165,
+          "positives": 119
+        },
+        {
+          "n": 261,
+          "positives": 214
+        },
+        {
+          "n": 1214,
+          "positives": 1172
+        }
+      ],
+      [
+        {
+          "n": 472,
+          "positives": 26
+        },
+        {
+          "n": 218,
+          "positives": 35
+        },
+        {
+          "n": 199,
+          "positives": 43
+        },
+        {
+          "n": 165,
+          "positives": 53
+        },
+        {
+          "n": 138,
+          "positives": 62
+        },
+        {
+          "n": 173,
+          "positives": 88
+        },
+        {
+          "n": 149,
+          "positives": 93
+        },
+        {
+          "n": 234,
+          "positives": 178
+        },
+        {
+          "n": 328,
+          "positives": 285
+        },
+        {
+          "n": 502,
+          "positives": 490
+        }
+      ]
+    ],
+    "interval": {
+      "adjustment": 0.07074277033199716,
+      "n": 2594,
+      "rank": 2336
+    },
+    "probability": {
+      "n": 2900,
+      "offsets": [
+        0.03395557461459254,
+        0.03395557461459254,
+        0.03395557461459254
+      ],
+      "slope": 0.7708997790122255
+    }
+  },
+  "temperature": {
+    "absolute_q": 4.836337465388143,
+    "n": 14,
+    "pair_n": 14,
+    "pair_q": 2.544302255339236,
+    "relative_q": 6.429896753073465
+  }
+}

@@ -1,5 +1,15 @@
 # Data and model credits · 数据与模型来源
 
+## 1.4.0 · New assay and temperature analyses
+
+The Windows distribution uses the same dynamically loaded libraries as 1.3. The matching [source bundle and build notices](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/download/v1.4.0/MolAstria-Chemical-AI-1.4.0-Library-Sources.zip) are included with this release.
+
+- [PubChem BioAssay AID 1996](https://pubchem.ncbi.nlm.nih.gov/bioassay/1996) from the Burnham Center for Chemical Genomics supplies pH 7.4 mean solubility and qualifiers for the new screening head. The data were retrieved through [PUG REST](https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest). We filtered single neutral nitrogen-containing organic structures, removed identity overlaps, retained explicit inequalities and split incoming Murcko scaffolds. Predictions and aggregate metrics are derived analyses. The offline support index includes training CIDs, connectivity keys, scaffold digests and computed fingerprints. No new raw assay table or held-out outcome table is bundled.
+- [NCATS, PubChem AID 1645848](https://pubchem.ncbi.nlm.nih.gov/bioassay/1645848) and [NCATS kinetic solubility](https://opendata.ncats.nih.gov/adme/models/solubility) provide the external-only protocol check. We used the numerical measurement and its inequality sign to evaluate each prespecified threshold.
+- [BigSolDB 2.2](https://zenodo.org/records/22648301) and [MixtureSolDB](https://zenodo.org/records/18660057) supply the pure-water temperature series. See the [BigSolDB paper](https://doi.org/10.1038/s41597-025-05559-8) and [MixtureSolDB paper](https://doi.org/10.1038/s41597-026-07047-z). In this revision 107 original fitting identities contribute a temperature slope. Calibration and test series retain their separate identity partitions. Mole fractions were converted using a fixed water-volume approximation. Prior references to external-only use below apply to the older revisions.
+- [SolProp data](https://zenodo.org/records/5970538), F. H. Vermeire, Y. Chung and W. H. Green, [JACS, 2022](https://doi.org/10.1021/jacs.2c01768). We evaluated 278 identity-excluded structures from the aqueous 298 K table, with no SolProp model weights loaded or redistributed.
+- The 1.3 graph encoder, normalization, reference bank, baseline networks, physical-input model and portable libraries below remain in use. Parent and extension file hashes are separate. All 1.4 model scores are from the local computation. No endorsement by the sources is implied.
+
 ## 1.3.0 · Data, models and runtime / 数据、模型和运行库
 
 The unsigned Windows CPU archive loads replaceable Qt, PySide6 and Shiboken6 6.12.1 libraries. See [library sources](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/download/v1.3.0/MolAstria-Chemical-AI-1.3.0-Library-Sources.zip) for their corresponding source packages, Cairo 1.18.6 and license texts. Further notices are included with the Windows application. [Build and replacement instructions](tools/portable/README.md).

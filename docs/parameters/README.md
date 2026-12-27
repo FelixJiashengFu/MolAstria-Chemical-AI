@@ -1,11 +1,17 @@
 # Parameter atlas · 参数文件导航
 
-[English guide](../../README.md) · [中文指南](../../README.zh-CN.md) · [Exact 72-file manifest](../../model-files.json) · [Pinned snapshot](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI/tree/v1.3.0)
+[English guide](../../README.md) · [中文指南](../../README.zh-CN.md) · [72 parent files](../../model-files.json) · [19 additional files](../../model-files-1.4.json) · [Pinned snapshot](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI/tree/v1.4.0)
 
 All paths below are relative to the local `.models/` directory. Indices start at zero. Each checksum identifies the binary containing the exact weight values. The tables record layout and model metadata without duplicating the arrays of measured labels.
 
 下表均使用本地 `.models/` 内的相对路径，列号、位号和树编号从 0 开始。各权重的实际数值保存在清单对应的二进制文件内。此处公开布局及模型元数据，便于定位任意一层和核对参数量。
 
+
+## 1.4 · Screen and temperature extension
+
+The [12 screening networks](../../results/v14/inventory.json) add 8,194,140 neural parameters used in the screening output. Alongside the frozen encoder the screening path uses 16,908,380 weights and biases. These counts exclude running statistics and dormant legacy targets. The 1,285-tree probability adjustment and 1,249-tree routing classifier, thermal fit and bridge coefficients are separate. [arrays.csv](arrays.csv) records the NumPy layouts of the new readouts and tree arrays.
+
+1.4 完整推理清单由 72 个原有文件和 19 个新增文件组成。只使用图模型时需 49 个文件。筛选网络与常规 1.3 预测共享编码器，参数量不能简单相加。详见[方法](../METHODS-1.4.zh-CN.md)。
 
 ## Graph 1.3 · 多终点分子图
 

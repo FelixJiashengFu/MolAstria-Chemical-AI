@@ -1,5 +1,14 @@
 # Releases · 发行记录
 
+## 1.4.0 · 2026-12-27 UTC
+
+- Added 35,355 distinct training connectivities from PubChem AID 1996 and calibrated three nested screening probabilities. The 10 mg/L AUROC was 0.925 on held-out scaffolds and 0.886 on NCATS.
+- Added one- and two-reference curves from 10–60 °C, a literature option and a revised automatic mixture. The conventional water and paired intrinsic estimates retain the 1.3 readouts.
+- Preserved 1.3 comparisons in the source and Windows builds. Added the 1.4 model manifest, portable CPU checks and a [local interactive audit](results/report-1.4.html).
+- Calibration varies across protocols. The automatic forecast on 1,718 historical literature records had MAE 0.696 versus 0.694 for the parent. Direct literature mode remains experimental.
+
+1.4.0 的程序见 [GitHub](https://github.com/FelixJiashengFu/MolAstria-Chemical-AI/releases/tag/v1.4.0)，权重见 [Hugging Face](https://huggingface.co/felixfufu723/MolAstria-Chemical-AI/tree/v1.4.0)。新增 pH 7.4 筛选与温度趋势，保留 1.3 对照。使用方法见[中文指南](README.zh-CN.md)。
+
 ## 1.3.0 · 2026-12-26
 
 - Trained 15 graph readouts, five cross-task kernels and two continued tree ensembles on 20,013 distinct training connectivities. Five selectable views include intrinsic, kinetic and near-neutral measurements.

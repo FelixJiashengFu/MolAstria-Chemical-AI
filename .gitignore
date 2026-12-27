@@ -35,3 +35,6 @@ v13/
 !results/v13/*.csv
 !research/v13/
 !examples/measured-template.csv
+!examples/screen74.csv
+!results/v14/
+!results/v14/*.csv

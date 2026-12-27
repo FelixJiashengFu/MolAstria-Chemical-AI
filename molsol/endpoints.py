@@ -99,6 +99,7 @@ class Ensemble:
 class EndpointPredictor:
     """Local graph-only estimates. For a complete profile, encode once and read all endpoints."""
     version='1.3'
+    available=ENDPOINTS
     def __init__(self,device='auto'):
         path=MODEL_DIR/'v13'
         if not (path/'model.json').is_file():raise FileNotFoundError('Missing 1.3 weights. Open the extracted 1.3 package.')
@@ -125,16 +126,22 @@ class EndpointPredictor:
                 entries.append((idx,sm,key,sc,d,bits(m),graph(m)))
             except (ValueError,OverflowError,RuntimeError) as exc:
                 code=str(exc) if str(exc) in ERRORS else 'descriptor_failure'
-                rows[idx]={end:dict(input=str(s),error=code,message=ERRORS[code],endpoint=end,model_version='1.3',mode='graph') for end in ends}
+                rows[idx]={end:dict(input=str(s),error=code,message=ERRORS[code],endpoint=end,model_version=self.version,mode='graph') for end in ends}
         if not entries:return rows
         ids,smis,keys,scaffolds,d,b,gs=zip(*entries)
         x,b=np.stack(d),np.stack(b)
         model=self.model
         with torch.inference_mode(),threadpool_limits(limits=self.threads):
             h=self.encoder(collate(gs,self.device)).cpu().numpy()
-            parts=model.components(x,b,h)
+            parts=model.components(x,b,h) if ends!=('screen74',) else None
+            extra={}
+            if hasattr(self,'revision_readouts'):
+                extra=self.revision_readouts(x,b,h,parts,scaffolds,ends,keys,smis,[str(smiles[j]) for j in ids])
             for end in ends:
-                out=model.readout(parts,scaffolds,end)
+                if end=='screen74':
+                    for k,j in enumerate(ids):rows[j][end]=extra['screen74'][k]
+                    continue
+                out=extra[end] if end in extra else model.readout(parts,scaffolds,end)
                 for k,j in enumerate(ids):
                     y,half=float(out['pred'][k]),float(out['half'][k])
                     mw=float(x[k,NAMES.index('MolWt')])
@@ -149,12 +156,13 @@ class EndpointPredictor:
                     if end=='buffer':warn.append('参考条件接近中性，未指定具体缓冲液或精确 pH。')
                     if end=='kinetic':warn.append('动力学结果受测量时间和方法影响，不能直接代替平衡溶解度。')
                     if end=='auto':warn.append('综合水相合并多种测量条件。已知实验类型时请查看对应终点。')
+                    if end=='literature':warn.append('实验选项。文献未明确标注缓冲条件。历史留出集误差高于 1.3 综合模式，请对照查看。')
                     if end=='water':warn.append('常规水相参考数据的实验条件不完全一致。')
                     if out['scale'][k]>model.meta['risk'][end]:warn.append('误差尺度高于同类开发样本的第 80 百分位。')
                     if y+half>np.log10(1500/mw):warn.append('区间上界对应极高浓度，勿直接用于配液。')
                     if any(v.get('unit_review') for v in nb):warn.append('近邻表含需复核单位的极高浓度值。')
                     if not -60<y<30:raise RuntimeError('Structure far outside model domain')
-                    rows[j][end]=dict(input=str(smiles[j]),canonical=smis[k],model_version='1.3',device=self.device,
+                    rows[j][end]=dict(input=str(smiles[j]),canonical=smis[k],model_version=self.version,device=self.device,
                         mode='graph',endpoint=end,endpoint_label=LABELS[end],logS=y,molar_mass=mw,
                         lower90=y-half,upper90=y+half,mol_L=10.**y,mg_L=10.**y*mw*1000,
                         max_tanimoto=sim,in_training=used,in_endpoint_fit=same,scaffold=scaffolds[k],
@@ -163,12 +171,18 @@ class EndpointPredictor:
                         error_scale=float(out['scale'][k]),model_spread=float(out['features'][k,2]),
                         components={name:float(v) for name,v in zip(model.meta['families'],out['values'][k])},
                         task_weights={name:float(v) for name,v in zip(TASKS,out['mix'][k]) if v>0.})
+                    if 'previous' in out:
+                        rows[j][end].update(parent_logS=float(out['previous'][k]),transfer_weight=float(out['gain'][k]),
+                            transfer_shift=float(out['kernel_shift'][k]),transfer_estimate=float(out['secondary'][k]))
+                        if end=='auto':
+                            warn.append('综合权重来自训练数据的条件分布，不能推断实际缓冲液或 pH。')
         return rows
 
-    def predict_profiles(self,smiles,endpoints=ENDPOINTS):
-        ends=tuple(endpoints)
-        if not ends or any(end not in ENDPOINTS for end in ends) or len(set(ends))!=len(ends):
-            raise ValueError('Expected distinct endpoints from '+', '.join(ENDPOINTS))
+    def predict_profiles(self,smiles,endpoints=None):
+        ends=tuple(self.available if endpoints is None else endpoints)
+        options=self.available+(('screen74',) if self.version=='1.4' else ())
+        if not ends or any(end not in options for end in ends) or len(set(ends))!=len(ends):
+            raise ValueError('Expected distinct endpoints from '+', '.join(options))
         if isinstance(smiles,str):raise TypeError('predict_profiles accepts an iterable of SMILES. Use profile for one molecule.')
         smiles=list(smiles)
         return [row for i in range(0,len(smiles),64) for row in self._batch(smiles[i:i+64],ends)]

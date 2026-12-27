@@ -16,10 +16,10 @@ import numpy as np
 import torch
 from catboost import CatBoostRegressor
 
-from download_model import DEST, REVISION, inspect_files
+from download_model import DEST, REVISION, inspect_files, model_manifest
 
 OUT = ROOT / "docs" / "parameters"
-FILES = json.loads((ROOT / "model-files.json").read_text(encoding="utf-8"))
+FILES = model_manifest()
 
 
 def read_json(key):
@@ -38,7 +38,7 @@ def catboost(key):
 def export(key, dest):
     """Explicit, opt-in full numeric export of one file outside the checkout."""
     if key not in FILES:
-        raise ValueError("Choose a relative file name from model-files.json")
+        raise ValueError("Choose a relative path listed in the two model manifests")
     if dest.resolve().is_relative_to(ROOT):
         raise ValueError("Choose a new directory outside this repository")
     dest.mkdir(parents=True, exist_ok=False)
@@ -215,12 +215,24 @@ def scan():
     paths["graph_1.3_call"] = ["pretrained/chemeleon_mp.pt"]+[f"v13/{s}.pt" for s in v13["networks"]]
     if sum(checkpoints[k]["parameter"] for k in paths["graph_1.3_call"][1:])!=10562115:
         raise ValueError("Unexpected 1.3 readout parameter count")
+    extension = json.loads((ROOT/"results/v14/inventory.json").read_text(encoding="utf-8"))
+    screen = []
+    for key, entry in extension["networks"].items():
+        member = entry["path"]
+        with np.load(DEST/member, allow_pickle=False) as z:
+            n = sum(z[name].size for name in z.files if name.endswith((".weight",".bias")) and "residual." not in name)
+        if entry["sha256"] != FILES[member]["sha256"] or n != entry["screen_parameters"]:
+            raise ValueError("Unexpected 1.4 readout "+key)
+        screen.append(member)
     summary = dict(revision=REVISION, asset_bytes=sum(v["size"] for v in FILES.values()),
         counts=dict(tensor_rows=len(tensors), array_rows=len(arrays), tree_rows=len(trees), descriptor_rows=len(features), selected_bits=len(bits)),
         neural_modules={k:dict(files=files,parameters=sum(checkpoints[f]["parameter"] for f in files)) for k,files in paths.items()},
         checkpoints=checkpoints, configs=configs, tree_files=tree_files, base_modes=meta["models"],
         trend_beta=read_json("artifacts/trend.json")["coef"], continuation=delta, continuation_1_2=delta12,
-        graph_1_3=v13)
+        graph_1_3=v13, graph_1_4=extension)
+    summary["neural_modules"]["screen_1.4_point"] = dict(
+        files=["pretrained/chemeleon_mp.pt", *screen],
+        parameters=checkpoints["pretrained/chemeleon_mp.pt"]["parameter"] + extension["screen_parameters"])
     if summary["neural_modules"]["precision_1.1"]["parameters"]!=97766990:
         raise ValueError("Unexpected active parameter count")
     return {"inventory.json":json.dumps(summary,indent=2,ensure_ascii=False,allow_nan=False)+"\n",

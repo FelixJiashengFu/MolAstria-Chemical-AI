@@ -55,6 +55,30 @@ def graph(model_files):
         raise ValueError('Incorrect training identities')
     print(f'MolAstria 1.3 verified: {len(keys)} structures, {len(pairs)} training rows')
 
+def revision(parent_files):
+    added=read(BASE/'model-files-1.4.json')
+    if not all(k.startswith('v14/') for k in added):
+        raise ValueError('Invalid 1.4 manifest')
+    count=check(MODEL,added)
+    meta=read(MODEL/'v14/model.json')
+    if meta['version']!='1.4' or meta['target_coverage']!=.90:
+        raise ValueError('Wrong revision or interval target')
+    if meta['parent_norm']!=parent_files['v13/norm.npz']['sha256'] or meta['parent_bank']!=parent_files['v13/bank.npz']['sha256']:
+        raise ValueError('1.4 requires the matching 1.3 reference bank and normalization')
+    if set(added)!={'v14/model.json'}|{'v14/'+k for k in meta['sha256']}:
+        raise ValueError('Unexpected 1.4 asset list')
+    if any(added['v14/'+k]['sha256']!=v for k,v in meta['sha256'].items()):
+        raise ValueError('Unexpected 1.4 state')
+    if set(meta['quantiles'])!={'auto','buffer','kinetic','literature'}:
+        raise ValueError('Missing 1.4 endpoint calibration')
+    settings=meta['calibration']
+    if (settings['probability']['n'],settings['interval']['n'])!=(2900,2594) or meta['thermal']['calibration']['n']!=14:
+        raise ValueError('Calibration record mismatch')
+    if len(set(meta['assay_only']+meta['continued']))!=12 or meta['n_structures']!=55368:
+        raise ValueError('Incorrect graph heads or training set size')
+    print('MolAstria 1.4 verified. 55,368 training identities and 12 screen readouts.')
+    return count
+
 def run():
     model_files=read(BASE/'model-files.json')
     size=check(MODEL,model_files)
@@ -62,6 +86,7 @@ def run():
     if manifest.is_file():
         print('Snapshot files verified:',check(BASE,read(manifest)))
     graph(model_files)
+    size+=revision(model_files)
     if 'v12/model.json' not in model_files:
         print(f'Graph package: {size} model files verified')
         return

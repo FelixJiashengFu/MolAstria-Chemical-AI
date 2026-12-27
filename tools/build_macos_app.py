@@ -110,8 +110,8 @@ if [[ ! -x "$PY" ]]; then
   exit 1
 fi
 
-if [[ ! -f "$MODEL_DIR/v13/model.json" ]]; then
-  alert "未找到 1.3 模型权重。请完整解压应用和模型包。"
+if [[ ! -f "$MODEL_DIR/v13/model.json" || ! -f "$MODEL_DIR/v14/model.json" ]]; then
+  alert "缺少 1.4 或其依赖的 1.3 权重。请完整解压本地应用和模型包。"
   exit 1
 fi
 

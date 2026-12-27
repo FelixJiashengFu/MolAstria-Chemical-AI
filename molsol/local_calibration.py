@@ -6,7 +6,7 @@ from rdkit import Chem,rdBase
 from rdkit.Chem.MolStandardize import rdMolStandardize
 from .common import MODEL_DIR
 from .chemistry import parse
-from .endpoint_catalog import ENDPOINTS
+from .endpoint_catalog import ENDPOINTS,ENDPOINTS14
 from .scenario import screening_target
 DOMAIN='MolAstria-S13-local/'
 def digest(k):
@@ -64,10 +64,13 @@ class LocalCalibration:
         self.params=params
     @classmethod
     def from_csv(cls,path,model,endpoint):
-        if endpoint not in ENDPOINTS or model.version!='1.3':raise ValueError('请选择一个 1.3 测量类型。')
+        valid={'1.3':ENDPOINTS,'1.4':ENDPOINTS14}
+        if endpoint not in valid.get(model.version,()):raise ValueError('请选择一个可校准的 logS 测量类型。')
         rows=read_measurements(path,endpoint)
         if len(rows)<12:raise ValueError('请提供至少 12 个不同结构的同类实测 logS。')
         reserved=set((MODEL_DIR/'v13'/'calibration-exclusions.txt').read_text('ascii').splitlines())
+        if model.version=='1.4':
+            reserved.update((MODEL_DIR/'v14'/'calibration-exclusions.txt').read_text('ascii').splitlines())
         keys=set();tauts=set();ids=[];enum=rdMolStandardize.TautomerEnumerator()
         for i,(s,_) in enumerate(rows,2):
             try:key,taut=identity(s,enum)
@@ -83,10 +86,12 @@ class LocalCalibration:
             for j,(r,(_,val)) in enumerate(zip(estimates,chunk,strict=True),i+2):
                 if 'error' in r or r['in_training']:raise ValueError(f'第 {j} 行不可用于校准，请检查结构或训练集重合。')
                 base.append(r['logS']);half.append((r['upper90']-r['lower90'])/2);y.append(val)
-        return cls(endpoint,keys,tauts,fit_parameters(ids,base,half,y))
+        item=cls(endpoint,keys,tauts,fit_parameters(ids,base,half,y))
+        item.version=model.version
+        return item
     def apply(self,row):
         if 'error' in row:return row
-        if row['model_version']!='1.3' or row.get('endpoint')!=self.endpoint:raise ValueError('当前终点与实测表不一致。')
+        if row['model_version']!=getattr(self,'version','1.3') or row.get('endpoint')!=self.endpoint:raise ValueError('当前终点与实测表不一致。')
         r=dict(row,warnings=list(row['warnings']))
         key,taut=identity(r['canonical'],rdMolStandardize.TautomerEnumerator())
         if key in self.keys or taut in self.tauts:

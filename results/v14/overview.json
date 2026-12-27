@@ -1,0 +1,158 @@
+{
+  "additional_graph_head_parameters": 8194140,
+  "assay_partitions": {
+    "dev": {
+      "keys": 3616,
+      "relations": {
+        "<": 170,
+        "=": 2408,
+        ">": 1038
+      },
+      "scaffolds": 1508,
+      "unseen": 3220
+    },
+    "external": {
+      "keys": 2240,
+      "relations": {
+        "<": 870,
+        "=": 899,
+        ">": 471
+      },
+      "scaffolds": 1475,
+      "unseen": 2127
+    },
+    "fit": {
+      "keys": 35355,
+      "relations": {
+        "<": 1821,
+        "=": 22991,
+        ">": 10543
+      },
+      "scaffolds": 13472,
+      "unseen": 31089
+    },
+    "interval": {
+      "keys": 2594,
+      "relations": {
+        "<": 115,
+        "=": 1659,
+        ">": 820
+      },
+      "scaffolds": 951,
+      "unseen": 2353
+    },
+    "prob": {
+      "keys": 2900,
+      "relations": {
+        "<": 165,
+        "=": 1853,
+        ">": 882
+      },
+      "scaffolds": 1135,
+      "unseen": 2655
+    },
+    "test": {
+      "keys": 4368,
+      "relations": {
+        "<": 269,
+        "=": 2784,
+        ">": 1315
+      },
+      "scaffolds": 1707,
+      "unseen": 4044
+    }
+  },
+  "controlled_pairs": 6,
+  "created_utc": "2026-12-27",
+  "cross_checks": {
+    "determinate_q": 50937,
+    "endpoint_mismatches": 0,
+    "fit_scaffolds_shared_with": {
+      "dev": 0,
+      "external": 34,
+      "interval": 0,
+      "prob": 0,
+      "test": 0
+    },
+    "identity_mismatches": 0,
+    "introduced_overlap_with_earlier_protected_families": 0,
+    "previous_keys": 0,
+    "previous_tautomers": 0,
+    "records": 51073,
+    "source_replay": "PubChem raw structures and original numerical fields",
+    "threshold_cells": 153219
+  },
+  "fitting_assay": 35355,
+  "fitting_connectivities": 55368,
+  "fitting_records": 56511,
+  "lock_sha256": {
+    "calibration": "2a135ff33c17504c99198b2f320818bd8fece05cab4bcb0232d0b722ff49d560",
+    "choice": "62f5f2d73780ed3e747a592495985071d313951f073626d34fa71b9f975f93e2",
+    "final": "5581ab18358ee9a3a86ffdd5c65354a8526525488a33b8730fc3d1e242bb54f1",
+    "inputs": "676ae351ed3b8db033d4074ec7405810a438cd6511b2d8f6aca572db9f653ac3",
+    "probability": "daa4e1083a031574ccea3b052c8f84e23c740c67d276b2069545b466776d0308"
+  },
+  "matched_epochs": 340,
+  "model_sha256": "447ff177f21343ee8b6e663728300ca383c4e997bf6f4c3907bd31a7a7ea4447",
+  "neural_runs": 31,
+  "parent_commit": "5427113dc711b836da74be43e4e9cc052bc0eb70",
+  "prior_connectivities": 20013,
+  "scope": "Local snapshot, single neutral small-molecule SMILES",
+  "sources": {
+    "ncats": {
+      "all": 2532,
+      "inherited_key": 165,
+      "inherited_taut": 2,
+      "missing": 66,
+      "no_nitrogen": 33,
+      "repeated_key": 4,
+      "repeated_taut": 0,
+      "scope": 22
+    },
+    "s1996": {
+      "all": 57859,
+      "flag": 65,
+      "inherited_key": 410,
+      "inherited_taut": 6,
+      "mismatch": 2,
+      "ncats_priority": 30,
+      "no_nitrogen": 1,
+      "protected_scaffold": 6505,
+      "repeated_key": 87,
+      "repeated_taut": 6,
+      "scope": 1914
+    }
+  },
+  "thermal": {
+    "curves": {
+      "cal": {
+        "curves": 22,
+        "molecules": 14,
+        "points": 156
+      },
+      "dev": {
+        "curves": 10,
+        "molecules": 6,
+        "points": 80
+      },
+      "fit": {
+        "curves": 180,
+        "molecules": 107,
+        "points": 1345
+      },
+      "test": {
+        "curves": 770,
+        "molecules": 435,
+        "points": 5852
+      }
+    },
+    "fresh_solprop": 278,
+    "solprop_audit": {
+      "duplicate": 2,
+      "earlier": 11060,
+      "invalid": 464
+    }
+  },
+  "trial_epochs": 987,
+  "version": "1.4.0"
+}

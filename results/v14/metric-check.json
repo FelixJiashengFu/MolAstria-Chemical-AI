@@ -1,0 +1,10 @@
+{
+  "frozen_model": "447ff177f21343ee8b6e663728300ca383c4e997bf6f4c3907bd31a7a7ea4447",
+  "heldout_assay_inputs": 6608,
+  "independently_recomputed_metrics": 90,
+  "inherited_weights_preserved": true,
+  "initial_replay_checks_passed": 6,
+  "max_difference": 3.056821173963442e-08,
+  "paired_restarts": 6,
+  "selected_states": 12
+}

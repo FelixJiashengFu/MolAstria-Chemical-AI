@@ -33,7 +33,8 @@ class EndpointPredictor(DirectPredictor):
         if idx:
             rs=[result[i]['intrinsic'] for i in idx]
             x=np.stack([descriptors(parse(r['canonical'])[0]) for r in rs])
-            a=np.array([result[i]['auto']['logS'] for i in idx])
+            # The paired S0 model was fit against the unchanged 1.3 automatic estimate.
+            a=np.array([result[i]['auto'].get('parent_logS',result[i]['auto']['logS']) for i in idx])
             d=np.array([r['logS'] for r in rs])
             s=np.array([r['error_scale'] for r in rs])
             pred,scale,weight,proxy,change=paired_transfer(x,a,d,s,self.guard)
