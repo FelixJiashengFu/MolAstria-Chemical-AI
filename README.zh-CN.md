@@ -4,6 +4,8 @@
 
 [English](README.md) · [离线验证报告](results/report-1.4.html) · [方法与局限](docs/METHODS-1.4.zh-CN.md) · [训练复现](research/v14/README.md) · [数据与许可](ATTRIBUTION.md) · [1.3 说明](README-1.3.zh-CN.md)
 
+<a href="https://github.com/FelixJiashengFu/MolAstria-Chemical-AI#start-of-content" title="打开仓库后，点击右上角的 Star"><img src=".github/star-zh.svg" width="182" height="36" alt="在 GitHub 点星 · MolAstria-Chemical-AI"></a>
+
 输入一个净电荷为零的有机分子 SMILES，在本地估计水溶解度。1.4 增加了 pH 7.4 筛选、纯水温度曲线和文献水相选项。1.3 可作为对照。下载整包后可直接在本机离线预测。
 
 ![中文版桌面与六个常规终点](docs/figures/desktop-1.4.png)

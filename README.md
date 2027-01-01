@@ -4,6 +4,8 @@
 
 [简体中文](README.zh-CN.md) · [Interactive report in Chinese](results/report-1.4.html) · [Training and audit](research/v14/README.md) · [Model inventory](results/v14/inventory.json) · [Attribution](ATTRIBUTION.md) · [1.3 guide](README-1.3.md)
 
+<a href="https://github.com/FelixJiashengFu/MolAstria-Chemical-AI#start-of-content" title="Open the repository and select Star at the top right"><img src=".github/star.svg" width="192" height="36" alt="Star on GitHub · MolAstria-Chemical-AI"></a>
+
 Estimate aqueous solubility from SMILES on your own computer. Version 1.4 adds a pH 7.4 assay screen, water temperature trends and a separate view for literature measurements with unspecified buffer conditions. The 1.3 graph model remains available for comparison.
 
 ![Local Chinese desktop showing the six conventional endpoints](docs/figures/desktop-1.4.png)

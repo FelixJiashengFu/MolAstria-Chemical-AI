@@ -425,6 +425,10 @@ class Window(QMainWindow):
         act_docs=QAction('查看本地说明',self)
         act_docs.triggered.connect(lambda:QDesktopServices.openUrl(QUrl.fromLocalFile(str(ROOT/('README.zh-CN.md' if (ROOT/'README.zh-CN.md').exists() else 'README.md')))))
         help_menu.addAction(act_docs)
+        help_menu.addSeparator()
+        star=QAction('☆ 在 GitHub 上点星',self)
+        star.triggered.connect(lambda:QDesktopServices.openUrl(QUrl('https://github.com/FelixJiashengFu/MolAstria-Chemical-AI')))
+        help_menu.addAction(star)
 
     def show_about(self):
         from . import __version__
